@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import { getDb } from "@/lib/db";
 import { contactRequests } from "@/db/schema";
 
 export const runtime = "nodejs";
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    await db.insert(contactRequests).values({
+    await getDb().insert(contactRequests).values({
       name: parsed.data.name,
       email: parsed.data.email,
       message: parsed.data.message,
