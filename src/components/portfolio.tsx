@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type FormEvent } from "react";
+import { SiteHeader } from "@/components/site-header";
+import { useState, type FormEvent } from "react";
 
 type Locale = "fa" | "en";
 type Props = { locale: Locale };
@@ -10,7 +11,7 @@ const content = {
   fa: {
     direction: "rtl", language: "English", languageHref: "/en", navHome: "صفحه اصلی", navServices: "خدمات", navAbout: "درباره ما", navWork: "پروژه‌ها", navSkills: "مهارت‌ها", navContact: "تماس",
     eyebrow: "طراحی و توسعهٔ وب · شیراز، ایران", title: <>تجربه‌های دیجیتال<br />برای <em>رشد کسب‌وکار.</em></>, intro: "من فاطمه رستمی هستم؛ طراح و توسعه‌دهندهٔ وب. به کسب‌وکارها کمک می‌کنم حضوری حرفه‌ای، سریع و قابل‌اعتماد در فضای آنلاین بسازند.", seeWork: "دیدن پروژه‌ها", startProject: "دربارهٔ پروژه‌تان گفت‌وگو کنیم", scroll: "برای آشنایی بیشتر ادامه دهید", aboutLabel: "نگاه ما", about: "وب‌سایت خوب فقط زیبا نیست؛ باید روشن و ساده کار کند، اعتماد بسازد و راه رشد کسب‌وکار را هموارتر کند.", aboutTitle: <>فناوریِ سنجیده،<br />برای تجربه‌ای انسانی.</>, servicesTitle: "خدمات طراحی و توسعهٔ وب", servicesIntro: "از شناخت نیاز تا انتشار؛ هر مرحله با هدف روشن و متناسب با نیاز پروژه پیش می‌رود.",
-    bio1: "توسعه‌دهندهٔ فول‌استک و مترجم چندزبانه در شیراز. روی وب‌سایت‌های فروشگاهی، خدماتی و شرکتی کار می‌کنم؛ از طراحی تجربهٔ کاربری تا توسعه، اتصال سرویس‌ها و آماده‌سازی برای رشد.", bio2: "با React، Next.js، Node.js، PostgreSQL و WordPress کار می‌کنم و برای هر پروژه راه‌حلی متناسب با هدف و بودجه انتخاب می‌کنم. فارسی، انگلیسی، عربی و ترکی.", sayHello: "سلام کنید", workTitle: "کارهای منتخب", workNote: "طراحی و توسعهٔ وب برای بازارهای گوناگون", watchDesc: "فروشگاه ساعت لوکس · تجربهٔ سه‌بعدی و فروش آنلاین", restaurantDesc: "رستوران · سفارش آنلاین و منوی دیجیتال", corporateDesc: "ساختمانی · سامانهٔ محتوای دوزبانه", ezoneDesc: "پلتفرم مدیریت گمرک، انبار و تولید", fitDesc: "باشگاه ورزشی · داشبورد مربی و ورزشکار", projectsNote: "برای دیدن جزئیات هر پروژه، سایت زنده را باز کنید.", skillsTitle: "مهارت‌ها و ابزارها", skillsIntro: "برای هر مسئله، ابزار مناسب را انتخاب می‌کنم؛ ساده، سنجیده و متناسب با هدف پروژه.", ctaTitle: <>برای پروژه‌تان ایده‌ای دارید؟<br /><em>بیایید به آن جان بدهیم.</em></>,
+    bio1: "من فاطمه رستمی هستم؛ توسعه‌دهنده فول‌استک و مترجم چندزبانه در شیراز. با تمرکز بر نیازهای واقعی کسب‌وکارها، راهکارهای دیجیتال طراحی و توسعه می‌دهم که فراتر از یک وب‌سایت ساده هستند؛ تجربه‌هایی هوشمند، کاربردی، مقیاس‌پذیر و هماهنگ با اهداف و فرایندهای هر کسب‌وکار. حوزه فعالیت من شامل طراحی و توسعه وب‌سایت‌های حرفه‌ای، ساخت وب‌اپلیکیشن‌های اختصاصی، توسعه فرانت‌اند و بک‌اند، طراحی پایگاه داده و یکپارچه‌سازی APIها است. همچنین با بهره‌گیری از اصول بهینه‌سازی موتورهای جست‌وجو (SEO) و بهینه‌سازی برای موتورهای جست‌وجوی هوش مصنوعی (GEO)، به افزایش دیده‌شدن کسب‌وکارها در فضای دیجیتال کمک می‌کنم. در کنار توسعه وب، بر اتوماسیون‌سازی فرایندهای کسب‌وکار و هوشمندسازی وب‌سایت‌ها و سیستم‌های مدیریتی تمرکز دارم. با استفاده از ابزارهای اتوماسیون، هوش مصنوعی، ربات‌های هوشمند و یکپارچه‌سازی سرویس‌های مختلف، فرایندهای تکراری را ساده‌تر می‌کنم، ارتباط میان سیستم‌ها را بهبود می‌دهم و به کسب‌وکارها کمک می‌کنم کارآمدتر عمل کنند. نگاه من به توسعه نرم‌افزار، ترکیبی از تفکر تحلیلی، خلاقیت، شناخت نیاز کاربر و تصمیم‌گیری فنی مسئولانه است. در هر پروژه تلاش می‌کنم میان طراحی تجربه کاربری، کیفیت کدنویسی، عملکرد فنی و اهداف تجاری تعادل ایجاد کنم. هدف من تبدیل ایده‌ها به راهکارهای دیجیتال قابل اعتماد و توسعه‌پذیر است؛ راهکارهایی که امروز نیازهای کسب‌وکار را برطرف کنند و برای رشد و تغییرات آینده نیز آماده باشند.", bio2: "", sayHello: "سلام کنید", workTitle: "کارهای منتخب", workNote: "طراحی و توسعهٔ وب برای بازارهای گوناگون", watchDesc: "فروشگاه ساعت لوکس · تجربهٔ سه‌بعدی و فروش آنلاین", restaurantDesc: "رستوران · سفارش آنلاین و منوی دیجیتال", corporateDesc: "ساختمانی · سامانهٔ محتوای دوزبانه", ezoneDesc: "پلتفرم مدیریت گمرک، انبار و تولید", fitDesc: "باشگاه ورزشی · داشبورد مربی و ورزشکار", projectsNote: "برای دیدن جزئیات هر پروژه، سایت زنده را باز کنید.", skillsTitle: "مهارت‌ها و ابزارها", skillsIntro: "برای هر مسئله، ابزار مناسب را انتخاب می‌کنم؛ ساده، سنجیده و متناسب با هدف پروژه.", ctaTitle: <>برای پروژه‌تان ایده‌ای دارید؟<br /><em>بیایید به آن جان بدهیم.</em></>,
     contactTitle: "دربارهٔ پروژه‌تان بنویسید", name: "نام", email: "ایمیل", message: "چند خط دربارهٔ پروژه", send: "ارسال درخواست", sending: "در حال ارسال…", success: "درخواست شما ثبت شد؛ به‌زودی با شما تماس می‌گیرم.", error: "ارسال انجام نشد. کمی بعد دوباره تلاش کنید.", footer: "طراحی و توسعه با دقت در شیراز", visit: "مشاهدهٔ سایت", role: "توسعه‌دهندهٔ فول‌استک · وب تعاملی"
   },
   en: {
@@ -31,20 +32,10 @@ const projects = [
 
 export function Portfolio({ locale }: Props) {
   const t = content[locale];
-  useEffect(() => {
-    const saved = localStorage.getItem("portfolio-theme");
-    const preferred = saved === "light" || saved === "dark" ? saved : (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    document.documentElement.dataset.theme = preferred;
-  }, []);
-  function toggleTheme() {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem("portfolio-theme", next);
-  }
   const schema = { "@context": "https://schema.org", "@type": "Person", name: "Fatemeh Rostami", alternateName: "فاطمه رستمی", jobTitle: "Full-Stack Web Developer", url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000", email: "fatimarostami963369@gmail.com", address: { "@type": "PostalAddress", addressLocality: "Shiraz", addressRegion: "Fars", addressCountry: "IR" }, knowsAbout: ["Web development", "React", "Next.js", "E-commerce", "WordPress", "PostgreSQL"] };
   return <main className="pf" dir={t.direction}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-    <header className="topbar"><a className="brand-logo" href={locale === "fa" ? "/" : "/en"} aria-label="Fatemeh Rostami"><Image src="/brand/fatemeh-rostami.webp" alt="Fatemeh Rostami FR logo" width={210} height={200} priority /></a><nav aria-label="Main navigation"><a href="#home">{t.navHome}</a><a href="#services">{t.navServices}</a><a href="#work">{t.navWork}</a><a href="#skills">{t.navSkills}</a><a href={locale === "fa" ? "/about" : "/en/about"}>{t.navAbout}</a></nav><div className="head-actions"><button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={locale === "fa" ? "تغییر تم روشن و تیره" : "Toggle light and dark theme"}>◐</button><a className="lang" href={t.languageHref}><Image src={locale === "fa" ? "/brand/flags/gb.svg" : "/brand/flags/ir.svg"} alt="" aria-hidden width={22} height={15}/><span>{t.language}</span></a><a className="contact-link" href="#contact">{t.navContact} <span>↗</span></a></div></header>
+    <SiteHeader locale={locale} />
     <section className="hero wrap" id="home"><div className="hero-copy"><p className="eyebrow"><i />{t.eyebrow}</p><h1>{t.title}</h1><p className="intro">{t.intro}</p><div className="hero-links"><a className="button" href="#work"><span>{t.seeWork}</span><b>↙</b></a><a className="quiet-link" href="#contact">{t.startProject} <b>↗</b></a></div></div><div className="hero-art" aria-label="Abstract web development illustration">
       <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/>
       <div className="portrait-frame"><Image src="/brand/fatemeh-workspace-wide.webp" alt={locale === "fa" ? "فاطمه رستمی، طراح و توسعه‌دهندهٔ وب" : "Fatemeh Rostami, web designer and developer"} fill priority sizes="(max-width: 760px) 96vw, (max-width: 1180px) 52vw, 620px" /></div>
