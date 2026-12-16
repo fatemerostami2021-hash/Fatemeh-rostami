@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.next-*
+out/
+build/
+.env
+.env.*
+!.env.example
+!.env.sample
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+
+# Unrelated visual reference, not part of this portfolio
+/public/brand/aafa2ee8cc3b569c907e4f944e6df378.webp
