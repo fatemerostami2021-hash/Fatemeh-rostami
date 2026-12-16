@@ -2,7 +2,7 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://fatemeh-rostami.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Fatemeh Rostami | Web Developer in Shiraz",

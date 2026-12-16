@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
+import { services } from "@/lib/services";
 
-const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const base = process.env.NEXT_PUBLIC_SITE_URL || "https://fatemeh-rostami.vercel.app";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    ...["/about", "/contact", "/en/about", "/en/contact", ...services.flatMap(s => [`/services/${s.slug}`, `/en/services/${s.slug}`])].map(path => ({ url: base + path })),
     { url: base, alternates: { languages: { fa: base, en: `${base}/en` } }, changeFrequency: "monthly", priority: 1 },
     { url: `${base}/en`, alternates: { languages: { fa: base, en: `${base}/en` } }, changeFrequency: "monthly", priority: 0.8 },
   ];
