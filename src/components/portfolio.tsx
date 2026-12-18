@@ -1,3 +1,4 @@
+import { HeroMotion } from "@/components/hero-motion";
 import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
 import { SITE_URL } from "@/lib/services";
@@ -33,13 +34,9 @@ export function Portfolio({ locale }: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfessionalService", name: locale === "fa" ? "فاطمه رستمی | طراحی، اتوماسیون و بهینه‌سازی وبسایت در شیراز" : "Fatemeh Rostami | Web design, automation & optimization in Shiraz", url: SITE_URL, telephone: "+989177892994", areaServed: "Shiraz, Iran", address: { "@type": "PostalAddress", addressLocality: "Shiraz", addressCountry: "IR" }, serviceType: ["Web design", "Web development", "Automation", "SEO", "Website optimization"] }).replace(/</g, "\\u003c") }} />
     <SiteHeader locale={locale} />
     <section className="hero wrap" id="home"><div className="hero-copy"><p className="eyebrow"><i />{t.eyebrow}</p><h1>{t.title}</h1><p className="intro">{t.intro}</p><div className="hero-links"><a className="button" href={locale==="fa"?"/projects":"/en/projects"}><span>{t.seeWork}</span><b>↙</b></a><a className="quiet-link" href={locale==="fa"?"/contact":"/en/contact"}>{t.startProject} <b>↗</b></a></div></div><div className="hero-art" aria-label="Abstract web development illustration">
-      <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/>
+      <HeroMotion/>
       <div className="portrait-frame"><Image src="/brand/fatemeh-workspace-wide.webp" alt={locale === "fa" ? "فاطمه رستمی، طراح و توسعه‌دهنده وب" : "Fatemeh Rostami, web designer and developer"} fill priority sizes="(max-width: 760px) 96vw, (max-width: 1180px) 52vw, 620px" /></div>
-      <div className="skill-chip chip-react" aria-hidden="true"><b>⚛</b> React</div>
-      <div className="skill-chip chip-next" aria-hidden="true"><b>N</b> Next.js</div>
-      <div className="skill-chip chip-db" aria-hidden="true"><b>▤</b> PostgreSQL</div>
-      <div className="skill-chip chip-seo" aria-hidden="true"><b>⌕</b> SEO · GEO</div>
-      <div className="code-cube" aria-hidden="true"><span className="cube-face cube-front">&lt;/&gt;</span><span className="cube-face cube-back">&#123; &#125;</span><span className="cube-face cube-right">API</span><span className="cube-face cube-left">UI</span><span className="cube-face cube-top">01</span><span className="cube-face cube-bottom">WEB</span></div>
+
     </div><div className="hero-foot"><span>{t.scroll}</span><span className="mono">29.5918° N &nbsp; 52.5837° E</span></div></section>
     <section className="services-section" id="services"><ScrollFX /><div className="wrap"><div className="services-heading"><span className="section-index">{locale === "fa" ? "خدمات" : "SERVICES"}</span><h2 data-type><Words text={t.servicesTitle}/></h2><p>{t.servicesIntro}</p></div><ServiceFilter locale={locale}/></div></section>
     <section className="work-section" id="work"><div className="wrap"><div className="section-heading"><span className="section-index">{locale === "fa" ? "پروژه‌ها" : "SELECTED WORK"}</span><h2 data-type><Words text={locale === "fa" ? "وب‌سایت‌هایی که ساخته‌ام" : "Websites I have built"}/></h2></div><Showcase locale={locale} compact/></div></section>

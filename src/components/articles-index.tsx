@@ -4,9 +4,9 @@ import Link from "next/link";
 import { Search, Clock } from "lucide-react";
 import { posts, postCats } from "@/lib/posts";
 
-export function ArticlesIndex({ locale }: { locale: "fa" | "en" }) {
+export function ArticlesIndex({ locale, category = "all" }: { locale: "fa" | "en"; category?: string }) {
   const fa = locale === "fa", base = fa ? "" : "/en", cats = postCats(fa);
-  const [cat, setCat] = useState("all"), [q, setQ] = useState("");
+  const [cat, setCat] = useState(() => Object.hasOwn(cats, category) ? category : "all"), [q, setQ] = useState("");
   const term = q.trim().toLowerCase();
   const list = posts.filter(p => (cat === "all" || p.cat === cat) && `${p[locale].title} ${p[locale].body[0]}`.toLowerCase().includes(term));
   return <>

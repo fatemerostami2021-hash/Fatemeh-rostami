@@ -6,11 +6,11 @@ import { ExternalLink, X, MessageCircle, BadgeDollarSign } from "lucide-react";
 import { sites, siteCats, catLabels } from "@/lib/sites";
 import { PHONE } from "@/lib/services";
 
-export function Showcase({ locale, compact = false }: { locale: "fa" | "en"; compact?: boolean }) {
+export function Showcase({ locale, compact = false, initialCategory = "all" }: { locale: "fa" | "en"; compact?: boolean; initialCategory?: string }) {
   const fa = locale === "fa", base = fa ? "" : "/en";
   const ref = useRef<HTMLDialogElement>(null);
   const [cur, setCur] = useState(sites[0]);
-  const [cat, setCat] = useState<keyof ReturnType<typeof catLabels>>("all");
+  const [cat, setCat] = useState<keyof ReturnType<typeof catLabels>>(() => Object.hasOwn(catLabels(fa), initialCategory) ? initialCategory as keyof ReturnType<typeof catLabels> : "all");
   const labels = catLabels(fa);
   const list = sites.filter(s => cat === "all" || siteCats[s.id] === cat);
   const tilt = (e: PointerEvent<HTMLDivElement>) => {
