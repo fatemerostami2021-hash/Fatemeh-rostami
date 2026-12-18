@@ -323,3 +323,12 @@ html[lang="fa-IR"] .eyebrow{font-family:var(--fa),sans-serif;letter-spacing:0;te
 .hero-art{grid-column:2!important;grid-row:2/span 2!important;min-height:0!important;margin:0!important;align-self:stretch;overflow:hidden;border-radius:18px;border:1px solid #b8913f}
 .hero-art .portrait-frame{position:absolute!important;inset:0;width:100%!important;height:100%!important;transform:none!important;border-radius:0}.hero-art .portrait-frame img{object-fit:cover;object-position:64% 40%}
 .hero-art .skill-chip,.hero-art .code-cube,.hero-art .orbit{display:none!important}}
+
+.skills{overflow-x:clip}.rails{min-width:0;overflow:hidden;display:grid;gap:18px;padding-block:26px;align-content:center;contain:paint;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rail{overflow:hidden;padding-block:22px}.rail-track{display:flex;gap:18px;width:max-content;animation:rail var(--t,50s) linear infinite;will-change:transform}.rail:hover .rail-track,.rail:focus-within .rail-track{animation-play-state:paused}
+.rail-tile{flex:none;width:118px;display:grid;justify-items:center;gap:8px;padding:16px 8px;border:1px solid #b8913f80;border-radius:18px;background:linear-gradient(145deg,#fffdf6,#e9dcc0);color:#1c1710;text-decoration:none;box-shadow:0 6px 0 #8a6a2c,0 14px 22px #0006;animation:wave 3.6s ease-in-out infinite;transition:box-shadow .2s}
+.rail-tile:hover,.rail-tile:focus-visible{outline:2px solid #e0b06d;box-shadow:0 6px 0 #8a6a2c,0 18px 30px #000a}.rail-tile svg{width:40px;height:40px}.rail-tile b{font:700 11px var(--mono);text-align:center}
+@keyframes rail{to{transform:translateX(-50%)}}@keyframes railR{from{transform:translateX(-50%)}to{transform:translateX(0)}}@keyframes wave{50%{translate:0 -18px}}
+@media(hover:none),(pointer:coarse){.rail-track{animation-duration:calc(var(--t,50s)*1.4)}}
+@media(max-width:900px){.rails{padding-block:12px}.rail-tile{width:96px}}
+@media(prefers-reduced-motion:reduce){.rail-track{animation:none!important;flex-wrap:wrap;width:auto}.rail-tile{animation:none}.rail-tile.dup{display:none}}
