@@ -8,7 +8,7 @@ import { catLabels } from "@/lib/sites";
 
 const icons = [Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge];
 
-export function MegaMenu({ locale, open, setOpen }: { locale: "fa" | "en"; open: boolean; setOpen: (v: boolean) => void }) {
+export function MegaMenu({ locale, open, setOpen, onNavigate }: { locale: "fa" | "en"; open: boolean; setOpen: (v: boolean) => void; onNavigate: (href: string, scroll: number) => void }) {
   const fa = locale === "fa", base = fa ? "" : "/en";
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -22,11 +22,21 @@ export function MegaMenu({ locale, open, setOpen }: { locale: "fa" | "en"; open:
     document.addEventListener("pointerdown", out);
     return () => { document.removeEventListener("keydown", key); document.removeEventListener("pointerdown", out); };
   }, [open, setOpen]);
+  useEffect(() => {
+    if (!open) return;
+    const panel = box.current?.querySelector<HTMLElement>(".mega");
+    if (panel) panel.scrollTop = Number(sessionStorage.getItem("portfolio-filter-scroll") || 0);
+  }, [open]);
   const close = () => setOpen(false);
   return <div ref={box} className="mega-host">
-    {open && <div id="mega-panel" className="mega" dir={fa ? "rtl" : "ltr"} aria-label={fa ? "پیمایش سریع" : "Quick navigation"}>
-      <button type="button" className="mega-close" onClick={close} aria-label={fa ? "بستن" : "Close"}><X size={18}/></button>
-      <p className="mega-h">{fa ? "دسترسی سریع" : "Quick navigation"}</p>
+    {open && <div id="mega-panel" className="mega" onClickCapture={e => {
+      const target = e.target;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !(target instanceof Element)) return;
+      const link = target.closest("a");
+      if (link) onNavigate(link.getAttribute("href") || "/", e.currentTarget.scrollTop);
+    }} dir={fa ? "rtl" : "ltr"} aria-label={fa ? "پیمایش سریع" : "Quick navigation"}>
+      <div className="mega-panel-head"><p className="mega-h">{fa ? "دسترسی سریع" : "Quick navigation"}</p>
+        <button type="button" className="mega-close" onClick={close} aria-label={fa ? "بستن فیلتر" : "Close filter"}><X size={18}/></button></div>
       <div className="mega-destinations">
         <Link href={base + "/projects"} onClick={close}>{fa ? "همه پروژه‌ها" : "All projects"}</Link>
         <Link href={base + "/articles"} onClick={close}>{fa ? "همه مقاله‌ها" : "All articles"}</Link>

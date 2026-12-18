@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { SlidersHorizontal, X, Sun, Moon, MessageCircle, Bot } from "lucide-react";
 import { TopBar } from "./top-bar";
@@ -26,6 +27,23 @@ export function SiteHeader({ locale, isAbout = false, isContact = false, service
   const [chat, setChat] = useState(false);
   const [ever, setEver] = useState(false);
   const [filter, setFilter] = useState(false);
+  const [filterReturn, setFilterReturn] = useState(false);
+  const pathname = usePathname();
+  useEffect(() => {
+    const matches = sessionStorage.getItem("portfolio-filter-destination") === pathname;
+    const frame = requestAnimationFrame(() => setFilterReturn(matches));
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
+  function rememberFilter(href: string, scroll: number) {
+    sessionStorage.setItem("portfolio-filter-destination", new URL(href, location.origin).pathname);
+    sessionStorage.setItem("portfolio-filter-scroll", String(scroll));
+    setFilterReturn(true); setFilter(false);
+  }
+  function dismissFilterReturn() {
+    sessionStorage.removeItem("portfolio-filter-destination");
+    sessionStorage.removeItem("portfolio-filter-scroll");
+    setFilterReturn(false);
+  }
 
   useEffect(() => {
     const saved = localStorage.getItem("portfolio-theme");
@@ -78,7 +96,11 @@ export function SiteHeader({ locale, isAbout = false, isContact = false, service
         {menu ? <X size={24}/> : <><i/><i/><i/></>}
       </button>
     </header>
-    <MegaMenu locale={locale} open={filter} setOpen={setFilter}/>
+    <MegaMenu locale={locale} open={filter} setOpen={setFilter} onNavigate={rememberFilter} />
+    {filterReturn && !filter && <div className="filter-return-bar">
+      <button type="button" onClick={() => { setFilter(true); setMenu(false); setChat(false); }}>{fa ? "بازگشت به فیلتر و انتخاب موضوع دیگر" : "Back to filter and choose another topic"}</button>
+      <button type="button" onClick={dismissFilterReturn} aria-label={fa ? "بستن بازگشت" : "Dismiss return"}><X size={18}/></button>
+    </div>}
     <div className="dock" role="toolbar" aria-label={fa ? "میان‌بر" : "Shortcuts"}>
       <button type="button" onClick={toggleTheme} aria-label={themeLabel}>{theme === "dark" ? <Sun size={20}/> : <Moon size={20}/>}</button>
       <button type="button" onClick={() => { setFilter(v => !v); setMenu(false); setChat(false); }} aria-expanded={filter} aria-label={fa ? "فیلتر" : "Filter"}><SlidersHorizontal size={20}/></button>
