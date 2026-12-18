@@ -1,31 +1,44 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Bot, Send, X } from "lucide-react";
 import { services, PHONE } from "@/lib/services";
-import { posts } from "@/lib/posts";
+import { entries, serviceKeys, serviceOrder } from "@/lib/faq";
 
-const norm = (s: string) => s.toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک");
+type Msg = { me?: boolean; text: string; href?: string; chips?: string[]; wa?: string };
+const norm = (s: string) => s.toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[\u200c]/g, " ").replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
+const has = (t: string, keys: string) => keys.split(",").some(k => { const n = norm(k); return n && (n.length <= 2 ? ` ${t} `.includes(` ${n} `) : t.includes(n)); });
+const intents: [string, string][] = [["price", "قیمت,هزینه,تعرفه,چند,price,cost,how much"], ["time", "زمان,مدت,چقدر طول,تحویل,time,how long,deadline"], ["process", "مراحل,روند,چطور,process,steps"], ["maintenance", "پشتیبانی,نگهداری,support,maintenance"], ["start", "شروع,سفارش,start,order"]];
+const alias: Record<string, string> = { speed: "mobile", seo: "google", automation: "whatsappint", app: "admin", web: "wordpress", support: "maintenance" };
+const hard = "قرارداد,تخفیف,فوری,اضطراری,مناقصه,contract,discount,urgent,asap,tender";
+
 export function SiteChat({ locale, open, onClose }: { locale: "fa" | "en"; open: boolean; onClose: () => void }) {
-  const fa = locale === "fa", base = fa ? "" : "/en";
-  const [msgs, setMsgs] = useState<{ me?: boolean; text: string; href?: string }[]>([{ text: fa ? "سلام! دربارهٔ خدمات، سئو، قیمت یا نمونه‌کارها بپرسید." : "Hi! Ask about services, SEO, pricing or past work." }]);
-  const [q, setQ] = useState("");
-  const wa = `https://wa.me/${PHONE.slice(1)}`;
-  function reply(text: string) {
-    const t = norm(text);
-    const svc = services.find(s => s.slug.split("-").some(k => k.length > 2 && t.includes(k)) || t.includes(norm(s.fa.name).split(" ")[1] || "§") || t.includes(norm(s.en.name).split(" ")[0]));
-    const post = posts.find(p => p.slug.split("-").some(k => k.length > 3 && t.includes(k)));
-    if (/قیمت|هزینه|price|cost|quote/.test(t)) return { text: fa ? "قیمت به نوع و امکانات پروژه بستگی دارد. برای برآورد دقیق، پروژه‌تان را در واتساپ بفرستید." : "Pricing depends on scope and features. Send your project on WhatsApp for an estimate.", href: wa };
-    if (/سلام|hello|hi\b/.test(t)) return { text: fa ? "سلام! چه کمکی از من برمی‌آید؟" : "Hello! How can I help?" };
-    if (svc) return { text: svc[locale].text, href: `${base}/services/${svc.slug}` };
-    if (post) return { text: post[locale].title, href: `${base}/blog/${post.slug}` };
-    if (/نمونه|پروژه|work|project|portfolio/.test(t)) return { text: fa ? "نمونه‌کارها را در بخش پروژه‌ها ببینید." : "See the Projects section.", href: `${base || "/"}#work` };
-    return { text: fa ? "پاسخ دقیقی ندارم؛ این دستیار از محتوای سایت جواب می‌دهد و هوش مصنوعی مولد نیست. مستقیم در واتساپ بپرسید." : "I don't have a precise answer; this assistant answers from the site's content and isn't generative AI. Ask directly on WhatsApp.", href: wa };
+  const fa = locale === "fa", L = fa ? 0 : 1, base = fa ? "" : "/en";
+  const wa = (q?: string) => `https://wa.me/${PHONE.slice(1)}${q ? `?text=${encodeURIComponent((fa ? "سلام، سؤالم این است: " : "Hello, my question: ") + q)}` : ""}`;
+  const hello = entries.hello;
+  const [msgs, setMsgs] = useState<Msg[]>([{ text: hello.a[L], chips: hello.next }]);
+  const [q, setQ] = useState(""); const miss = useRef(0); const end = useRef<HTMLDivElement>(null);
+  const show = (id0: string): Msg => { const id = alias[id0] ?? id0; return { text: entries[id].a[L], chips: entries[id].next, href: id === "contact" ? wa() : undefined }; };
+  const chipLabel = (id0: string) => { const id = alias[id0] ?? id0; return id === "services" ? (fa ? "خدمات چیست؟" : "What services?") : entries[id]?.q[L] ?? id; };
+  function reply(raw: string): Msg {
+    const t = norm(raw), svcSlug = serviceOrder.find(s => has(t, serviceKeys.find(k => k[0] === s)![1]));
+    const intent = intents.find(i => has(t, i[1]))?.[0];
+    if (hard && has(t, hard) || t.length > 140) { miss.current = 0; return { text: fa ? "این موضوع جزئیات خاصی دارد؛ بهتر است مستقیم در مشاوره بررسی شود. سؤالتان را با یک کلیک در واتساپ بفرستید." : "This needs a closer look; best handled directly in a consultation. Send your question on WhatsApp in one click.", wa: wa(raw) }; }
+    if (svcSlug && intent && (intent === "price" || intent === "time")) { const s = services.find(x => x.slug === svcSlug)!; miss.current = 0; return { text: (fa ? `${s.fa.name}: ` : `${s.en.name}: `) + entries[intent].a[L], chips: ["start", "contact"], wa: wa(raw) }; }
+    if (svcSlug && !intent) { const s = services.find(x => x.slug === svcSlug)!; miss.current = 0; return { text: s[locale].text, href: `${base}/services/${svcSlug}`, chips: ["price", "time", "portfolio"] }; }
+    const hit = Object.entries(entries).map(([id, e]) => [id, e.k.split(",").filter(k => has(t, k)).reduce((n, k) => n + norm(k).length, 0)] as const).sort((a, b) => b[1] - a[1])[0];
+    if (hit && hit[1] >= 3) { miss.current = 0; return show(hit[0]); }
+    miss.current++;
+    return miss.current >= 2 ? { text: fa ? "پاسخ دقیقی ندارم. بهتر است سؤالتان را مستقیم در واتساپ بپرسید تا پاسخ کامل بگیرید." : "I don't have an exact answer. Please ask directly on WhatsApp for a full reply.", wa: wa(raw) } : { text: fa ? "متوجه نشدم. می‌توانید یکی از گزینه‌ها را انتخاب کنید یا سؤال را دقیق‌تر بنویسید." : "I didn't get that. Pick an option or rephrase your question.", chips: ["services", "price", "portfolio", "contact"] };
   }
-  function send(e: React.FormEvent) { e.preventDefault(); const text = q.trim(); if (!text) return; setQ(""); setMsgs(m => [...m, { me: true, text }, reply(text)]); }
+  const push = (me: string, r: Msg) => { setMsgs(m => [...m, { me: true, text: me }, r]); setTimeout(() => end.current?.scrollIntoView({ block: "end" }), 30); };
+  const chip = (id0: string) => { const id = alias[id0] ?? id0; return id === "services" ? push(chipLabel(id), { text: fa ? "خدمات: وب‌سایت، اپلیکیشن، هوش مصنوعی و اتوماسیون، UX/UI، سئو، امنیت و بهینه‌سازی. کدام را بیشتر بدانید؟" : "Services: websites, apps, AI & automation, UX/UI, SEO, security and optimization. Which one?", chips: ["shop", "google", "ai", "price"] }) : push(chipLabel(id), show(id)); };
+  function send(e: React.FormEvent) { e.preventDefault(); const text = q.trim(); if (!text) return; setQ(""); push(text, reply(text)); }
   if (!open) return null;
   return <section className="chat-panel" role="dialog" aria-label={fa ? "دستیار آنلاین" : "Online assistant"} dir={fa ? "rtl" : "ltr"}>
     <header><b><Bot size={16} /> {fa ? "دستیار آنلاین" : "Online assistant"}</b><button type="button" onClick={onClose} aria-label={fa ? "بستن" : "Close"}><X size={16} /></button></header>
-    <div className="chat-log" role="log" aria-live="polite">{msgs.map((m, i) => <p key={i} className={m.me ? "me" : ""}>{m.text}{m.href && <a href={m.href} target={m.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"> {fa ? "مشاهده ↗" : "Open ↗"}</a>}</p>)}</div>
-    <form onSubmit={send}><input value={q} onChange={e => setQ(e.target.value)} maxLength={200} placeholder={fa ? "سؤال خود را بنویسید…" : "Type your question…"} aria-label={fa ? "سؤال" : "Question"} /><button type="submit" aria-label={fa ? "ارسال" : "Send"}><Send size={16} /></button></form>
+    <div className="chat-log" role="log" aria-live="polite">{msgs.map((m, i) => <div key={i} className={m.me ? "me" : ""}><p className={m.me ? "me" : ""}>{m.text}{m.href && <a href={m.href} target={m.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"> {fa ? "مشاهده ↗" : "Open ↗"}</a>}</p>
+      {m.wa && <a className="chat-wa" href={m.wa} target="_blank" rel="noopener noreferrer">{fa ? "ادامه در واتساپ ↗" : "Continue on WhatsApp ↗"}</a>}
+      {m.chips && i === msgs.length - 1 && <div className="chat-chips">{m.chips.map(c => <button type="button" key={c} onClick={() => chip(c)}>{chipLabel(c)}</button>)}</div>}</div>)}<div ref={end} /></div>
+    <form onSubmit={send}><input value={q} onChange={e => setQ(e.target.value)} maxLength={300} placeholder={fa ? "سؤال خود را بنویسید…" : "Type your question…"} aria-label={fa ? "سؤال" : "Question"} /><button type="submit" aria-label={fa ? "ارسال" : "Send"}><Send size={16} /></button></form>
   </section>;
 }
