@@ -7,7 +7,7 @@ export const entries: Record<string, { q: [string, string]; k: string; a: [strin
 ],
 "k": "کی هستی,معرفی,درباره,who are you,about you,introduce",
 "a": [
-"من فاطمه رستمی هستم؛ توسعه‌دهندهٔ فول‌استک و فریلنسر در شیراز. وب‌سایت، وب‌اپلیکیشن، اتوماسیون و سئو می‌سازم.",
+"من فاطمه رستمی هستم؛ توسعه‌دهنده فول‌استک و فریلنسر در شیراز. وب‌سایت، وب‌اپلیکیشن، اتوماسیون و سئو می‌سازم.",
 "I'm Fatemeh Rostami, a full-stack developer and freelancer in Shiraz. I build websites, web apps, automation and SEO."
 ],
 "next": [
@@ -38,7 +38,7 @@ export const entries: Record<string, { q: [string, string]; k: string; a: [strin
 ],
 "k": "دورکار,آنلاین,از راه دور,remote,online,خارج از ایران,abroad",
 "a": [
-"بله، همهٔ مراحل از جلسهٔ اول تا تحویل آنلاین انجام می‌شود.",
+"بله، همه مراحل از جلسه اول تا تحویل آنلاین انجام می‌شود.",
 "Yes, everything from the first call to delivery happens online."
 ],
 "next": [
@@ -53,7 +53,7 @@ export const entries: Record<string, { q: [string, string]; k: string; a: [strin
 ],
 "k": "تماس,ارتباط,شماره,تلفن,تماس بگیرم,contact,phone,call,reach,number",
 "a": [
-"از دکمهٔ واتساپ یا تماس بالای سایت استفاده کنید، یا صفحهٔ تماس را پر کنید. شمارهٔ تماس: ‎+98 917 789 2994.",
+"از دکمه واتساپ یا تماس بالای سایت استفاده کنید، یا صفحه تماس را پر کنید. شماره تماس: ‎+98 917 789 2994.",
 "Use the WhatsApp or call button at the top, or fill in the contact page. Phone: +98 917 789 2994."
 ],
 "next": [
@@ -68,8 +68,8 @@ export const entries: Record<string, { q: [string, string]; k: string; a: [strin
 ],
 "k": "قیمت,هزینه,تعرفه,چند,چقدر میشه,price,cost,how much,rate,budget,بودجه",
 "a": [
-"قیمت به نوع پروژه، تعداد صفحه‌ها، امکانات (فروشگاه، پنل، چندزبانه) و زمان‌بندی بستگی دارد و عدد ثابتی ندارم. برای برآورد دقیق، پروژه‌تان را در واتساپ توضیح دهید.",
-"Pricing depends on project type, pages, features (store, admin, multilingual) and timeline; there's no fixed number. Describe your project on WhatsApp for an estimate."
+"قیمت به نوع پروژه، تعداد صفحه‌ها، امکانات (فروشگاه، پنل، چندزبانه) و زمان‌بندی بستگی دارد و عدد ثابتی ندارم. برای برآورد دقیق، پروژه‌تان را در واتساپ توضیح دهید. تعرفه پلن‌ها در صفحه «تعرفه‌ها» است.",
+"Pricing depends on project type, pages, features (store, admin, multilingual) and timeline; there's no fixed number. Describe your project on WhatsApp for an estimate. Plans are on the Pricing page."
 ],
 "next": [
 "time",
@@ -84,7 +84,7 @@ export const entries: Record<string, { q: [string, string]; k: string; a: [strin
 ],
 "k": "زمان,مدت,چقدر طول,کی تحویل,تحویل,time,how long,deadline,duration,timeline",
 "a": [
-"مدت کار به حجم پروژه و سرعت ارسال محتوا و بازخورد شما بستگی دارد. بعد از دیدن جزئیات، بازهٔ واقعی را اعلام می‌کنم.",
+"مدت کار به حجم پروژه و سرعت ارسال محتوا و بازخورد شما بستگی دارد. بعد از دیدن جزئیات، بازه واقعی را اعلام می‌کنم.",
 "Duration depends on scope and how quickly content and feedback arrive. I give a real range after seeing the details."
 ],
 "next": [
@@ -129,8 +129,8 @@ export const entries: Record<string, { q: [string, string]; k: string; a: [strin
 ],
 "k": "نمونه کار,نمونه,پروژه ها,سابقه,portfolio,work,examples,projects,samples",
 "a": [
-"نمونه‌کارها را در بخش «کارهای منتخب» می‌بینید: فروشگاه، رستوران، کلینیک، شرکت ساختمانی و بیشتر.",
-"See the Selected Work section: stores, restaurants, clinics, a construction company and more."
+"نمونه‌کارها را در صفحه «پروژه‌ها» می‌بینید: فروشگاه، رستوران، کلینیک، شرکت ساختمانی و بیشتر.",
+"See the Projects page: stores, restaurants, clinics, a construction company and more."
 ],
 "next": [
 "shop",
@@ -250,7 +250,7 @@ export const entries: Record<string, { q: [string, string]; k: string; a: [strin
 ],
 "k": "موبایل,تبلت,ریسپانسیو,واکنش گرا,mobile,responsive,tablet,phone",
 "a": [
-"بله؛ همهٔ سایت‌ها روی موبایل، تبلت و دسکتاپ طراحی و تست می‌شوند.",
+"بله؛ همه سایت‌ها روی موبایل، تبلت و دسکتاپ طراحی و تست می‌شوند.",
 "Yes. Every site is designed and tested for mobile, tablet and desktop."
 ],
 "next": [
@@ -260,12 +260,12 @@ export const entries: Record<string, { q: [string, string]; k: string; a: [strin
 },
 "google": {
 "q": [
-"می‌شود صفحهٔ اول گوگل شد؟",
+"می‌شود صفحه اول گوگل شد؟",
 "Can I reach Google's first page?"
 ],
 "k": "صفحه اول گوگل,رتبه,اول گوگل,google,first page,ranking,rank,top",
 "a": [
-"سئو را درست پیاده می‌کنم، اما کسی نمی‌تواند رتبهٔ اول را تضمین کند؛ رتبه به رقابت، محتوا و زمان بستگی دارد.",
+"سئو را درست پیاده می‌کنم، اما کسی نمی‌تواند رتبه اول را تضمین کند؛ رتبه به رقابت، محتوا و زمان بستگی دارد.",
 "I implement SEO properly, but nobody can guarantee a first-page rank; it depends on competition, content and time."
 ],
 "next": [
@@ -295,7 +295,7 @@ export const entries: Record<string, { q: [string, string]; k: string; a: [strin
 ],
 "k": "هاست,دامنه,سرور,ورسل,vercel,hosting,domain,server,deploy",
 "a": [
-"پروژه‌ها را روی Vercel و سرویس‌های مشابه منتشر می‌کنم. برای دامنه، دامنهٔ اختصاصی (.ir یا .com) را پیشنهاد می‌دهم.",
+"پروژه‌ها را روی Vercel و سرویس‌های مشابه منتشر می‌کنم. برای دامنه، دامنه اختصاصی (.ir یا .com) را پیشنهاد می‌دهم.",
 "I deploy on Vercel and similar services. I recommend a custom domain (.ir or .com)."
 ],
 "next": [
@@ -504,7 +504,7 @@ export const entries: Record<string, { q: [string, string]; k: string; a: [strin
 ],
 "k": "همکاری,استخدام,کار,رزومه,collaborate,hiring,job,partnership,resume",
 "a": [
-"برای همکاری یا پیشنهاد کاری از صفحهٔ تماس یا واتساپ پیام بدهید.",
+"برای همکاری یا پیشنهاد کاری از صفحه تماس یا واتساپ پیام بدهید.",
 "For collaboration or job offers, message via the contact page or WhatsApp."
 ],
 "next": [
@@ -556,7 +556,10 @@ export const entries: Record<string, { q: [string, string]; k: string; a: [strin
 "price",
 "portfolio"
 ]
-}
+},
+"pricing": {"q": ["تعرفه‌ها", "Pricing plans"], "k": "تعرفه,پلن,پلن ها,pricing,plans,packages,tariff", "a": ["سه پلن پایه، حرفه‌ای و پیشرفته را در صفحه تعرفه می‌بینید و مقایسه می‌کنید. قیمت نهایی بعد از مشاوره و بر اساس پروژه مشخص می‌شود.", "You can compare the Basic, Professional and Advanced plans on the Pricing page. Final price is set after a consultation based on your project."], "next": ["plans", "price", "contact"]},
+"plans": {"q": ["تفاوت پلن‌ها", "Plan differences"], "k": "تفاوت پلن,کدام پلن,پلن پایه,پلن حرفه ای,پلن پیشرفته,basic plan,pro plan,advanced plan,difference", "a": ["پایه: سایت معرفی. حرفه‌ای: دوزبانه، بلاگ، آنالیتیکس و انیمیشن. پیشرفته: فروشگاه، پنل مدیریت، درگاه پرداخت و دستیار آنلاین. جزئیات کامل در صفحه تعرفه است.", "Basic: a presentation site. Professional: bilingual, blog, analytics and animation. Advanced: store, admin panel, payment gateway and assistant. Full details on the Pricing page."], "next": ["price", "contact", "start"]},
+"form": {"q": ["فرم درخواست", "Request form"], "k": "فرم,ثبت درخواست,درخواست مشاوره,form,request,inquiry", "a": ["فرم درخواست پروژه در صفحه تماس است؛ نوع پروژه و توضیح کوتاه بنویسید تا پاسخ بدهم.", "The project request form is on the Contact page; describe your project type briefly and I'll reply."], "next": ["contact", "price"]}
 };
 export const serviceKeys: [string, string][] = [["web-development", "سایت,وب,فروشگاه,website,web,store"], ["app-development", "اپلیکیشن,اپ,app,application,داشبورد,پنل,dashboard"], ["ai-automation", "هوش,ai,چت بات,چتبات,chatbot,اتوماسیون,automation,n8n"], ["ux-ui-design", "ux,ui,رابط کاربری,تجربه کاربری,ux ui"], ["seo", "سئو,seo,geo"], ["web-security", "امنیت,security,هک,hack,ssl"], ["performance", "سرعت,بهینه,optimiz,speed,pagespeed,کند"]];
 export const serviceOrder = ["seo", "web-security", "performance", "ai-automation", "ux-ui-design", "app-development", "web-development"];

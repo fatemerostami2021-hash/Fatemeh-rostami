@@ -17,7 +17,7 @@ export function SiteChat({ locale, open, onClose }: { locale: "fa" | "en"; open:
   const hello = entries.hello;
   const [msgs, setMsgs] = useState<Msg[]>([{ text: hello.a[L], chips: hello.next }]);
   const [q, setQ] = useState(""); const miss = useRef(0); const end = useRef<HTMLDivElement>(null);
-  const show = (id0: string): Msg => { const id = alias[id0] ?? id0; return { text: entries[id].a[L], chips: entries[id].next, href: id === "contact" ? wa() : undefined }; };
+  const show = (id0: string): Msg => { const id = alias[id0] ?? id0; return { text: entries[id].a[L], chips: entries[id].next, href: id === "contact" ? wa() : id === "pricing" || id === "plans" || id === "price" ? `${base}/pricing` : id === "form" ? `${base}/contact` : id === "portfolio" ? `${base}/projects` : undefined }; };
   const chipLabel = (id0: string) => { const id = alias[id0] ?? id0; return id === "services" ? (fa ? "خدمات چیست؟" : "What services?") : entries[id]?.q[L] ?? id; };
   function reply(raw: string): Msg {
     const t = norm(raw), svcSlug = serviceOrder.find(s => has(t, serviceKeys.find(k => k[0] === s)![1]));

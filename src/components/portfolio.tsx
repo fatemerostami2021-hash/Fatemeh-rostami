@@ -1,15 +1,9 @@
-"use client";
-
 import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
-import { SkillLogos } from "@/components/skill-logos";
-import { services, SITE_URL } from "@/lib/services";
-import Link from "next/link";
-import { Showcase } from "@/components/showcase";
-import { Process } from "@/components/process";
+import { SITE_URL } from "@/lib/services";
+import { SkillsPanel } from "@/components/skills-panel";
+import { ServiceFilter } from "@/components/service-filter";
 import { ScrollFX, Words } from "@/components/scroll-fx";
-import { Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge, Newspaper } from "lucide-react";
-import { useState, type FormEvent } from "react";
 
 type Locale = "fa" | "en";
 type Props = { locale: Locale };
@@ -17,9 +11,9 @@ type Props = { locale: Locale };
 const content = {
   fa: {
     direction: "rtl", language: "English", languageHref: "/en", navHome: "صفحه اصلی", navServices: "خدمات", navAbout: "درباره ما", navWork: "پروژه‌ها", navSkills: "مهارت‌ها", navContact: "تماس",
-    eyebrow: "طراحی و توسعه نرم‌افزار، وب‌سایت، اپلیکیشن و راهکارهای هوش مصنوعی · SEO، امنیت و بهینه‌سازی سایت", title: <>تجربه‌های دیجیتال<br />برای <em>رشد کسب‌وکار.</em></>, intro: "من فاطمه رستمی هستم؛ طراح و توسعه‌دهندهٔ وب. به کسب‌وکارها کمک می‌کنم حضوری حرفه‌ای، سریع و قابل‌اعتماد در فضای آنلاین بسازند.", seeWork: "دیدن پروژه‌ها", startProject: "دربارهٔ پروژه‌تان گفت‌وگو کنیم", scroll: "برای آشنایی بیشتر ادامه دهید", aboutLabel: "نگاه ما", about: "وب‌سایت خوب فقط زیبا نیست؛ باید روشن و ساده کار کند، اعتماد بسازد و راه رشد کسب‌وکار را هموارتر کند.", aboutTitle: <>فناوریِ سنجیده،<br />برای تجربه‌ای انسانی.</>, servicesTitle: "خدمات طراحی و توسعهٔ وب", servicesIntro: "از شناخت نیاز تا انتشار؛ هر مرحله با هدف روشن و متناسب با نیاز پروژه پیش می‌رود.",
-    bio1: "من فاطمه رستمی هستم؛ توسعه‌دهنده فول‌استک و مترجم چندزبانه در شیراز. با تمرکز بر نیازهای واقعی کسب‌وکارها، راهکارهای دیجیتال طراحی و توسعه می‌دهم که فراتر از یک وب‌سایت ساده هستند؛ تجربه‌هایی هوشمند، کاربردی، مقیاس‌پذیر و هماهنگ با اهداف و فرایندهای هر کسب‌وکار. حوزه فعالیت من شامل طراحی و توسعه وب‌سایت‌های حرفه‌ای، ساخت وب‌اپلیکیشن‌های اختصاصی، توسعه فرانت‌اند و بک‌اند، طراحی پایگاه داده و یکپارچه‌سازی APIها است. همچنین با بهره‌گیری از اصول بهینه‌سازی موتورهای جست‌وجو (SEO) و بهینه‌سازی برای موتورهای جست‌وجوی هوش مصنوعی (GEO)، به افزایش دیده‌شدن کسب‌وکارها در فضای دیجیتال کمک می‌کنم. در کنار توسعه وب، بر اتوماسیون‌سازی فرایندهای کسب‌وکار و هوشمندسازی وب‌سایت‌ها و سیستم‌های مدیریتی تمرکز دارم. با استفاده از ابزارهای اتوماسیون، هوش مصنوعی، ربات‌های هوشمند و یکپارچه‌سازی سرویس‌های مختلف، فرایندهای تکراری را ساده‌تر می‌کنم، ارتباط میان سیستم‌ها را بهبود می‌دهم و به کسب‌وکارها کمک می‌کنم کارآمدتر عمل کنند. نگاه من به توسعه نرم‌افزار، ترکیبی از تفکر تحلیلی، خلاقیت، شناخت نیاز کاربر و تصمیم‌گیری فنی مسئولانه است. در هر پروژه تلاش می‌کنم میان طراحی تجربه کاربری، کیفیت کدنویسی، عملکرد فنی و اهداف تجاری تعادل ایجاد کنم. هدف من تبدیل ایده‌ها به راهکارهای دیجیتال قابل اعتماد و توسعه‌پذیر است؛ راهکارهایی که امروز نیازهای کسب‌وکار را برطرف کنند و برای رشد و تغییرات آینده نیز آماده باشند.", bio2: "", sayHello: "سلام کنید", workTitle: "کارهای منتخب", workNote: "طراحی و توسعهٔ وب برای بازارهای گوناگون", watchDesc: "فروشگاه ساعت لوکس · تجربهٔ سه‌بعدی و فروش آنلاین", restaurantDesc: "رستوران · سفارش آنلاین و منوی دیجیتال", corporateDesc: "ساختمانی · سامانهٔ محتوای دوزبانه", ezoneDesc: "پلتفرم مدیریت گمرک، انبار و تولید", fitDesc: "باشگاه ورزشی · داشبورد مربی و ورزشکار", projectsNote: "برای دیدن جزئیات هر پروژه، سایت زنده را باز کنید.", skillsTitle: "مهارت‌ها و ابزارها", skillsIntro: "برای هر مسئله، ابزار مناسب را انتخاب می‌کنم؛ ساده، سنجیده و متناسب با هدف پروژه.", ctaTitle: <>برای پروژه‌تان ایده‌ای دارید؟<br /><em>بیایید به آن جان بدهیم.</em></>,
-    contactTitle: "دربارهٔ پروژه‌تان بنویسید", name: "نام", email: "ایمیل", message: "چند خط دربارهٔ پروژه", send: "ارسال درخواست", sending: "در حال ارسال…", success: "درخواست شما ثبت شد؛ به‌زودی با شما تماس می‌گیرم.", error: "ارسال انجام نشد. کمی بعد دوباره تلاش کنید.", footer: "طراحی و توسعه با دقت در شیراز", visit: "مشاهدهٔ سایت", role: "توسعه‌دهندهٔ فول‌استک · وب تعاملی"
+    eyebrow: "طراحی و توسعه نرم‌افزار، وب‌سایت، اپلیکیشن و راهکارهای هوش مصنوعی · سئو، امنیت و بهینه‌سازی سایت", title: <>تجربه‌های دیجیتال<br />برای <em>رشد کسب‌وکار.</em></>, intro: "من فاطمه رستمی هستم؛ طراح و توسعه‌دهنده وب. به کسب‌وکارها کمک می‌کنم حضوری حرفه‌ای، سریع و قابل‌اعتماد در فضای آنلاین بسازند.", seeWork: "دیدن پروژه‌ها", startProject: "درباره پروژه‌تان گفت‌وگو کنیم", scroll: "برای آشنایی بیشتر ادامه دهید", aboutLabel: "نگاه ما", about: "وب‌سایت خوب فقط زیبا نیست؛ باید روشن و ساده کار کند، اعتماد بسازد و راه رشد کسب‌وکار را هموارتر کند.", aboutTitle: <>فناوری سنجیده،<br />برای تجربه‌ای انسانی.</>, servicesTitle: "خدمات طراحی و توسعه وب", servicesIntro: "از شناخت نیاز تا انتشار؛ هر مرحله با هدف روشن و متناسب با نیاز پروژه پیش می‌رود.",
+    bio1: "من فاطمه رستمی هستم؛ توسعه‌دهنده فول‌استک و مترجم چندزبانه در شیراز. با تمرکز بر نیازهای واقعی کسب‌وکارها، راهکارهای دیجیتال طراحی و توسعه می‌دهم که فراتر از یک وب‌سایت ساده هستند؛ تجربه‌هایی هوشمند، کاربردی، مقیاس‌پذیر و هماهنگ با اهداف و فرایندهای هر کسب‌وکار. حوزه فعالیت من شامل طراحی و توسعه وب‌سایت‌های حرفه‌ای، ساخت وب‌اپلیکیشن‌های اختصاصی، توسعه فرانت‌اند و بک‌اند، طراحی پایگاه داده و یکپارچه‌سازی APIها است. همچنین با بهره‌گیری از اصول بهینه‌سازی موتورهای جست‌وجو (SEO) و بهینه‌سازی برای موتورهای جست‌وجوی هوش مصنوعی (GEO)، به افزایش دیده‌شدن کسب‌وکارها در فضای دیجیتال کمک می‌کنم. در کنار توسعه وب، بر اتوماسیون‌سازی فرایندهای کسب‌وکار و هوشمندسازی وب‌سایت‌ها و سیستم‌های مدیریتی تمرکز دارم. با استفاده از ابزارهای اتوماسیون، هوش مصنوعی، ربات‌های هوشمند و یکپارچه‌سازی سرویس‌های مختلف، فرایندهای تکراری را ساده‌تر می‌کنم، ارتباط میان سیستم‌ها را بهبود می‌دهم و به کسب‌وکارها کمک می‌کنم کارآمدتر عمل کنند. نگاه من به توسعه نرم‌افزار، ترکیبی از تفکر تحلیلی، خلاقیت، شناخت نیاز کاربر و تصمیم‌گیری فنی مسئولانه است. در هر پروژه تلاش می‌کنم میان طراحی تجربه کاربری، کیفیت کدنویسی، عملکرد فنی و اهداف تجاری تعادل ایجاد کنم. هدف من تبدیل ایده‌ها به راهکارهای دیجیتال قابل اعتماد و توسعه‌پذیر است؛ راهکارهایی که امروز نیازهای کسب‌وکار را برطرف کنند و برای رشد و تغییرات آینده نیز آماده باشند.", bio2: "", sayHello: "سلام کنید", workTitle: "کارهای منتخب", workNote: "طراحی و توسعه وب برای بازارهای گوناگون", watchDesc: "فروشگاه ساعت لوکس · تجربه سه‌بعدی و فروش آنلاین", restaurantDesc: "رستوران · سفارش آنلاین و منوی دیجیتال", corporateDesc: "ساختمانی · سامانه محتوای دوزبانه", ezoneDesc: "پلتفرم مدیریت گمرک، انبار و تولید", fitDesc: "باشگاه ورزشی · داشبورد مربی و ورزشکار", projectsNote: "برای دیدن جزئیات هر پروژه، سایت زنده را باز کنید.", skillsTitle: "مهارت‌ها و ابزارها", skillsIntro: "برای هر مسئله، ابزار مناسب را انتخاب می‌کنم؛ ساده، سنجیده و متناسب با هدف پروژه.", ctaTitle: <>برای پروژه‌تان ایده‌ای دارید؟<br /><em>بیایید به آن جان بدهیم.</em></>,
+    contactTitle: "درباره پروژه‌تان بنویسید", name: "نام", email: "ایمیل", message: "چند خط درباره پروژه", send: "ارسال درخواست", sending: "در حال ارسال…", success: "درخواست شما ثبت شد؛ به‌زودی با شما تماس می‌گیرم.", error: "ارسال انجام نشد. کمی بعد دوباره تلاش کنید.", footer: "طراحی و توسعه با دقت در شیراز", visit: "مشاهده سایت", role: "توسعه‌دهنده فول‌استک · وب تعاملی"
   },
   en: {
     direction: "ltr", language: "فارسی", languageHref: "/", navHome: "Home", navServices: "Services", navAbout: "About", navWork: "Projects", navSkills: "Skills", navContact: "Contact",
@@ -29,15 +23,6 @@ const content = {
   }
 } as const;
 
-const icons = [Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge];
-
-const projects = [
-  { name: "VÉRION", url: "https://luxrious-watches-orcin.vercel.app", art: "watch-art", tag: "E-COMMERCE · 3D", desc: "watchDesc" },
-  { name: "Kabab Dagh Nan Dagh", url: "https://kababdagh.com", art: "restaurant-art", tag: "HOSPITALITY · WEB", desc: "restaurantDesc" },
-  { name: "Bonyan Sazeh", url: "https://construction-website-eosin.vercel.app", art: "corporate-art", tag: "CORPORATE · WEB", desc: "corporateDesc" },
-  { name: "E-ZONE", url: "https://e-zone-app.vercel.app", art: "ezone-art", tag: "OPERATIONS · REACT", desc: "ezoneDesc" },
-  { name: "FitZone", url: "https://gym-website-rvhj.vercel.app", art: "fit-art", tag: "FITNESS · DASHBOARD", desc: "fitDesc" },
-] as const;
 
 export function Portfolio({ locale }: Props) {
   const t = content[locale];
@@ -47,46 +32,15 @@ export function Portfolio({ locale }: Props) {
     <SiteHeader locale={locale} />
     <section className="hero wrap" id="home"><div className="hero-copy"><p className="eyebrow"><i />{t.eyebrow}</p><h1>{t.title}</h1><p className="intro">{t.intro}</p><div className="hero-links"><a className="button" href="#work"><span>{t.seeWork}</span><b>↙</b></a><a className="quiet-link" href="#contact">{t.startProject} <b>↗</b></a></div></div><div className="hero-art" aria-label="Abstract web development illustration">
       <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/>
-      <div className="portrait-frame"><Image src="/brand/fatemeh-workspace-wide.webp" alt={locale === "fa" ? "فاطمه رستمی، طراح و توسعه‌دهندهٔ وب" : "Fatemeh Rostami, web designer and developer"} fill priority sizes="(max-width: 760px) 96vw, (max-width: 1180px) 52vw, 620px" /></div>
+      <div className="portrait-frame"><Image src="/brand/fatemeh-workspace-wide.webp" alt={locale === "fa" ? "فاطمه رستمی، طراح و توسعه‌دهنده وب" : "Fatemeh Rostami, web designer and developer"} fill priority sizes="(max-width: 760px) 96vw, (max-width: 1180px) 52vw, 620px" /></div>
       <div className="skill-chip chip-react" aria-hidden="true"><b>⚛</b> React</div>
       <div className="skill-chip chip-next" aria-hidden="true"><b>N</b> Next.js</div>
       <div className="skill-chip chip-db" aria-hidden="true"><b>▤</b> PostgreSQL</div>
       <div className="skill-chip chip-seo" aria-hidden="true"><b>⌕</b> SEO · GEO</div>
       <div className="code-cube" aria-hidden="true"><span className="cube-face cube-front">&lt;/&gt;</span><span className="cube-face cube-back">&#123; &#125;</span><span className="cube-face cube-right">API</span><span className="cube-face cube-left">UI</span><span className="cube-face cube-top">01</span><span className="cube-face cube-bottom">WEB</span></div>
     </div><div className="hero-foot"><span>{t.scroll}</span><span className="mono">29.5918° N &nbsp; 52.5837° E</span></div></section>
-    <section className="services-section" id="services"><ScrollFX /><div className="wrap"><div className="services-heading"><span className="section-index">{locale === "fa" ? "خدمات" : "SERVICES"}</span><h2 data-type><Words text={t.servicesTitle}/></h2><p>{t.servicesIntro}</p></div><div className="service-grid">{services.map((item,i)=>{const Icon=icons[i];return <article key={item.slug}><span>0{i+1}</span><Icon className="service-icon" aria-hidden="true"/><h3><Link href={`${locale==="fa"?"":"/en"}/services/${item.slug}`}>{item[locale].name}</Link></h3><p>{item[locale].text}</p></article>})}<article><span>08</span><Newspaper className="service-icon" aria-hidden="true"/><h3><Link href={locale==="fa"?"/blog":"/en/blog"}>{locale==="fa"?"بلاگ":"Blog"}</Link></h3><p>{locale==="fa"?"مقاله‌هایی دربارهٔ طراحی سایت، سئو و اتوماسیون.":"Articles on websites, SEO and automation."}</p></article></div></div></section>
-    <section className="work-section" id="work"><div className="wrap"><div className="section-heading work-heading"><div><span className="section-index">{locale === "fa" ? "پروژه‌ها" : "SELECTED WORK"}</span><h2 data-type><Words text={t.workTitle}/></h2></div><span className="heading-note">{t.workNote}</span></div><Showcase locale={locale}/><div className="projects">{projects.map((project,index)=><article className={`project ${index===0?"project-wide":""}`} key={project.name}><a className={`project-image ${project.art}`} href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.visit}: ${project.name}`}><ProjectArt kind={project.art}/><span className="image-tag">{project.tag}</span><span className="open-mark">↗</span></a><div className="project-meta"><div><h3>{project.name}</h3><p>{t[project.desc]}</p></div><span className="project-kind">0{index+1} — 2025</span></div></article>)}</div><p className="projects-note">{t.projectsNote}</p></div></section>
-    <Process fa={locale==="fa"}/>
-    <section className="section wrap skills" id="skills"><div className="section-heading"><span className="section-index">{locale === "fa" ? "مهارت‌ها" : "SKILLS & TOOLS"}</span><h2 data-type><Words text={t.skillsTitle}/></h2></div><div className="skills-content"><p>{t.skillsIntro}</p><SkillLogos/></div></section>
-    <section className="intro-band"><div className="wrap band-inner"><span className="section-index">01 / {t.aboutLabel}</span><p>{t.about}</p><span className="band-star">✳</span></div></section>
-    <section className="section wrap about" id="about"><div className="section-heading"><span className="section-index">{locale === "fa" ? "دربارهٔ من" : "ABOUT"}</span><h2>{t.aboutTitle}</h2></div><div className="about-body"><p>{t.bio1}</p><p>{t.bio2}</p><a className="text-arrow" href="#contact">{t.sayHello} <span>↗</span></a></div></section>
-    <section className="cta" id="contact"><div className="wrap cta-inner"><span className="section-index">{locale === "fa" ? "تماس با من" : "START A PROJECT"}</span><h2>{t.ctaTitle}</h2><a href="mailto:fatimarostami963369@gmail.com" className="cta-button">fatimarostami963369@gmail.com <span>↗</span></a><div className="cta-orb">✳</div><ContactForm t={t}/></div></section>
-    <footer className="footer wrap"><a className="brand-logo footer-logo" href={locale === "fa" ? "/" : "/en"} aria-label="Fatemeh Rostami"><Image src="/brand/fatemeh-rostami.webp" alt="Fatemeh Rostami FR logo" width={120} height={115}/></a><span>{t.footer}</span><div className="socials"><a href="https://github.com/fatemerostami2021-hash" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:fatimarostami963369@gmail.com">Email ↗</a></div><span className="mono">© {new Date().getFullYear()} FATEMEH ROSTAMI</span></footer>
+    <section className="services-section" id="services"><ScrollFX /><div className="wrap"><div className="services-heading"><span className="section-index">{locale === "fa" ? "خدمات" : "SERVICES"}</span><h2 data-type><Words text={t.servicesTitle}/></h2><p>{t.servicesIntro}</p></div><ServiceFilter locale={locale}/></div></section>
+    <section className="section wrap skills" id="skills"><div className="section-heading"><span className="section-index">{locale === "fa" ? "مهارت‌ها" : "SKILLS & TOOLS"}</span><h2 data-type><Words text={t.skillsTitle}/></h2></div><div className="skills-content"><p>{t.skillsIntro}</p><SkillsPanel locale={locale}/></div></section>
+    <footer className="footer wrap"><a className="brand-logo footer-logo" href={locale === "fa" ? "/" : "/en"} aria-label="Fatemeh Rostami"><Image src="/brand/fatemeh-rostami.webp" alt="Fatemeh Rostami FR logo" width={120} height={115}/></a><span>{t.footer}</span><div className="socials"><a href={locale==="fa"?"/projects":"/en/projects"}>{locale==="fa"?"پروژه‌ها":"Projects"} ↗</a><a href={locale==="fa"?"/pricing":"/en/pricing"}>{locale==="fa"?"تعرفه‌ها":"Pricing"} ↗</a><a href="https://github.com/fatemerostami2021-hash" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:fatimarostami963369@gmail.com">Email ↗</a></div><span className="mono">© {new Date().getFullYear()} FATEMEH ROSTAMI</span></footer>
   </main>;
 }
-
-function ProjectArt({kind}:{kind:string}) {
-  if(kind==="watch-art") return <><div className="watch-glow"/><div className="watch-face"><i/><span>V</span><small>VÉRION</small></div></>;
-  if(kind==="restaurant-art") return <div className="plate"><span>کباب داغ<br/>نان داغ</span><i>✳</i></div>;
-  if(kind==="corporate-art") return <div className="building"><span/><span/><span/><span/><span/></div>;
-  if(kind==="ezone-art") return <div className="e-tiles"><span>E</span><span>Z</span><span>↗</span><span>01</span></div>;
-  return <div className="fit-mark">FIT<span>ZONE</span><i>+</i></div>;
-}
-
-function ContactForm({t}:{t:typeof content[Locale]}) {
-  const [status,setStatus]=useState<"idle"|"sending"|"success"|"error">("idle");
-  async function submit(event:FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setStatus("sending");
-    const target=event.currentTarget;
-    const form=new FormData(target);
-    try {
-      const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:form.get("name"),email:form.get("email"),message:form.get("message")})});
-      if(!response.ok) throw new Error("request failed");
-      target.reset(); setStatus("success");
-    } catch { setStatus("error"); }
-  }
-  return <form className="contact-form" onSubmit={submit}><h3>{t.contactTitle}</h3><label>{t.name}<input name="name" autoComplete="name" minLength={2} maxLength={120} required /></label><label>{t.email}<input name="email" type="email" autoComplete="email" maxLength={320} required /></label><label>{t.message}<textarea name="message" minLength={10} maxLength={5000} rows={4} required /></label><button className="button" type="submit" disabled={status==="sending"}>{status==="sending"?t.sending:t.send} <b>↗</b></button>{status==="success"&&<p role="status" className="form-success">{t.success}</p>}{status==="error"&&<p role="alert" className="form-error">{t.error}</p>}</form>;
-}
-
-
-

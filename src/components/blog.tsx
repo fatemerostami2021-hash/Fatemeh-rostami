@@ -8,7 +8,7 @@ type L = "fa" | "en";
 export type Props = { params: Promise<{ slug: string }> };
 export const postParams = () => posts.map(p => ({ slug: p.slug }));
 const alt = (l: L, path: string) => ({ canonical: l === "fa" ? path : `/en${path}`, languages: { "fa-IR": path, en: `/en${path}`, "x-default": path } });
-export const listMeta = (l: L): Metadata => ({ title: l === "fa" ? "بلاگ" : "Blog | Fatemeh Rostami", description: l === "fa" ? "مقاله‌هایی دربارهٔ طراحی سایت، سئو و اتوماسیون." : "Articles on websites, SEO and automation.", alternates: alt(l, "/blog") });
+export const listMeta = (l: L): Metadata => ({ title: l === "fa" ? "بلاگ" : "Blog | Fatemeh Rostami", description: l === "fa" ? "مقاله‌هایی درباره طراحی سایت، سئو و اتوماسیون." : "Articles on websites, SEO and automation.", alternates: alt(l, "/blog") });
 export async function postMeta(params: Props["params"], l: L): Promise<Metadata> {
   const { slug } = await params, p = posts.find(x => x.slug === slug);
   return p ? { title: p[l].title, description: p[l].body[0], alternates: alt(l, `/blog/${slug}`) } : {};
@@ -25,5 +25,5 @@ export async function Post({ params, locale }: { params: Props["params"]; locale
   if (!p) notFound();
   return <main className="pf" dir={locale === "fa" ? "rtl" : "ltr"}><SiteHeader locale={locale} path={`/blog/${slug}`} />
     <article className="wrap service-page"><h1>{p[locale].title}</h1>{p[locale].body.map(x => <p key={x}>{x}</p>)}
-      <Link className="button" href={locale === "fa" ? "/blog" : "/en/blog"}>{locale === "fa" ? "همهٔ مقاله‌ها" : "All articles"}</Link></article></main>;
+      <Link className="button" href={locale === "fa" ? "/blog" : "/en/blog"}>{locale === "fa" ? "همه مقاله‌ها" : "All articles"}</Link></article></main>;
 }

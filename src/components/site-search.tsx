@@ -18,7 +18,7 @@ export function SiteSearch({ locale }: { locale: "fa" | "en" }) {
   return <>
     <button type="button" className="search-btn" onClick={() => ref.current?.showModal()} aria-label={fa ? "جست‌وجو" : "Search"}><Search size={15} /> <span>{fa ? "جست‌وجو" : "Search"}</span></button>
     <dialog ref={ref} className="search-dialog" dir={fa ? "rtl" : "ltr"} aria-label={fa ? "جست‌وجو در سایت" : "Search the site"} onClick={e => e.target === ref.current && close()}>
-      <div className="search-head"><p className="dlg-title">{fa ? "جست‌وجو در همهٔ بخش‌های سایت" : "Search everything on the site"}</p><button type="button" onClick={close} aria-label={fa ? "بستن" : "Close"}><X size={16} /></button></div>
+      <div className="search-head"><p className="dlg-title">{fa ? "جست‌وجو در همه بخش‌های سایت" : "Search everything on the site"}</p><button type="button" onClick={close} aria-label={fa ? "بستن" : "Close"}><X size={16} /></button></div>
       <input type="search" autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder={fa ? "مثلاً «سئو»، «رستوران» یا «کلینیک»" : "Try “SEO”, “restaurant” or “clinic”"} aria-label={fa ? "عبارت جست‌وجو" : "Search term"} />
       <div className="search-chips">{(Object.keys(labels) as ("all" | Kind)[]).map(k => <button type="button" key={k} aria-pressed={kind === k} onClick={() => setKind(k)}>{labels[k]}</button>)}</div>
       <p className="search-count" aria-live="polite">{found.length} {fa ? "نتیجه" : "results"}</p>

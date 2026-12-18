@@ -14,6 +14,8 @@ export function ScrollFX() {
     let dead = false;
     const cleanups: (() => void)[] = [];
     (async () => {
+      await new Promise(r => setTimeout(r, 800));
+      if (dead) return;
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       if (dead) return;
       gsap.registerPlugin(ScrollTrigger);
