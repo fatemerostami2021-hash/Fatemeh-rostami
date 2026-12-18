@@ -1,11 +1,11 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { MessageCircle, BadgeDollarSign, Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge, X } from "lucide-react";
+import { MessageCircle, BadgeDollarSign, Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge, ShoppingBag, X } from "lucide-react";
 import { PHONE, services, serviceCats, svcCatLabels } from "@/lib/services";
 import { guideDetails } from "@/lib/guide-details";
 
-const icons = [Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge];
+const icons = [Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge, ShoppingBag];
 const guideFor = Object.fromEntries(Object.entries(guideDetails).map(([slug, detail]) => [detail.service, slug]));
 
 export function ServiceFilter({ locale }: { locale: "fa" | "en" }) {

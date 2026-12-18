@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { X, Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge } from "lucide-react";
+import { X, Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge, ShoppingBag } from "lucide-react";
 import { services } from "@/lib/services";
 import { posts, postCats } from "@/lib/posts";
 import { catLabels } from "@/lib/sites";
 
-const icons = [Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge];
+const icons = [Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge, ShoppingBag];
 
 export function MegaMenu({ locale, open, setOpen, onNavigate }: { locale: "fa" | "en"; open: boolean; setOpen: (v: boolean) => void; onNavigate: (href: string, scroll: number) => void }) {
   const fa = locale === "fa", base = fa ? "" : "/en";

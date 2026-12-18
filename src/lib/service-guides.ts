@@ -173,5 +173,30 @@ export const serviceGuides = [
         ["Compare before and after", "Test important pages under comparable conditions. Google's good-experience targets are LCP at most 2.5 seconds, INP at most 200 milliseconds and CLS at most 0.1 at the 75th percentile of visits. Monitor mobile and desktop separately."]
       ]
     }
+  },
+  {
+    slug: "ecommerce-store-development",
+    cat: "guide",
+    min: 4,
+    fa: {
+      title: "برای راه‌اندازی فروشگاه اینترنتی چه چیزهایی لازم است؟",
+      body: ["فروشگاه اینترنتی باید مسیر دیدن محصول تا ثبت سفارش را روشن کند. پیش از انتخاب فناوری، شیوه فروش، ارسال و پشتیبانی را مشخص کنید."],
+      sections: [
+        ["کاتالوگ و دسته‌بندی", "برای هر محصول نام، تصویر، قیمت، موجودی و ویژگی‌های لازم را ثبت کنید. دسته‌بندی‌ها را با زبان مشتری بنویسید و از صفحه دسته به محصول لینک بدهید."],
+        ["سبد خرید و پرداخت", "هزینه ارسال و مبلغ نهایی را پیش از پرداخت نشان دهید. تأیید پرداخت را در سمت سرور بررسی کنید و برای پرداخت ناموفق مسیر بازگشت روشن بسازید."],
+        ["مدیریت سفارش", "وضعیت‌های سفارش، تغییر موجودی و نقش اپراتور را تعریف کنید. دسترسی پنل را محدود کنید و از اطلاعات مهم نسخه پشتیبان بگیرید."],
+        ["آزمون و دیده‌شدن", "خرید را با موبایل و اتصال کند آزمایش کنید. برای صفحات محصول عنوان و نشانی پایدار بسازید و پیوندهای دسته‌ها را بررسی کنید."]
+      ]
+    },
+    en: {
+      title: "What does it take to launch an online store?",
+      body: ["An online store needs a clear path from product discovery to order placement. Define sales, shipping and support workflows before choosing technology."],
+      sections: [
+        ["Catalog and categories", "Record product names, images, prices, stock and useful attributes. Use customer-friendly category names and link categories to products."],
+        ["Cart and payment", "Show shipping costs and the final total before payment. Verify payment confirmation on the server and provide a clear recovery path for failed payments."],
+        ["Order management", "Define order states, inventory changes and operator roles. Restrict dashboard access and back up important data."],
+        ["Testing and discoverability", "Test checkout on mobile and slow connections. Give product pages stable URLs and titles, and check links from category pages."]
+      ]
+    }
   }
 ];

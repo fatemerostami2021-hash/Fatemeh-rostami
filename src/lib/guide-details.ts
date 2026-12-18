@@ -50,5 +50,12 @@ export const guideDetails: Record<string, {
     sources: [
       { title: "web.dev — Core Web Vitals", url: "https://web.dev/articles/vitals" }
     ]
+  },
+  "ecommerce-store-development": {
+    service: "ecommerce-development",
+    sources: [
+      { title: "Google Search Central — E-commerce best practices", url: "https://developers.google.com/search/docs/specialty/ecommerce/" },
+      { title: "Google Search Central — E-commerce navigation", url: "https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure" }
+    ]
   }
 };
