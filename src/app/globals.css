@@ -656,3 +656,58 @@ html[data-theme=dark] .brand-name span{color:#f2cf7a}.topbar{min-height:88px}
 @media (prefers-reduced-motion: reduce) {
   .services-line-signal { animation: none; stroke-dasharray: none; }
 }
+
+/* Gold service cards and the rotating network. */
+.services-section { position: relative; overflow: hidden; background: #102f24; }
+.services-section > .wrap { position: relative; z-index: 1; }
+.services-network {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  background: radial-gradient(ellipse at 12% 25%, #7d613d55, transparent 48%),
+              radial-gradient(ellipse at 85% 85%, #54794c55, transparent 50%);
+}
+.services-network.network-ready { background: none; }
+.services-heading h2, .services-heading > p { max-width: 760px; text-shadow: 0 2px 8px #102f24; }
+.services-section .service-grid .linked-service-card,
+:root[data-theme="light"] .services-section .service-grid .linked-service-card {
+  background: linear-gradient(140deg, #ffe2a1 0%, #e8b866 48%, #c58a38 100%);
+  border: 1px solid #ffdc92; color: #251707;
+  box-shadow: inset 0 1px 0 #fff0bc, 0 7px 0 #805420, 0 15px 26px #081c1370;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.services-section .service-grid .linked-service-card h3,
+.services-section .service-grid .linked-service-card p,
+.services-section .service-grid .linked-service-card > span,
+:root[data-theme="light"] .services-section .service-grid .linked-service-card > span,
+:root[data-theme="light"] .services-section .service-grid .linked-service-card h3,
+:root[data-theme="light"] .services-section .service-grid .linked-service-card p {
+  color: #251707;
+}
+.services-section .service-grid .linked-service-card h3 { font-weight: 900; font-size: 23px; line-height: 1.65; }
+.services-section .service-grid .linked-service-card p { font-weight: 650; font-size: 17px; line-height: 1.9; }
+.services-section .service-grid .linked-service-card .service-icon,
+:root[data-theme="light"] .services-section .service-grid .linked-service-card .service-icon {
+  color: #402807; border-color: #83571f; background: #ffe3a2aa;
+}
+.services-section .service-grid .linked-service-card .service-read { font-weight: 850; }
+.services-section .service-grid .linked-service-card:hover,
+.services-section .service-grid .linked-service-card:focus-within {
+  transform: translateY(-5px); border-color: #fff0c2;
+  box-shadow: inset 0 1px 0 #fff0bc, 0 10px 0 #805420, 0 19px 30px #081c1390;
+}
+.services-section .service-card-link:focus-visible::after { outline-color: #422507; }
+:root[data-theme="light"] .services-section { background: #f3ede1; }
+:root[data-theme="light"] .services-network.network-ready { opacity: .35; }
+:root[data-theme="light"] .services-heading h2,
+:root[data-theme="light"] .services-heading > p { text-shadow: 0 1px 7px #f3ede1; }
+@media (prefers-reduced-motion: reduce) {
+  .services-section .service-grid .linked-service-card { transition: none; transform: none !important; }
+}
+
+.contact-delivery-actions button[value="gmail"] {
+  background: transparent; color: var(--ink); border: 1px solid currentColor;
+}
+.contact-delivery-actions button[value="telegram"] { background: #e0b06d; color: #201509; }
+.contact-delivery-actions button[value="whatsapp"] { color: var(--ink); }
+@media (max-width: 760px) {
+  .contact-delivery-actions button { min-height: 46px; }
+}

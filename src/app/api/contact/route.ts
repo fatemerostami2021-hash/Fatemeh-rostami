@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { NextResponse } from "next/server";
-import { formatContactMessage, whatsappContactUrl } from "@/lib/contact-message";
+import { formatContactMessage, whatsappContactUrl, gmailContactUrl } from "@/lib/contact-message";
 import { getDb } from "@/lib/db";
 import { contactRequests } from "@/db/schema";
 
@@ -11,7 +11,7 @@ const payloadSchema = z.object({
   email: z.string().trim().email().max(320),
   message: z.string().trim().min(10).max(5000),
   locale: z.enum(["fa", "en"]).default("fa"),
-  channel: z.enum(["telegram", "whatsapp"]).default("telegram"),
+  channel: z.enum(["telegram", "whatsapp", "gmail"]).default("telegram"),
 });
 
 // Telegram limits each message to 4096 characters. Keep surrogate pairs intact.
@@ -36,6 +36,9 @@ export async function POST(request: Request) {
   const { name, email, message, locale, channel } = parsed.data;
   const data = { name, email, message };
 
+  if (channel === "gmail") {
+    return NextResponse.json({ delivery: "gmail", url: gmailContactUrl(data, locale) });
+  }
   if (channel === "whatsapp") {
     return NextResponse.json({ delivery: "whatsapp", url: whatsappContactUrl(data, locale) });
   }
@@ -43,7 +46,7 @@ export async function POST(request: Request) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
-    return NextResponse.json({ delivery: "whatsapp", url: whatsappContactUrl(data, locale) });
+    return NextResponse.json({ error: "Telegram is not configured", whatsappUrl: whatsappContactUrl(data, locale) }, { status: 503 });
   }
 
   try {

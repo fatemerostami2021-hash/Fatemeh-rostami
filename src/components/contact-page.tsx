@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 export default function ContactPage({ locale = "fa" }: { locale?: "fa" | "en" }) {
   const fa = locale === "fa";
   const [phoneShown, setPhoneShown] = useState(false);
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "whatsapp">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error" | "whatsapp" | "gmail">("idle");
   const [whatsappUrl, setWhatsappUrl] = useState("");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -17,7 +17,7 @@ export default function ContactPage({ locale = "fa" }: { locale?: "fa" | "en" })
     const form = event.currentTarget;
     const data = new FormData(form);
     const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
-    const channel = submitter?.value === "whatsapp" ? "whatsapp" : "telegram";
+    const channel = submitter?.value === "whatsapp" ? "whatsapp" : submitter?.value === "gmail" ? "gmail" : "telegram";
     setStatus("sending");
     setWhatsappUrl("");
     try {
@@ -34,7 +34,10 @@ export default function ContactPage({ locale = "fa" }: { locale?: "fa" | "en" })
         setStatus("error");
         return;
       }
-      if (result.delivery === "whatsapp" && result.url) {
+      if (result.delivery === "gmail" && result.url) {
+        setWhatsappUrl(result.url);
+        setStatus("gmail");
+      } else if (result.delivery === "whatsapp" && result.url) {
         setWhatsappUrl(result.url);
         setStatus("whatsapp");
       } else if (result.delivery === "telegram") {
@@ -69,13 +72,15 @@ export default function ContactPage({ locale = "fa" }: { locale?: "fa" | "en" })
           <label>{fa ? "ایمیل برای پاسخ" : "Email for my reply"}<input name="email" type="email" autoComplete="email" maxLength={320} required placeholder="name@example.com" /></label>
           <label>{fa ? "درباره پروژه‌تان" : "Tell me about the project"}<textarea name="message" minLength={10} maxLength={5000} rows={4} required placeholder={fa ? "هدف پروژه، خدمات موردنیاز و زمان‌بندی تقریبی را بنویسید…" : "Share the goal, the support you need and your approximate timeline…"} /></label>
           <div className="contact-delivery-actions">
-            <button type="submit" value="telegram" disabled={status === "sending"}>{status === "sending" ? (fa ? "در حال ارسال…" : "Sending…") : (fa ? "ارسال پیام" : "Send message")} <b>↗</b></button>
+            <button type="submit" value="telegram" disabled={status === "sending"}>{status === "sending" ? (fa ? "در حال ارسال…" : "Sending…") : (fa ? "ارسال با تلگرام" : "Send via Telegram")} <b>↗</b></button>
             <button type="submit" value="whatsapp" disabled={status === "sending"}>{fa ? "ارسال با واتساپ" : "Use WhatsApp"}</button>
+            <button type="submit" value="gmail" disabled={status === "sending"}>{fa ? "ارسال با جیمیل" : "Use Gmail"}</button>
           </div>
           {status === "success" && <p role="status" className="contact-success">{fa ? "پیامتان به تلگرام ارسال شد." : "Your message was delivered to Telegram."}</p>}
           {status === "whatsapp" && <p role="status">{fa ? "برای تکمیل ارسال، واتساپ را باز کنید و پیام را تأیید کنید." : "Open WhatsApp and confirm the message to send it."}</p>}
           {status === "error" && <p role="alert" className="contact-error">{fa ? "ارسال انجام نشد. دوباره تلاش کنید یا از واتساپ استفاده کنید." : "Delivery failed. Try again or use WhatsApp."}</p>}
-          {whatsappUrl && <a className="contact-whatsapp-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer">{fa ? "باز کردن واتساپ" : "Open WhatsApp"} ↗</a>}
+          {status === "gmail" && <p role="status">{fa ? "جیمیل را باز کنید و پیام را تأیید و ارسال کنید." : "Open Gmail to review and send your message."}</p>}
+          {whatsappUrl && <a className="contact-whatsapp-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer">{status === "gmail" ? (fa ? "باز کردن جیمیل" : "Open Gmail") : (fa ? "باز کردن واتساپ" : "Open WhatsApp")} ↗</a>}
         </form>
       </div>
     </section>
