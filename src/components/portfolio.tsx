@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SITE_URL } from "@/lib/services";
 import { SkillsPanel } from "@/components/skills-panel";
 import { ServiceFilter } from "@/components/service-filter";
+import { Showcase } from "@/components/showcase";
 import { ScrollFX, Words } from "@/components/scroll-fx";
 
 type Locale = "fa" | "en";
@@ -30,7 +31,7 @@ export function Portfolio({ locale }: Props) {
   return <main className="pf" dir={t.direction}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     <SiteHeader locale={locale} />
-    <section className="hero wrap" id="home"><div className="hero-copy"><p className="eyebrow"><i />{t.eyebrow}</p><h1>{t.title}</h1><p className="intro">{t.intro}</p><div className="hero-links"><a className="button" href="#work"><span>{t.seeWork}</span><b>↙</b></a><a className="quiet-link" href="#contact">{t.startProject} <b>↗</b></a></div></div><div className="hero-art" aria-label="Abstract web development illustration">
+    <section className="hero wrap" id="home"><div className="hero-copy"><p className="eyebrow"><i />{t.eyebrow}</p><h1>{t.title}</h1><p className="intro">{t.intro}</p><div className="hero-links"><a className="button" href={locale==="fa"?"/projects":"/en/projects"}><span>{t.seeWork}</span><b>↙</b></a><a className="quiet-link" href={locale==="fa"?"/contact":"/en/contact"}>{t.startProject} <b>↗</b></a></div></div><div className="hero-art" aria-label="Abstract web development illustration">
       <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/>
       <div className="portrait-frame"><Image src="/brand/fatemeh-workspace-wide.webp" alt={locale === "fa" ? "فاطمه رستمی، طراح و توسعه‌دهنده وب" : "Fatemeh Rostami, web designer and developer"} fill priority sizes="(max-width: 760px) 96vw, (max-width: 1180px) 52vw, 620px" /></div>
       <div className="skill-chip chip-react" aria-hidden="true"><b>⚛</b> React</div>
@@ -40,6 +41,7 @@ export function Portfolio({ locale }: Props) {
       <div className="code-cube" aria-hidden="true"><span className="cube-face cube-front">&lt;/&gt;</span><span className="cube-face cube-back">&#123; &#125;</span><span className="cube-face cube-right">API</span><span className="cube-face cube-left">UI</span><span className="cube-face cube-top">01</span><span className="cube-face cube-bottom">WEB</span></div>
     </div><div className="hero-foot"><span>{t.scroll}</span><span className="mono">29.5918° N &nbsp; 52.5837° E</span></div></section>
     <section className="services-section" id="services"><ScrollFX /><div className="wrap"><div className="services-heading"><span className="section-index">{locale === "fa" ? "خدمات" : "SERVICES"}</span><h2 data-type><Words text={t.servicesTitle}/></h2><p>{t.servicesIntro}</p></div><ServiceFilter locale={locale}/></div></section>
+    <section className="work-section" id="work"><div className="wrap"><div className="section-heading"><span className="section-index">{locale === "fa" ? "پروژه‌ها" : "SELECTED WORK"}</span><h2 data-type><Words text={locale === "fa" ? "وب‌سایت‌هایی که ساخته‌ام" : "Websites I have built"}/></h2></div><Showcase locale={locale}/></div></section>
     <section className="section wrap skills" id="skills"><div className="section-heading"><span className="section-index">{locale === "fa" ? "مهارت‌ها" : "SKILLS & TOOLS"}</span><h2 data-type><Words text={t.skillsTitle}/></h2></div><div className="skills-content"><p>{t.skillsIntro}</p><SkillsPanel locale={locale}/></div></section>
     <footer className="footer wrap"><a className="brand-logo footer-logo" href={locale === "fa" ? "/" : "/en"} aria-label="Fatemeh Rostami"><Image src="/brand/fatemeh-rostami.webp" alt="Fatemeh Rostami FR logo" width={120} height={115}/></a><span>{t.footer}</span><div className="socials"><a href={locale==="fa"?"/projects":"/en/projects"}>{locale==="fa"?"پروژه‌ها":"Projects"} ↗</a><a href={locale==="fa"?"/pricing":"/en/pricing"}>{locale==="fa"?"تعرفه‌ها":"Pricing"} ↗</a><a href="https://github.com/fatemerostami2021-hash" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:fatimarostami963369@gmail.com">Email ↗</a></div><span className="mono">© {new Date().getFullYear()} FATEMEH ROSTAMI</span></footer>
   </main>;

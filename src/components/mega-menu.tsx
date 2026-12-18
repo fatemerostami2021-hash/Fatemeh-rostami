@@ -33,7 +33,7 @@ export function MegaMenu({ locale }: { locale: "fa" | "en" }) {
       <div className="mega-cols">
         {show("service") && <nav aria-label={fa ? "خدمات" : "Services"}><p className="mega-h">{fa ? "خدمات" : "Services"}</p>{services.map((s, i) => { if (sc !== "all" && serviceCats[s.slug] !== sc) return null; const I = icons[i]; return <Link key={s.slug} href={`${base}/services/${s.slug}`}><I size={16} aria-hidden="true" /> {s[locale].name}</Link>; })}</nav>}
         {show("project") && <div className="mega-projects"><p className="mega-h">{fa ? "پروژه‌ها" : "Projects"}</p><ul>{sites.filter(s => pc === "all" || siteCats[s.id] === pc).map(s => <li key={s.id}><Link href={s.url ?? `${base}/projects`} target={s.url ? "_blank" : undefined} rel={s.url ? "noopener noreferrer" : undefined}><Image src={`/work/${s.id}.webp`} alt="" width={160} height={90} loading="lazy" /><span>{s[locale].name}</span></Link></li>)}</ul></div>}
-        {show("article") && <nav aria-label={fa ? "مقاله‌ها" : "Articles"}><p className="mega-h">{fa ? "مقاله‌ها" : "Articles"}</p>{posts.map(p => <Link key={p.slug} href={`${base}/blog/${p.slug}`}>{p[locale].title}</Link>)}<Link href={`${base}/pricing`}>{fa ? "تعرفه‌ها" : "Pricing"}</Link><Link href={`${base}/contact`} className="mega-cta">{fa ? "درخواست پروژه ↗" : "Start a project ↗"}</Link></nav>}
+        {show("article") && <nav aria-label={fa ? "مقاله‌ها" : "Articles"}><p className="mega-h">{fa ? "مقاله‌ها" : "Articles"}</p>{posts.map(p => <Link key={p.slug} href={`${base}/articles/${p.slug}`}>{p[locale].title}</Link>)}<Link href={`${base}/pricing`}>{fa ? "تعرفه‌ها" : "Pricing"}</Link><Link href={`${base}/contact`} className="mega-cta">{fa ? "درخواست پروژه ↗" : "Start a project ↗"}</Link></nav>}
       </div></div>}
   </div>;
 }

@@ -10,7 +10,7 @@ export const features: { fa: string; en: string; t: [boolean, boolean, boolean] 
   { fa: "هدرهای امنیتی و اعتبارسنجی فرم‌ها", en: "Security headers and form validation", t: [true, true, true] },
   { fa: "دکمه‌های تماس و واتساپ", en: "Contact and WhatsApp buttons", t: [true, true, true] },
   { fa: "دو زبانه یا چندزبانه", en: "Bilingual or multilingual", t: [false, true, true] },
-  { fa: "بلاگ", en: "Blog", t: [false, true, true] },
+  { fa: "مقالات", en: "Articles", t: [false, true, true] },
   { fa: "اتصال Search Console و آنالیتیکس", en: "Search Console and analytics", t: [false, true, true] },
   { fa: "انیمیشن و جلوه‌های سه‌بعدی", en: "Animation and 3D effects", t: [false, true, true] },
   { fa: "پنل مدیریت", en: "Admin panel", t: [false, false, true] },

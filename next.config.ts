@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    return [
+      { source: "/blog", destination: "/articles", permanent: true },
+      { source: "/blog/:slug", destination: "/articles/:slug", permanent: true },
+      { source: "/en/blog", destination: "/en/articles", permanent: true },
+      { source: "/en/blog/:slug", destination: "/en/articles/:slug", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/work/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },

@@ -307,3 +307,19 @@ html[lang="fa-IR"] .eyebrow{font-family:var(--fa),sans-serif;letter-spacing:0;te
 .logo-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.logo-grid li .logo-tile{text-decoration:none;opacity:0;transform:rotateY(-100deg) translateZ(-90px);transition:transform .8s var(--d,0s),opacity .8s var(--d,0s),box-shadow .3s}
 .logo-grid.in li .logo-tile{opacity:1;transform:rotateX(12deg) rotateY(-12deg)}.logo-grid.in li .logo-tile:hover,.logo-grid.in li .logo-tile:focus-visible{transform:rotateY(14deg) translateZ(30px);transition-delay:0s;outline:2px solid #b8913f}
 @media(prefers-reduced-motion:reduce){.logo-grid li .logo-tile{opacity:1;transform:none}}
+
+.gold-bar{gap:12px;padding:8px 12px;background:#0b0906}.gold-bar a{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border-radius:22px;font:800 14px var(--fa),sans-serif;text-decoration:none;letter-spacing:0}
+.wa-pill{background:#25d366;color:#04210f}.tel-pill{border:1.5px solid #e0b06d;color:#f8e088}.tel-pill bdi{font-family:var(--mono);font-weight:700;font-size:13px}
+.articles-hero{padding:70px 0 40px;background:linear-gradient(135deg,#0d2b21,#14402f);color:#f8e088;border-bottom:2px solid #b8913f}.articles-hero h1{font-size:clamp(28px,5vw,52px);line-height:1.6;margin:8px 0;color:#fff}.art-lead{font-size:1.1em;opacity:.9;max-width:60ch}.art-meta{font-weight:700;color:#e0b06d;margin:0}
+.art-search{display:flex;align-items:center;gap:10px;max-width:480px;margin-top:20px;padding:10px 16px;border-radius:26px;background:#ffffff1a;border:1px solid #b8913f}.art-search input{flex:1;background:none;border:0;color:#fff;font:inherit;outline:none}
+.art-body{padding-block:34px}.art-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}.art-grid a{display:grid;gap:8px;height:100%;padding:20px;border:1px solid var(--line);border-radius:16px;transition:transform .2s,border-color .2s}.art-grid a:hover{transform:translateY(-4px);border-color:#b8913f}.art-grid h2{margin:0;font-size:1.15em}.art-grid p{margin:0;font-size:14px}.art-grid span{color:#b3562f;font-weight:700}.art-grid small{display:flex;gap:6px;align-items:center;color:#b3562f;font-weight:700}
+.article section h2{margin-top:28px}.article p{max-width:68ch}.art-rel{padding-inline-start:20px}
+@media(max-width:760px){
+.gold-bar{display:flex;justify-content:center;gap:8px}.gold-bar a{flex:1;justify-content:center;padding:0 8px;font-size:13px}.gold-bar .tel-pill bdi{font-size:12px}
+.hero{grid-template-columns:1.2fr .8fr!important;column-gap:14px;row-gap:12px;padding-top:18px;padding-bottom:40px;align-items:start}
+.hero-copy{display:contents}.hero-copy .eyebrow{grid-column:1/-1;grid-row:1;margin:0;padding:10px 14px;border-radius:14px;background:#b3562f14;font-size:13px!important;line-height:1.9}
+.hero-copy h1{grid-column:1;grid-row:2;margin:0;font-size:clamp(24px,7.2vw,34px)!important;line-height:1.55}.hero-copy .intro{grid-column:1;grid-row:3;margin:0;font-size:14.5px!important;line-height:2}
+.hero-links{grid-column:1/-1;grid-row:4;display:grid;gap:10px;margin:6px 0 0}.hero-links .button{width:100%;justify-content:center;min-height:50px}.hero-links .quiet-link{text-align:center;font-size:14px;padding:6px}
+.hero-art{grid-column:2!important;grid-row:2/span 2!important;min-height:0!important;margin:0!important;align-self:stretch;overflow:hidden;border-radius:18px;border:1px solid #b8913f}
+.hero-art .portrait-frame{position:absolute!important;inset:0;width:100%!important;height:100%!important;transform:none!important;border-radius:0}.hero-art .portrait-frame img{object-fit:cover;object-position:64% 40%}
+.hero-art .skill-chip,.hero-art .code-cube,.hero-art .orbit{display:none!important}}
