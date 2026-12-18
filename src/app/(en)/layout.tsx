@@ -5,13 +5,13 @@ import "../globals.css";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://fatemeh-rostami.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Fatemeh Rostami | Web Developer in Shiraz",
+  title: "Fatemeh Rostami | Web design, automation & optimization in Shiraz",
   description: "Fatemeh Rostami is a full-stack web developer in Shiraz, Iran, building e-commerce, corporate and interactive web experiences.",
   applicationName: "Fatemeh Rostami Portfolio",
   creator: "Fatemeh Rostami",
   alternates: { canonical: "/en", languages: { "fa-IR": "/", en: "/en", "x-default": "/" } },
-  openGraph: { type: "website", locale: "en_US", alternateLocale: ["fa_IR"], siteName: "Fatemeh Rostami", title: "Fatemeh Rostami | Web Developer in Shiraz", description: "Web design and development for growing businesses in Shiraz, Iran and beyond.", url: "/en" },
-  twitter: { card: "summary_large_image", title: "Fatemeh Rostami | Web Developer in Shiraz", description: "E-commerce, corporate and interactive web experiences." },
+  openGraph: { type: "website", locale: "en_US", alternateLocale: ["fa_IR"], siteName: "Fatemeh Rostami", title: "Fatemeh Rostami | Web design, automation & optimization in Shiraz", description: "Web design and development for growing businesses in Shiraz, Iran and beyond.", url: "/en" },
+  twitter: { card: "summary_large_image", title: "Fatemeh Rostami | Web design, automation & optimization in Shiraz", description: "E-commerce, corporate and interactive web experiences." },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
 export const viewport: Viewport = { themeColor: "#0D2B21", width: "device-width", initialScale: 1 };

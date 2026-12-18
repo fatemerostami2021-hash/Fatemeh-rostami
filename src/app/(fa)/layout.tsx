@@ -5,13 +5,13 @@ import "../globals.css";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://fatemeh-rostami.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "فاطمه رستمی | طراح و توسعه‌دهنده وب در شیراز", template: "%s | فاطمه رستمی" },
+  title: { default: "فاطمه رستمی | طراحی، اتوماسیون و بهینه‌سازی وبسایت در شیراز", template: "%s | فاطمه رستمی" },
   description: "فاطمه رستمی، توسعه‌دهنده فول‌استک در شیراز؛ طراحی و توسعه وب‌سایت‌های فروشگاهی، شرکتی و تجربه‌های دیجیتال.",
   applicationName: "Fatemeh Rostami Portfolio",
   creator: "Fatemeh Rostami",
   alternates: { canonical: "/", languages: { "fa-IR": "/", en: "/en", "x-default": "/" } },
-  openGraph: { type: "website", locale: "fa_IR", alternateLocale: ["en_US"], siteName: "Fatemeh Rostami", title: "فاطمه رستمی | توسعه‌دهنده وب در شیراز", description: "توسعه و طراحی تجربه‌های وب برای کسب‌وکارها در شیراز و سراسر ایران.", url: "/" },
-  twitter: { card: "summary_large_image", title: "فاطمه رستمی | توسعه‌دهنده وب در شیراز", description: "طراحی و توسعه وب‌سایت‌های فروشگاهی، شرکتی و تجربه‌های دیجیتال." },
+  openGraph: { type: "website", locale: "fa_IR", alternateLocale: ["en_US"], siteName: "Fatemeh Rostami", title: "فاطمه رستمی | طراحی، اتوماسیون و بهینه‌سازی وبسایت در شیراز", description: "توسعه و طراحی تجربه‌های وب برای کسب‌وکارها در شیراز و سراسر ایران.", url: "/" },
+  twitter: { card: "summary_large_image", title: "فاطمه رستمی | طراحی، اتوماسیون و بهینه‌سازی وبسایت در شیراز", description: "طراحی و توسعه وب‌سایت‌های فروشگاهی، شرکتی و تجربه‌های دیجیتال." },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
 export const viewport: Viewport = { themeColor: "#0D2B21", width: "device-width", initialScale: 1 };

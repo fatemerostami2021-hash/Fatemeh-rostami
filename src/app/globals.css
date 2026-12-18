@@ -334,3 +334,15 @@ html[lang="fa-IR"] .eyebrow{font-family:var(--fa),sans-serif;letter-spacing:0;te
 @media(hover:none),(pointer:coarse){.rail-track{animation-duration:calc(var(--t,50s)*1.4)}}
 @media(max-width:900px){.rails{padding-block:12px}.rail-tile{width:96px}}
 @media(prefers-reduced-motion:reduce){.rail-track{animation:none!important;flex-wrap:wrap;width:auto}.rail-tile{animation:none}.rail-tile.dup{display:none}}
+
+.brand-wrap{display:flex;align-items:center;gap:12px;min-width:0}.brand-name{display:grid;gap:3px;line-height:1.35;text-decoration:none}.brand-name b{font-size:23px;font-weight:900;color:var(--ink)}.brand-name span{font-size:14px;font-weight:800;color:#b3562f;max-width:300px}
+html[data-theme=dark] .brand-name span{color:#f2cf7a}.topbar{min-height:88px}
+.search-btn{background:#e0b06d!important;color:#160f09!important;border:2px solid #b8913f!important;font-weight:800;min-height:42px;padding:0 16px!important;display:inline-flex;align-items:center;gap:7px;cursor:pointer}.search-btn svg{width:19px;height:19px}
+.burger{flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;width:52px;height:48px;padding:0 12px;border:2px solid #b8913f;border-radius:14px;background:#e0b06d22;color:var(--ink);cursor:pointer}.burger i{display:block;height:4px;border-radius:4px;background:currentColor}.burger i:nth-child(1){width:28px}.burger i:nth-child(2){width:20px}.burger i:nth-child(3){width:12px}
+.mega-host .mega{position:fixed;top:auto;bottom:calc(88px + env(safe-area-inset-bottom));inset-inline:0;margin-inline:auto;width:min(1100px,calc(100% - 24px));max-height:68vh;border:1px solid #b8913f;border-radius:20px;padding:20px;z-index:60}.mega-close{position:sticky;top:0;float:inline-end;background:#e0b06d;color:#160f09;border:0;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;cursor:pointer}
+.hero-art .orbit,.hero-art:before,.hero-art:after,.hero-art .skill-chip,.hero-art .code-cube{pointer-events:none}.hero-links,.hero-copy>*{position:relative;z-index:6}
+@media(max-width:1280px){.brand-name span{font-size:12px;max-width:210px}.topbar nav{gap:14px}.contact-link{display:none}}
+@media(max-width:900px){
+.topbar{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;height:auto;min-height:66px;padding:8px 12px}.brand-wrap{grid-column:1}.brand-logo{width:52px;height:46px;flex:none}.brand-name b{font-size:17px}.brand-name span{font-size:11px;max-width:150px;line-height:1.55}
+.burger{display:flex!important;grid-column:2}.head-actions{grid-column:3;justify-self:end}.search-btn{width:50px;height:50px;padding:0!important;justify-content:center;border-radius:50%}.mega-cols{grid-template-columns:1fr}.mega-projects ul{grid-template-columns:repeat(2,1fr)}
+.hero-art .portrait-frame{aspect-ratio:auto!important}}
