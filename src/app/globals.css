@@ -319,10 +319,12 @@ html[lang="fa-IR"] .eyebrow{font-family:var(--fa),sans-serif;letter-spacing:0;te
 .hero{grid-template-columns:1.2fr .8fr!important;column-gap:14px;row-gap:12px;padding-top:18px;padding-bottom:40px;align-items:start}
 .hero-copy{display:contents}.hero-copy .eyebrow{grid-column:1/-1;grid-row:1;margin:0;padding:10px 14px;border-radius:14px;background:#b3562f14;font-size:13px!important;line-height:1.9}
 .hero-copy h1{grid-column:1;grid-row:2;margin:0;font-size:clamp(24px,7.2vw,34px)!important;line-height:1.55}.hero-copy .intro{grid-column:1;grid-row:3;margin:0;font-size:14.5px!important;line-height:2}
-.hero-links{grid-column:1/-1;grid-row:4;display:grid;gap:10px;margin:6px 0 0}.hero-links .button{width:100%;justify-content:center;min-height:50px}.hero-links .quiet-link{text-align:center;font-size:14px;padding:6px}
-.hero-art{grid-column:2!important;grid-row:2/span 2!important;min-height:0!important;margin:0!important;align-self:stretch;overflow:hidden;border-radius:18px;border:1px solid #b8913f}
-.hero-art .portrait-frame{position:absolute!important;inset:0;width:100%!important;height:100%!important;transform:none!important;border-radius:0}.hero-art .portrait-frame img{object-fit:cover;object-position:64% 40%}
-.hero-art .skill-chip,.hero-art .code-cube,.hero-art .orbit{display:none!important}}
+.hero-links{grid-column:1/-1;grid-row:4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin:8px 0 0}
+.hero-links .button{width:auto;min-height:42px;padding:0 24px;font-size:14px;justify-content:center}.hero-links .quiet-link{font-size:13.5px;padding:4px 2px}
+.hero-art{grid-column:2!important;grid-row:2/span 2!important;position:relative;min-height:290px!important;margin:0!important;align-self:stretch;overflow:visible!important;border:0}
+.hero-art .portrait-frame{position:absolute!important;inset:10px 4px!important;width:auto!important;height:auto!important;transform:none!important;border-radius:20px;overflow:hidden;border:1px solid #b8913f}
+.hero-art .portrait-frame img{object-fit:cover!important;object-position:62% 40%!important}
+.hero-art .skill-chip{scale:.68;transform-origin:center}.hero-art .code-cube{scale:.6}}
 
 .skills{overflow-x:clip}.rails{min-width:0;overflow:hidden;display:grid;gap:18px;padding-block:26px;align-content:center;contain:paint;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .rail{overflow:hidden;padding-block:22px}.rail-track{display:flex;gap:18px;width:max-content;animation:rail var(--t,50s) linear infinite;will-change:transform}.rail:hover .rail-track,.rail:focus-within .rail-track{animation-play-state:paused}
