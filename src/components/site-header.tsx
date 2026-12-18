@@ -58,6 +58,7 @@ export function SiteHeader({ locale, isAbout = false, isContact = false, service
         <a href={home} onClick={() => setMenu(false)}>{fa ? "صفحه اصلی" : "Home"}</a>
         <a href={home + "#services"} onClick={() => setMenu(false)}>{fa ? "خدمات" : "Services"}</a>
         <a href={fa ? "/projects" : "/en/projects"} onClick={() => setMenu(false)}>{fa ? "پروژه‌ها" : "Projects"}</a>
+        <a href={fa ? "/pricing" : "/en/pricing"} onClick={() => setMenu(false)}>{fa ? "تعرفه‌ها" : "Pricing"}</a>
         <a href={home + "#skills"} onClick={() => setMenu(false)}>{fa ? "مهارت‌ها" : "Skills"}</a>
         <a href={about} onClick={() => setMenu(false)}>{fa ? "درباره ما" : "About"}</a>
         <a href={fa ? "/articles" : "/en/articles"} onClick={() => setMenu(false)}>{fa ? "مقالات" : "Articles"}</a>

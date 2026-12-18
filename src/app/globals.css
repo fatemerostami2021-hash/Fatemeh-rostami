@@ -551,3 +551,23 @@ html[data-theme=dark] .brand-name span{color:#f2cf7a}.topbar{min-height:88px}
   .mega .mega-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.brand-logo{animation:none}}
+
+/* Equal-sized contact buttons in the top bar */
+.gold-bar{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  padding:6px max(10px,calc((100% - 440px)/2));align-items:center;
+  background:#0b0906;
+}
+.gold-bar .wa-pill,.gold-bar .tel-pill{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;height:38px;min-height:38px;min-width:0;padding:0 6px;
+  border-radius:22px;white-space:nowrap;box-sizing:border-box;
+}
+.gold-bar .wa-pill{background:#25d366;border:1.5px solid #25d366}
+.gold-bar .tel-pill{border:1.5px solid #e0b06d;background:transparent}
+.gold-bar .wa-pill svg,.gold-bar .tel-pill svg{flex:none}
+@media(max-width:420px){
+  .gold-bar .wa-pill{font-size:clamp(10px,3vw,13px)}
+  .gold-bar .wa-pill svg,.gold-bar .tel-pill svg{width:15px;height:15px}
+  .gold-bar .tel-pill bdi{font-size:clamp(10px,2.9vw,13px)}
+}
