@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
-import { SlidersHorizontal, X, Sun, Moon, MessageCircle, Bot } from "lucide-react";
+import { SlidersHorizontal, X, Sun, Moon, MessageCircle, Bot, Instagram } from "lucide-react";
 import { TopBar } from "./top-bar";
 import { SiteSearch } from "./site-search";
 import { MegaMenu } from "./mega-menu";
@@ -107,6 +107,7 @@ export function SiteHeader({ locale, isAbout = false, isContact = false, service
       <a href="https://wa.me/989177892994" className="dock-main" target="_blank" rel="noopener noreferrer"><MessageCircle size={20}/> {fa ? "مشاوره" : "Consult"}</a>
       <button type="button" onClick={openChat} aria-label={fa ? "دستیار آنلاین" : "Assistant"} className="bot"><Bot size={20}/><i className="live-dot"/></button>
       <a href={langHref} aria-label={fa ? "English" : "فارسی"}>{flag}</a>
+      <a className="dock-instagram" href="https://www.instagram.com/f.rostamii_web/" target="_blank" rel="noopener noreferrer" aria-label={fa ? "اینستاگرام فاطمه رستمی" : "Fatemeh Rostami on Instagram"}><Instagram size={20} aria-hidden="true"/></a>
     </div>
     {ever && <SiteChat locale={locale} open={chat} onClose={() => setChat(false)}/>}
   </>;

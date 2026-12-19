@@ -956,3 +956,10 @@ html[data-theme="light"] .eyebrow,html[data-theme="light"] .brand-name span,html
   .skills .rail-tile svg { width:19px; height:19px; }
   .skills .rail-tile b { font-size:8px; }
 }
+
+.dock .dock-instagram:hover,.dock .dock-instagram:focus-visible { color:#fff0c7; background:#e0b06d22; }
+@media (max-width:480px) {
+  .dock { gap:3px; padding:6px; }
+  .dock > * { min-width:clamp(32px,10vw,44px); }
+  .dock .dock-main { padding-inline:8px; gap:4px; font-size:13px; }
+}
