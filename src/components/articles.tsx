@@ -1,5 +1,7 @@
+import { withSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArticleFeedback } from "@/components/article-feedback";
 import Image from "next/image";
 import { articleCover } from "@/lib/article-cover";
 import { notFound } from "next/navigation";
@@ -14,10 +16,10 @@ type L = "fa" | "en";
 export type Props = { params: Promise<{ slug: string }> };
 export const postParams = () => posts.map(p => ({ slug: p.slug }));
 const alt = (l: L, path: string) => ({ canonical: l === "fa" ? path : `/en${path}`, languages: { "fa-IR": path, en: `/en${path}`, "x-default": path } });
-export const listMeta = (l: L): Metadata => ({ title: l === "fa" ? "مقالات طراحی سایت، سئو و اتوماسیون" : "Articles on websites, SEO and automation | Fatemeh Rostami", description: l === "fa" ? "راهنماهای کاربردی درباره طراحی سایت، فروشگاه، رستوران، کلینیک، سئو و اتوماسیون." : "Practical guides on websites, stores, restaurants, clinics, SEO and automation.", alternates: alt(l, "/articles") });
+export const listMeta = (l: L): Metadata => withSeo({ title: l === "fa" ? "مقالات طراحی سایت، سئو و اتوماسیون" : "Articles on websites, SEO and automation | Fatemeh Rostami", description: l === "fa" ? "راهنماهای کاربردی درباره طراحی سایت، فروشگاه، رستوران، کلینیک، سئو و اتوماسیون." : "Practical guides on websites, stores, restaurants, clinics, SEO and automation.", alternates: alt(l, "/articles") }, l, "/articles");
 export async function postMeta(params: Props["params"], l: L): Promise<Metadata> {
   const { slug } = await params, p = posts.find(x => x.slug === slug);
-  return p ? { title: p[l].title, description: p[l].body[0], alternates: alt(l, `/articles/${slug}`) } : {};
+  return p ? withSeo({ title: p[l].title, description: p[l].body[0] }, l, `/articles/${slug}`, articleCover(slug)) : {};
 }
 export function ArticlesPage({ locale, category = "all" }: { locale: L; category?: string }) {
   return <main className="pf" dir={locale === "fa" ? "rtl" : "ltr"}><SiteHeader locale={locale} path="/articles" /><ArticlesIndex key={category} locale={locale} category={category} /></main>;
@@ -35,5 +37,5 @@ export async function Article({ params, locale }: { params: Props["params"]; loc
       {detail && <section><h2>{fa ? "منابع و مطالعه بیشتر" : "Sources and further reading"}</h2><ul className="art-rel">{detail.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a></li>)}</ul></section>}
       {service && <p><Link href={base + "/services/" + service.slug}>{fa ? "مشاهده خدمت مرتبط" : "Explore the related service"} · {service[locale].name} ↗</Link></p>}
       <Link className="button" href={`${base}/contact`}><span>{fa ? "درباره پروژه‌تان گفت‌وگو کنیم" : "Discuss your project"}</span></Link>
-      <h2>{fa ? "مقاله‌های مرتبط" : "Related articles"}</h2><ul className="art-rel">{rel.map(x => <li key={x.slug}><Link href={`${base}/articles/${x.slug}`}>{x[locale].title}</Link></li>)}</ul></article></main>;
+      <ArticleFeedback slug={slug} locale={locale} /><section className="related-articles"><h2>{fa ? "مقاله‌های مرتبط" : "Related articles"}</h2><ul>{rel.map(x => <li key={x.slug}><Link href={`${base}/articles/${x.slug}`}>{x[locale].title} ↗</Link></li>)}</ul></section><Link className="article-back" href={`${base}/articles`}>{fa ? "بازگشت به مقالات →" : "← Back to articles"}</Link></article></main>;
 }

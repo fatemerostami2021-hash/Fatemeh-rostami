@@ -842,3 +842,32 @@ html[data-theme=dark] .brand-name span{color:#f2cf7a}.topbar{min-height:88px}
 @media(max-width:960px){.art-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.art-grid{grid-template-columns:1fr;gap:16px}.art-card-copy{padding:16px}.article-cover{border-radius:14px}}
 @media(prefers-reduced-motion:reduce){.art-cover img,.art-grid a{transition:none!important}.art-grid a:hover .art-cover img{transform:none}}
+
+
+/* Animated project link */
+.site-modal .visit-site-button{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:54px;width:100%;padding:8px 12px 8px 18px;border:1px solid #a68a50;border-radius:13px;background:linear-gradient(115deg,#183d30,#10291f 70%);color:#f5dc9c;box-shadow:inset 0 1px 0 #f5dc9c22,0 5px 16px #0002;font-weight:800;font-size:15px}
+.visit-outline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.visit-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #c5a36388;border-radius:50%;background:#c9a35a19;color:#f5d894}
+.visit-arrow{pointer-events:none}
+.visit-site-button:focus-visible{outline:2px solid #f5d894;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.visit-trace{display:none}}
+
+.modal-shot-link{display:block;border-radius:12px}.modal-shot-link .modal-shot{display:block}.modal-shot-link:focus-visible{outline:2px solid #e8c278;outline-offset:3px}
+
+.article-feedback,.related-articles{margin-top:42px;padding-top:24px;border-top:1px solid var(--line)}
+.article-feedback form{display:grid;gap:14px;max-width:620px}
+.article-feedback label{display:grid;gap:5px;font-weight:700}
+.article-feedback input,.article-feedback textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;padding:10px 12px;font:inherit}
+.article-feedback button:disabled{opacity:.6;cursor:not-allowed}
+.rating-stars{display:flex;gap:6px;direction:ltr}
+.rating-stars button{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:transparent;color:#d9aa56;cursor:pointer}
+.rating-stars button:focus-visible,.article-feedback input:focus-visible,.article-feedback textarea:focus-visible{outline:2px solid #d9aa56;outline-offset:2px}
+.rating-summary,.feedback-comments time{font-size:13px;color:var(--muted)}
+.feedback-comments,.related-articles ul{list-style:none;padding:0;display:grid;gap:12px}
+.feedback-comments li,.related-articles li{border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.feedback-comments p{white-space:pre-wrap;overflow-wrap:anywhere}
+.related-articles a{display:block;font-weight:700}
+.article-back{display:inline-flex;align-items:center;margin-top:24px;text-decoration:underline;text-underline-offset:4px}
+
+/* Readable accent text on light surfaces */
+html[data-theme="light"] .eyebrow,html[data-theme="light"] .brand-name span,html[data-theme="light"] .art-card-copy small,html[data-theme="light"] .art-read{color:#873b1d}

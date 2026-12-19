@@ -2,8 +2,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type PointerEvent } from "react";
-import { ExternalLink, X, MessageCircle, BadgeDollarSign } from "lucide-react";
+import { X, MessageCircle, BadgeDollarSign } from "lucide-react";
 import { sites, siteCats, catLabels } from "@/lib/sites";
+import { VisitSiteButton } from "./visit-site-button";
 import { PHONE } from "@/lib/services";
 
 export function Showcase({ locale, compact = false, initialCategory = "all" }: { locale: "fa" | "en"; compact?: boolean; initialCategory?: string }) {
@@ -40,9 +41,9 @@ export function Showcase({ locale, compact = false, initialCategory = "all" }: {
     </div>
     <dialog ref={ref} className="search-dialog site-modal" dir={fa ? "rtl" : "ltr"} aria-label={d.name} onClick={e => e.target === ref.current && ref.current?.close()}>
       <div className="search-head"><p className="dlg-title">{d.name}</p><button type="button" onClick={() => ref.current?.close()} aria-label={fa ? "بستن" : "Close"}><X size={16} /></button></div>
-      <Image src={`/work/${cur.id}.webp`} alt={d.name} width={760} height={400} className="modal-shot" />
+      {cur.url ? <a className="modal-shot-link" href={cur.url} target="_blank" rel="noopener noreferrer" aria-label={fa ? `مشاهده سایت ${d.name} در زبانه جدید` : `Visit ${d.name} in a new tab`}><Image src={`/work/${cur.id}.webp`} alt="" width={760} height={400} className="modal-shot" /></a> : <Image src={`/work/${cur.id}.webp`} alt={d.name} width={760} height={400} className="modal-shot" />}
       <p><small>{d.kind}</small></p><p>{d.desc}</p>
       <ul className="modal-feats">{d.feats.map(f => <li key={f}>✓ {f}</li>)}</ul>
-      {cur.url ? <a className="button" href={cur.url} target="_blank" rel="noopener noreferrer"><span>{fa ? "مشاهده سایت" : "Visit site"}</span> <ExternalLink size={16} /></a> : null}
+      {cur.url ? <VisitSiteButton href={cur.url} locale={locale} /> : null}
     </dialog></>;
 }

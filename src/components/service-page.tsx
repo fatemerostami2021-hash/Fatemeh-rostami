@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,7 +13,7 @@ export async function serviceMeta(params: Props["params"], locale: "fa" | "en"):
   const { slug } = await params, s = services.find(x => x.slug === slug);
   if (!s) return {};
   const fa = `/services/${slug}`, en = `/en/services/${slug}`;
-  return { title: locale === "fa" ? `${s.fa.name} در شیراز` : `${s.en.name} in Shiraz | Fatemeh Rostami`, description: s[locale].text, alternates: { canonical: locale === "fa" ? fa : en, languages: { "fa-IR": fa, en, "x-default": fa } } };
+  return withSeo({ title: locale === "fa" ? `${s.fa.name} در شیراز` : `${s.en.name} in Shiraz | Fatemeh Rostami`, description: s[locale].text, alternates: { canonical: locale === "fa" ? fa : en, languages: { "fa-IR": fa, en, "x-default": fa } } }, locale, "/services/" + slug);
 }
 export async function ServicePage({ params, locale }: { params: Props["params"]; locale: "fa" | "en" }) {
   const { slug } = await params, s = services.find(x => x.slug === slug);

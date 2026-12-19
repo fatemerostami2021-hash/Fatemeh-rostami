@@ -30,8 +30,13 @@ const content = {
 export function Portfolio({ locale }: Props) {
   const t = content[locale];
   const schema = { "@context": "https://schema.org", "@type": "Person", name: "Fatemeh Rostami", alternateName: "فاطمه رستمی", jobTitle: "Full-Stack Web Developer", url: SITE_URL, email: "fatimarostami963369@gmail.com", address: { "@type": "PostalAddress", addressLocality: "Shiraz", addressRegion: "Fars", addressCountry: "IR" }, knowsAbout: ["Web development", "React", "Next.js", "E-commerce", "WordPress", "PostgreSQL"] };
+  const website = { "@context": "https://schema.org", "@graph": [
+    { "@type": "WebSite", "@id": SITE_URL + "/#website", url: SITE_URL, name: "Fatemeh Rostami", alternateName: "فاطمه رستمی", inLanguage: ["fa-IR", "en"] },
+    { "@type": "WebPage", "@id": SITE_URL + (locale === "fa" ? "/" : "/en") + "#webpage", url: SITE_URL + (locale === "fa" ? "/" : "/en"), isPartOf: { "@id": SITE_URL + "/#website" }, inLanguage: locale === "fa" ? "fa-IR" : "en", mainEntity: { "@id": SITE_URL + "/#person" } },
+    { ...schema, "@type": "Person", "@id": SITE_URL + "/#person" }
+  ] };
   return <main className="pf" dir={t.direction}>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfessionalService", name: locale === "fa" ? "فاطمه رستمی | طراحی، اتوماسیون و بهینه‌سازی وبسایت در شیراز" : "Fatemeh Rostami | Web design, automation & optimization in Shiraz", url: SITE_URL, telephone: "+989177892994", areaServed: "Shiraz, Iran", address: { "@type": "PostalAddress", addressLocality: "Shiraz", addressCountry: "IR" }, serviceType: ["Web design", "Web development", "Automation", "SEO", "Website optimization"] }).replace(/</g, "\\u003c") }} />
     <SiteHeader locale={locale} />
     <section className="hero wrap" id="home"><div className="hero-copy"><p className="eyebrow"><i />{t.eyebrow}</p><h1>{t.title}</h1><p className="intro">{t.intro}</p><div className="hero-links"><a className="button" href={locale==="fa"?"/projects":"/en/projects"}><span>{t.seeWork}</span><b>↙</b></a><a className="quiet-link" href={locale==="fa"?"/contact":"/en/contact"}>{t.startProject} <b>↗</b></a></div></div><div className="hero-art" aria-label="Abstract web development illustration">

@@ -5,6 +5,6 @@ export function TopBar({ fa }: { fa: boolean }) {
   return <div className="gold-bar" dir="ltr">
     <a className="wa-pill" href={`https://wa.me/${PHONE.slice(1)}`} target="_blank" rel="noopener noreferrer" aria-label={fa ? "گفت‌وگو در واتساپ" : "Chat on WhatsApp"}>
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={WA} /></svg></a>
-    <a className="tel-pill" href={`tel:${PHONE}`} aria-label={fa ? "تماس تلفنی" : "Call"}><Phone size={16} aria-hidden="true" /><bdi dir="ltr">{PHONE_LABEL}</bdi></a>
+    <a className="tel-pill" href={`tel:${PHONE}`} aria-label={`${fa ? "تماس تلفنی" : "Call"} ${PHONE_LABEL}`}><Phone size={16} aria-hidden="true" /><bdi dir="ltr">{PHONE_LABEL}</bdi></a>
   </div>;
 }
