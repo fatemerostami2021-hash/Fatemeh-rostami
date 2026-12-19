@@ -18,19 +18,3 @@ To update the database schema, edit `src/db/schema.ts`, run `npm run db:generate
 ## Hosting
 
 The project currently uses the PostgreSQL Node driver for local development. A Cloudflare Workers deployment will need the Cloudflare OpenNext adapter and a serverless PostgreSQL adapter such as Neon. Update the public site URL and domain metadata after choosing your domain.
-
-## Article feedback
-
-Apply `npm run db:migrate` against the intended PostgreSQL database before enabling article feedback. The site uses `DATABASE_URL` on the server. On Vercel, configure it in the project environment variables and apply the checked-in migrations to that database from a trusted environment.
-
-Ratings are saved per article and browser cookie. Readers can change their rating. Comments are held for review and appear after approval. To review pending comments, use your PostgreSQL client.
-
-```sql
-SELECT id, slug, name, message, created_at FROM article_comments WHERE approved = false ORDER BY created_at DESC;
-```
-
-Approve a reviewed comment by replacing the UUID below with its ID.
-
-```sql
-UPDATE article_comments SET approved = true WHERE id = 'REPLACE-WITH-COMMENT-UUID';
-```

@@ -1,7 +1,4 @@
-import { serviceGuides } from "./service-guides";
-
 export const posts = [
- ...serviceGuides,
  {
   "slug": "website-cost-factors",
   "cat": "guide",

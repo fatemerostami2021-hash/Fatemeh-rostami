@@ -1,73 +1,61 @@
 "use client";
 import { useEffect, useRef } from "react";
 
+// Split by words only: splitting letters would break Persian letter joining.
 export function Words({ text }: { text: string }) {
-  return <>{text.split(" ").map((word, i) => <span key={i}><span className="word">{word}</span>{" "}</span>)}</>;
+  return <>{text.split(" ").map((w, i) => <span key={i}><span className="word">{w}</span> </span>)}</>;
 }
 
-// The original rotating network, rendered behind the service content.
 export function ScrollFX() {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const el = canvas.current;
-    if (!el) return;
-    let cancelled = false;
-    let dispose = () => {};
-    const observer = new IntersectionObserver(async ([entry]) => {
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let dead = false;
+    const cleanups: (() => void)[] = [];
+    (async () => {
+      await new Promise(r => setTimeout(r, 800));
+      if (dead) return;
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+      if (dead) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const ctx = gsap.context(() => {
+        gsap.utils.toArray<HTMLElement>("[data-type]").forEach(h => gsap.fromTo(h.querySelectorAll(".word"), { opacity: .12, y: 14 }, { opacity: 1, y: 0, stagger: .1, scrollTrigger: { trigger: h, start: "top 90%", end: "top 45%", scrub: true } }));
+        gsap.from(".service-grid article", { y: 50, opacity: 0, stagger: .08, scrollTrigger: { trigger: ".service-grid", start: "top 85%" } });
+      });
+      cleanups.push(() => ctx.revert());
+    })();
+    const io = new IntersectionObserver(async ([entry]) => {
       if (!entry.isIntersecting) return;
-      observer.disconnect();
-      try {
-        const THREE = await import("three");
-        if (cancelled) return;
-        const renderer = new THREE.WebGLRenderer({ canvas: el, alpha: true, antialias: true });
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(50, 1, .1, 100);
-        camera.position.z = 7;
-        const geometry = new THREE.IcosahedronGeometry(3, 2);
-        const lines = new THREE.MeshBasicMaterial({ color: 0xe9b663, wireframe: true, transparent: true, opacity: .48 });
-        const dots = new THREE.PointsMaterial({ color: 0xffdb91, size: .045, transparent: true, opacity: .85 });
-        const globe = new THREE.Group();
-        globe.add(new THREE.Mesh(geometry, lines), new THREE.Points(geometry, dots));
-        scene.add(globe);
-        const motion = matchMedia("(prefers-reduced-motion: reduce)");
-        let visible = true;
-        const render = (time: number) => {
-          globe.rotation.set(.18, time * .00015, -.08);
-          renderer.render(scene, camera);
-        };
-        const resize = () => {
-          const w = el.clientWidth, h = el.clientHeight;
-          if (!w || !h) return;
-          renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-          renderer.setSize(w, h, false);
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          render(0);
-        };
-        const update = () => {
-          renderer.setAnimationLoop(visible && !motion.matches && !document.hidden ? render : null);
-          if (motion.matches) render(0);
-        };
-        const visibility = new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); });
-        const size = new ResizeObserver(resize);
-        visibility.observe(el); size.observe(el);
-        motion.addEventListener("change", update);
-        document.addEventListener("visibilitychange", update);
-        resize(); update();
-        el.classList.add("network-ready");
-        dispose = () => {
-          visibility.disconnect(); size.disconnect();
-          motion.removeEventListener("change", update);
-          document.removeEventListener("visibilitychange", update);
-          renderer.setAnimationLoop(null);
-          geometry.dispose(); lines.dispose(); dots.dispose(); renderer.dispose();
-        };
-      } catch {
-        // The CSS background remains available when WebGL is unavailable.
-      }
-    }, { rootMargin: "150px" });
-    observer.observe(el);
-    return () => { cancelled = true; observer.disconnect(); dispose(); };
+      io.disconnect();
+      const THREE = await import("three");
+      if (dead) return;
+      let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+      try { renderer = new THREE.WebGLRenderer({ canvas: el, alpha: true, antialias: true }); } catch { return; }
+      const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 1, .1, 100);
+      camera.position.z = 7;
+      const geo = new THREE.IcosahedronGeometry(3, 2);
+      const mat = new THREE.MeshBasicMaterial({ color: 0xd8a84e, wireframe: true, transparent: true, opacity: .16 });
+      const dotMat = new THREE.PointsMaterial({ color: 0xf8e088, size: .06 });
+      const ball = new THREE.Group();
+      ball.add(new THREE.Mesh(geo, mat), new THREE.Points(geo, dotMat));
+      scene.add(ball);
+      const resize = () => {
+        const { clientWidth: w, clientHeight: h } = el;
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+      };
+      resize(); addEventListener("resize", resize);
+      const see = new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? (t) => {
+        ball.rotation.set(scrollY * .0007, t * .00015, 0);
+        renderer.render(scene, camera);
+      } : null));
+      see.observe(el);
+      cleanups.push(() => { see.disconnect(); removeEventListener("resize", resize); renderer.setAnimationLoop(null); geo.dispose(); mat.dispose(); dotMat.dispose(); renderer.dispose(); });
+    }, { rootMargin: "200px" });
+    io.observe(el);
+    return () => { dead = true; io.disconnect(); cleanups.forEach(f => f()); };
   }, []);
-  return <canvas ref={canvas} className="services-network" aria-hidden="true" />;
+  return <canvas ref={canvas} className="fx-canvas" aria-hidden="true" />;
 }

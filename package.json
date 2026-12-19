@@ -11,9 +11,6 @@
     "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource-variable/vazirmatn": "^5.3.1",
-    "@fontsource/dm-mono": "^5.3.1",
     "@neondatabase/serverless": "^1.0.2",
     "drizzle-orm": "^0.45.4",
     "gsap": "^3.13.0",

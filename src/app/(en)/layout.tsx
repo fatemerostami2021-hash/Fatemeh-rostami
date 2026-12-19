@@ -1,8 +1,4 @@
-import { headers } from "next/headers";
-import "@fontsource-variable/vazirmatn";
-import "@fontsource-variable/dm-sans";
-import "@fontsource/dm-mono/400.css";
-import "@fontsource/dm-mono/500.css";
+/* eslint-disable @next/next/no-page-custom-font -- Google font links are defined in this root layout. */
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
 
@@ -19,9 +15,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
 export const viewport: Viewport = { themeColor: "#0D2B21", width: "device-width", initialScale: 1 };
-export default async function EnglishLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const nonce = (await headers()).get("x-csp-nonce") ?? undefined;
-  return <html lang="en" dir="ltr" suppressHydrationWarning><body><script nonce={nonce} dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}` }} />{children}</body></html>;
+export default function EnglishLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en" dir="ltr" suppressHydrationWarning><head><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/></head><body><script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}` }} />{children}</body></html>;
 }
 
 
