@@ -922,3 +922,37 @@ html[data-theme="light"] .eyebrow,html[data-theme="light"] .brand-name span,html
   .skills .rail-tile { animation:none!important; }
   .skills .rail-tile.dup,.skills .rail-tile.repeat { display:none; }
 }
+
+/* Compact services and tool tiles */
+.services-section { padding-block:clamp(30px,4vw,58px); }
+.services-section .services-heading { margin-bottom:16px; }
+.services-section .services-heading h2 { margin:8px 0 4px; }
+.services-section .services-heading > p { margin:4px 0 12px; line-height:1.75; }
+.services-section .showcase-layout { gap:12px; }
+.services-section .showcase-side { gap:8px 12px; padding:7px 10px; }
+.services-section .showcase-side .side-link { min-height:34px; }
+.services-section .service-grid { gap:12px; }
+.services-section .service-grid .linked-service-card,
+:root[data-theme="light"] .services-section .service-grid .linked-service-card {
+  min-height:205px; padding:24px 16px; justify-content:center;
+}
+.services-section .service-grid .linked-service-card h3 { font-size:19px; line-height:1.5; margin:4px 0 2px; }
+.services-section .service-grid .linked-service-card p { font-size:13px; line-height:1.65; }
+.services-section .service-grid .linked-service-card .service-icon { width:32px; height:32px; padding:6px; margin:2px 0 0; }
+.services-section .linked-service-card .service-read { margin-top:4px; font-size:12px; }
+.skills .rail-tile { width:68px; height:62px; padding:6px 5px; gap:2px; }
+.skills .rail-tile svg { width:21px; height:21px; }
+.skills .rail-tile b { font-size:9px; }
+.skills .rail { padding-block:9px; }
+@media (max-width:760px) {
+  .services-section { padding-block:26px; }
+  .services-section .service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .services-section .service-grid .linked-service-card,
+  :root[data-theme="light"] .services-section .service-grid .linked-service-card { min-height:180px; padding:20px 10px; }
+  .services-section .service-grid .linked-service-card h3 { font-size:15px; }
+  .services-section .service-grid .linked-service-card p { font-size:12px; line-height:1.6; }
+  .services-section .service-grid .linked-service-card .service-icon { width:26px; height:26px; padding:4px; }
+  .skills .rail-tile { width:60px; height:54px; padding:5px 3px; }
+  .skills .rail-tile svg { width:19px; height:19px; }
+  .skills .rail-tile b { font-size:8px; }
+}
