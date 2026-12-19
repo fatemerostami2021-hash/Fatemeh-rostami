@@ -69,7 +69,7 @@ export function SiteHeader({ locale, isAbout = false, isContact = false, service
     <TopBar fa={fa}/>
     <header className="topbar">
       <div className="brand-wrap">
-        <a className="brand-logo" href={home} aria-label="Fatemeh Rostami"><Image src="/brand/fatemeh-rostami.webp" alt="" width={210} height={200} priority/></a>
+        <a className="brand-logo" href={home} aria-label="Fatemeh Rostami"><Image src="/brand/fatemeh-rostami.webp" alt="" width={210} height={200} sizes="(max-width: 760px) 70px, 90px" priority/></a>
         <a className="brand-name" href={home}><b>{fa ? "فاطمه رستمی" : "Fatemeh Rostami"}</b><span>{fa ? "طراحی و توسعه وب در شیراز" : "Web development in Shiraz"}</span></a>
       </div>
       <nav id="main-navigation" className={menu ? "open" : ""} aria-label={fa ? "پیمایش اصلی" : "Main navigation"}>
