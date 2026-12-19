@@ -13,14 +13,12 @@ export function SkillsPanel({ locale }: { locale: "fa" | "en" }) {
     <aside className="showcase-side" aria-label={fa ? "فیلتر مهارت‌ها" : "Filter skills"}>
       <p className="dlg-title">{fa ? "فیلتر مهارت‌ها" : "Filter skills"}</p>
       <div className="side-chips">{Object.entries(c).map(([id, v]) => <button type="button" key={id} aria-pressed={k === id} onClick={() => setK(id)}>{v}</button>)}</div>
-      <p className="search-count" aria-live="polite">{list.length} {fa ? "مهارت" : "skills"}</p>
-      <p className="search-count">{fa ? "با نگه داشتن ماوس، حرکت متوقف می‌شود. با کلیک روی هر لوگو، صفحه رسمی آن ابزار باز می‌شود." : "Hover to pause. Click any logo to open the tool's official page."}</p>
     </aside>
-    <div className="rails" dir="ltr">{[0, 1, 2].map(r => {
+    <div className="rails" dir="ltr">{[0].map(r => {
       const rot = list.length ? (r * 5) % list.length : 0, row = [...list.slice(rot), ...list.slice(0, rot)];
       const half = Array.from({ length: Math.max(1, Math.ceil(8 / Math.max(1, row.length))) }, () => row).flat(), n = half.length, waves = Math.max(1, Math.round(n / 7));
       return <div className="rail" key={r}><div className="rail-track" style={{ ["--t" as string]: `${speeds[r]}s`, animationName: r === 1 ? "railR" : "rail" }}>
-        {[...half, ...half].map((l, i) => <a key={i} className={i >= n ? "rail-tile dup" : "rail-tile"} href={l.u} target="_blank" rel="noopener noreferrer" tabIndex={i >= n ? -1 : undefined} aria-hidden={i >= n ? true : undefined} aria-label={i >= n ? undefined : `${l.n} — ${fa ? "سایت رسمی" : "official site"}`} style={{ animationDelay: `${-((i % n) * (PERIOD * waves / n))}s` }}>
+        {[...half, ...half].map((l, i) => <a key={i} className={"rail-tile" + (i >= n ? " dup" : "") + (i >= list.length ? " repeat" : "")} href={l.u} target="_blank" rel="noopener noreferrer" tabIndex={i >= n ? -1 : undefined} aria-hidden={i >= n ? true : undefined} aria-label={i >= n ? undefined : `${l.n} — ${fa ? "سایت رسمی" : "official site"}`} style={{ animationDelay: `${-((i % n) * (PERIOD * waves / n))}s` }}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill={l.c} d={l.d} /></svg><b>{l.n}</b></a>)}
       </div></div>;
     })}</div>

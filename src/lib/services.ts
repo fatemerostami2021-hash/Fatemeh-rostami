@@ -75,10 +75,21 @@ export const services = [
    "name": "Website Optimization",
    "text": "Speed, Core Web Vitals, images and mobile experience improvements."
   }
+ },
+ {
+  "slug": "ecommerce-development",
+  "fa": {
+   "name": "توسعه فروشگاه اینترنتی",
+   "text": "طراحی فروشگاه با کاتالوگ محصول، سبد خرید، مدیریت سفارش و اتصال امن درگاه پرداخت."
+  },
+  "en": {
+   "name": "E-commerce Development",
+   "text": "Online stores with product catalogs, shopping carts, order management and secure payment integration."
+  }
  }
 ] as const;
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://fatemeh-rostami.vercel.app";
 export const PHONE = "+989177892994";
 export const PHONE_LABEL = "+98 917 789 2994";
-export const serviceCats: Record<string, "build" | "design" | "growth"> = { "web-development": "build", "app-development": "build", "ai-automation": "build", "ux-ui-design": "design", seo: "growth", performance: "growth", "web-security": "growth" };
+export const serviceCats: Record<string, "build" | "design" | "growth"> = { "web-development": "build", "app-development": "build", "ai-automation": "build", "ux-ui-design": "design", seo: "growth", performance: "growth", "web-security": "growth", "ecommerce-development": "build" };
 export const svcCatLabels = (fa: boolean): Record<"all" | "build" | "design" | "growth", string> => ({ all: fa ? "همه" : "All", build: fa ? "ساخت" : "Build", design: fa ? "طراحی" : "Design", growth: fa ? "رشد و امنیت" : "Growth & security" });

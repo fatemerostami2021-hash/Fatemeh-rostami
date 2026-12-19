@@ -1,12 +1,14 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { articleCover } from "@/lib/article-cover";
 import { Search, Clock } from "lucide-react";
 import { posts, postCats } from "@/lib/posts";
 
-export function ArticlesIndex({ locale }: { locale: "fa" | "en" }) {
+export function ArticlesIndex({ locale, category = "all" }: { locale: "fa" | "en"; category?: string }) {
   const fa = locale === "fa", base = fa ? "" : "/en", cats = postCats(fa);
-  const [cat, setCat] = useState("all"), [q, setQ] = useState("");
+  const [cat, setCat] = useState(() => Object.hasOwn(cats, category) ? category : "all"), [q, setQ] = useState("");
   const term = q.trim().toLowerCase();
   const list = posts.filter(p => (cat === "all" || p.cat === cat) && `${p[locale].title} ${p[locale].body[0]}`.toLowerCase().includes(term));
   return <>
@@ -17,7 +19,7 @@ export function ArticlesIndex({ locale }: { locale: "fa" | "en" }) {
     <div className="wrap art-body">
       <div className="search-chips" role="group" aria-label={fa ? "فیلتر موضوع" : "Filter by topic"}>{Object.entries(cats).map(([k, v]) => <button type="button" key={k} aria-pressed={cat === k} onClick={() => setCat(k)}>{v}</button>)}</div>
       <p className="search-count" aria-live="polite">{list.length} {fa ? "مقاله" : "articles"}</p>
-      <ul className="art-grid">{list.map(p => <li key={p.slug}><Link href={`${base}/articles/${p.slug}`}><small>{cats[p.cat]} · <Clock size={12} aria-hidden="true" /> {p.min} {fa ? "دقیقه" : "min"}</small><h2>{p[locale].title}</h2><p>{p[locale].body[0]}</p><span>{fa ? "خواندن مقاله ←" : "Read article →"}</span></Link></li>)}</ul>
+      <ul className="art-grid">{list.map(p => <li key={p.slug}><Link href={`${base}/articles/${p.slug}`}><div className="art-cover"><Image src={articleCover(p.slug)} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" /></div><div className="art-card-copy"><small>{cats[p.cat]} <i aria-hidden="true">·</i> <Clock size={12} aria-hidden="true" /> {p.min} {fa ? "دقیقه" : "min"}</small><h2>{p[locale].title}</h2><p>{p[locale].body[0]}</p><strong className="art-read">{fa ? "خواندن مقاله ←" : "Read article →"}</strong></div></Link></li>)}</ul>
       {!list.length && <p>{fa ? "مقاله‌ای پیدا نشد." : "No articles found."}</p>}
     </div></>;
 }
