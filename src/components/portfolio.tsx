@@ -6,6 +6,7 @@ import { SkillsPanel } from "@/components/skills-panel";
 import { ServiceFilter } from "@/components/service-filter";
 import { Showcase } from "@/components/showcase";
 import { ScrollFX, Words } from "@/components/scroll-fx";
+import { WebConnection } from "@/components/web-connection";
 
 type Locale = "fa" | "en";
 type Props = { locale: Locale };
@@ -38,8 +39,9 @@ export function Portfolio({ locale }: Props) {
       <div className="portrait-frame"><Image src="/brand/fatemeh-workspace-wide.webp" alt={locale === "fa" ? "فاطمه رستمی، طراح و توسعه‌دهنده وب" : "Fatemeh Rostami, web designer and developer"} fill priority sizes="(max-width: 760px) 96vw, (max-width: 1180px) 52vw, 620px" /></div>
 
     </div><div className="hero-foot"><span>{t.scroll}</span><span className="mono">29.5918° N &nbsp; 52.5837° E</span></div></section>
-    <section className="services-section" id="services"><ScrollFX /><div className="wrap"><div className="services-heading"><span className="section-index">{locale === "fa" ? "خدمات" : "SERVICES"}</span><h2 data-type><Words text={t.servicesTitle}/></h2><p>{t.servicesIntro}</p></div><ServiceFilter locale={locale}/></div></section>
     <section className="work-section" id="work"><div className="wrap"><div className="section-heading"><span className="section-index">{locale === "fa" ? "پروژه‌ها" : "SELECTED WORK"}</span><h2 data-type><Words text={locale === "fa" ? "وب‌سایت‌هایی که ساخته‌ام" : "Websites I have built"}/></h2></div><Showcase locale={locale} compact/></div></section>
+    <WebConnection />
+    <section className="services-section" id="services"><ScrollFX /><div className="wrap"><div className="services-heading"><span className="section-index">{locale === "fa" ? "خدمات" : "SERVICES"}</span><h2 data-type><Words text={t.servicesTitle}/></h2><p>{t.servicesIntro}</p></div><ServiceFilter locale={locale}/></div></section>
     <section className="section skills" id="skills"><div className="section-heading"><span className="section-index">{locale === "fa" ? "مهارت‌ها" : "SKILLS & TOOLS"}</span><h2 data-type><Words text={t.skillsTitle}/></h2></div><div className="skills-content"><p>{t.skillsIntro}</p><SkillsPanel locale={locale}/></div></section>
     <footer className="footer wrap"><a className="brand-logo footer-logo" href={locale === "fa" ? "/" : "/en"} aria-label="Fatemeh Rostami"><Image src="/brand/fatemeh-rostami.webp" alt="Fatemeh Rostami FR logo" width={120} height={115}/></a><span>{t.footer}</span><div className="socials"><a href={locale==="fa"?"/projects":"/en/projects"}>{locale==="fa"?"پروژه‌ها":"Projects"} ↗</a><a href={locale==="fa"?"/pricing":"/en/pricing"}>{locale==="fa"?"تعرفه‌ها":"Pricing"} ↗</a><a href="https://github.com/fatemerostami2021-hash" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="mailto:fatimarostami963369@gmail.com">Email ↗</a></div><span className="mono">© {new Date().getFullYear()} FATEMEH ROSTAMI</span></footer>
   </main>;

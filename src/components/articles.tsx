@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { articleCover } from "@/lib/article-cover";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { ArticlesIndex } from "@/components/articles-index";
@@ -24,11 +26,11 @@ export async function Article({ params, locale }: { params: Props["params"]; loc
   const { slug } = await params, p = posts.find(x => x.slug === slug);
   if (!p) notFound();
   const fa = locale === "fa", base = fa ? "" : "/en", cats = postCats(fa), d = p[locale];
-  const ld = { "@context": "https://schema.org", "@type": "Article", headline: d.title, description: d.body[0], inLanguage: fa ? "fa-IR" : "en", author: { "@type": "Person", name: "Fatemeh Rostami", url: SITE_URL }, mainEntityOfPage: `${SITE_URL}${base}/articles/${slug}` };
+  const ld = { "@context": "https://schema.org", "@type": "Article", headline: d.title, description: d.body[0], inLanguage: fa ? "fa-IR" : "en", author: { "@type": "Person", name: "Fatemeh Rostami", url: SITE_URL }, image: `${SITE_URL}${articleCover(slug)}`, mainEntityOfPage: `${SITE_URL}${base}/articles/${slug}` };
   const detail = guideDetails[slug], service = detail && services.find(s => s.slug === detail.service);
   const rel = posts.filter(x => x.slug !== slug && x.cat === p.cat).concat(posts.filter(x => x.slug !== slug && x.cat !== p.cat)).slice(0, 3);
   return <main className="pf" dir={fa ? "rtl" : "ltr"}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} /><SiteHeader locale={locale} path={`/articles/${slug}`} />
-    <article className="wrap service-page article"><p className="art-meta"><span>{cats[p.cat]}</span> · {p.min} {fa ? "دقیقه مطالعه" : "min read"}</p><h1>{d.title}</h1><p className="art-lead">{d.body[0]}</p>
+    <article className="wrap service-page article"><p className="art-meta"><span>{cats[p.cat]}</span> · {p.min} {fa ? "دقیقه مطالعه" : "min read"}</p><h1>{d.title}</h1><p className="art-lead">{d.body[0]}</p><div className="article-cover"><Image src={articleCover(slug)} alt="" fill sizes="(max-width: 760px) 100vw, 900px" preload /></div>
       {d.sections.map(([h, t]) => <section key={h}><h2>{h}</h2><p>{t}</p></section>)}
       {detail && <section><h2>{fa ? "منابع و مطالعه بیشتر" : "Sources and further reading"}</h2><ul className="art-rel">{detail.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a></li>)}</ul></section>}
       {service && <p><Link href={base + "/services/" + service.slug}>{fa ? "مشاهده خدمت مرتبط" : "Explore the related service"} · {service[locale].name} ↗</Link></p>}
