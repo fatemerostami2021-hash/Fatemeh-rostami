@@ -383,7 +383,7 @@ html[data-theme=dark] .brand-name span{color:#f2cf7a}.topbar{min-height:88px}
   .skills .rails{display:block;padding:12px 0;overflow:visible}
   .skills .rail{display:none}
   .skills .rail:first-child{display:block;padding:0}
-  .skills .rail-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));width:100%;padding:0 16px;gap:12px;animation:none!important;transform:none!important;will-change:auto}
+  .skills .rail-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));width:100%;padding:0 16px;gap:12px;animation:none!important;will-change:auto}
   .skills .rail-tile{width:auto;animation:none!important}
   .skills .rail-tile.repeat{display:none}
   .site-card,.site-card.in{opacity:1;transform:none}
@@ -911,7 +911,7 @@ html[data-theme="light"] .eyebrow,html[data-theme="light"] .brand-name span,html
 .skills .rail { padding-block:14px; }
 @media (max-width:900px),(pointer:coarse) {
   .skills .rail:first-child { overflow:hidden; padding:10px 0; }
-  .skills .rail-track { display:flex; flex-wrap:nowrap; width:max-content; gap:8px; padding:0 8px; animation:rail var(--t,46s) linear infinite!important; transform:none; will-change:transform; }
+  .skills .rail-track { display:flex; flex-wrap:nowrap; width:max-content; gap:8px; padding:0 8px; animation:rail var(--t,46s) linear infinite!important; animation-play-state:running!important; will-change:transform; }
   .skills .rail-tile { flex:none; width:76px; height:72px; animation-name:skillsWave!important; animation-duration:3.6s; animation-timing-function:ease-in-out; animation-iteration-count:infinite; }
   .skills .rail-tile.dup,.skills .rail-tile.repeat { display:grid; }
   .skills .rail:focus-within .rail-track { animation-play-state:paused!important; }
