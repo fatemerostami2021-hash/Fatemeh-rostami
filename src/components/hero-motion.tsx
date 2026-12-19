@@ -95,9 +95,17 @@ export function HeroMotion() {
         // The CSS artwork remains available when WebGL or a dynamic import is unavailable.
       }
     };
+    let idle: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      if (started || idle !== undefined || timer !== undefined) return;
+      const run = () => { idle = undefined; timer = undefined; if (visible && !disposed) void start(); };
+      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(run, { timeout: 3500 });
+      else timer = setTimeout(run, 1200);
+    };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible) void start();
+      if (visible) schedule();
       pause();
     }, { rootMargin: "80px" });
     observer.observe(host);
@@ -111,6 +119,8 @@ export function HeroMotion() {
     reduced.addEventListener("change", preference);
     return () => {
       disposed = true; observer.disconnect(); cleanup();
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      if (timer !== undefined) clearTimeout(timer);
       document.removeEventListener("visibilitychange", visibility);
       reduced.removeEventListener("change", preference);
     };

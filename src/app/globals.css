@@ -876,3 +876,48 @@ html[data-theme="light"] .eyebrow,html[data-theme="light"] .brand-name span,html
 .hero-links .button{background:var(--orange);color:var(--paper)}
 .hero-links .quiet-link{color:var(--ink);border-color:currentColor;opacity:1}
 .hero-links .quiet-link b{color:inherit}
+
+.footer,.footer .socials a{color:var(--muted)}
+.footer .socials a:hover,.footer .socials a:focus-visible{color:var(--ink)}
+.skills-fallback ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:20px 0}
+.skills-fallback a{display:block;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink)}
+.deferred-skills{min-height:180px}
+
+/* Compact, single-row skills section */
+.section.skills{padding-block:clamp(28px,4vw,56px)}
+.skills .skills-content>p{margin-block:12px 16px;line-height:1.9}
+.skills .skills-content .showcase-side{margin-block:12px 4px;gap:8px}
+.skills .rails{padding-block:8px;gap:0}
+.skills .rail{padding-block:12px}
+.skills .rail:first-child{display:block}
+@media(max-width:760px){.section.skills{padding-block:28px}.skills .rail{padding-block:8px}}
+
+/* Hexagonal tool tiles */
+.skills .rail-tile {
+  position:relative; isolation:isolate; display:grid; align-content:center; justify-items:center;
+  width:88px; height:82px; padding:10px 7px; gap:4px; border:0; border-radius:0;
+  background:linear-gradient(145deg,#fff1ad,#b78736 55%,#eac56c); color:#20170c;
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); box-shadow:none;
+}
+.skills .rail-tile::before {
+  content:""; position:absolute; inset:2px; z-index:-1;
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+  background:linear-gradient(145deg,#fffdf5,#f1dfb8 72%,#e1c48b);
+}
+.skills .rail-tile:hover,.skills .rail-tile:focus-visible { background:#fff4b7; outline:none; }
+.skills .rail-tile:focus-visible::before { background:#ffe298; }
+.skills .rail-tile svg { width:25px; height:25px; }
+.skills .rail-tile b { font-size:10px; }
+.skills .rail { padding-block:14px; }
+@media (max-width:900px),(pointer:coarse) {
+  .skills .rail:first-child { overflow-x:auto; padding:10px 16px; }
+  .skills .rail-track { display:flex; flex-wrap:nowrap; width:max-content; gap:8px; padding:0; animation:none!important; transform:none!important; }
+  .skills .rail-tile { flex:none; width:76px; height:72px; }
+  .skills .rail-tile.dup,.skills .rail-tile.repeat { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .skills .rail:first-child { overflow-x:auto; padding:10px 16px; }
+  .skills .rail-track { display:flex; flex-wrap:nowrap; width:max-content; animation:none!important; transform:none!important; }
+  .skills .rail-tile { animation:none!important; }
+  .skills .rail-tile.dup,.skills .rail-tile.repeat { display:none; }
+}

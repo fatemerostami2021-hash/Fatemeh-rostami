@@ -13,10 +13,8 @@ export function SkillsPanel({ locale }: { locale: "fa" | "en" }) {
     <aside className="showcase-side" aria-label={fa ? "فیلتر مهارت‌ها" : "Filter skills"}>
       <p className="dlg-title">{fa ? "فیلتر مهارت‌ها" : "Filter skills"}</p>
       <div className="side-chips">{Object.entries(c).map(([id, v]) => <button type="button" key={id} aria-pressed={k === id} onClick={() => setK(id)}>{v}</button>)}</div>
-      <p className="search-count" aria-live="polite">{list.length} {fa ? "مهارت" : "skills"}</p>
-      <p className="search-count">{fa ? "با فوکوس صفحه‌کلید، حرکت متوقف می‌شود. هر لوگو به سایت رسمی ابزار پیوند دارد." : "Keyboard focus pauses the motion. Each logo links to the tool’s official site."}</p>
     </aside>
-    <div className="rails" dir="ltr">{[0, 1, 2].map(r => {
+    <div className="rails" dir="ltr">{[0].map(r => {
       const rot = list.length ? (r * 5) % list.length : 0, row = [...list.slice(rot), ...list.slice(0, rot)];
       const half = Array.from({ length: Math.max(1, Math.ceil(8 / Math.max(1, row.length))) }, () => row).flat(), n = half.length, waves = Math.max(1, Math.round(n / 7));
       return <div className="rail" key={r}><div className="rail-track" style={{ ["--t" as string]: `${speeds[r]}s`, animationName: r === 1 ? "railR" : "rail" }}>
