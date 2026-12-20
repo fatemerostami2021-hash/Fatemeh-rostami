@@ -54,5 +54,11 @@ return [{ json: { text: post.text.trim(), source: post.source ?? "" } }];`
     en: { name: "Kabab Dagh SEO case study", kind: "SEO · Restaurant", desc: "Technical SEO, structured data, security and performance work documented through code history and lab reports.", steps: ["Improve crawlable HTML and WebSite / WebPage data", "Configure nonce-based CSP and security policies", "Optimize menu images and prioritize the main image", "Review metadata, contrast and mobile audits"] },
     code: ""
   }
+  ,{
+    id: "apple-seo", category: "seo", image: "seo-11",
+    fa: { name: "مطالعه موردی سئوی فروشگاه اپل", kind: "سئو · فروشگاه", desc: "بررسی سئوی صفحات محصول، تصاویر، متادیتا و سرعت فروشگاه اپل و سامسونگ.", steps: [] },
+    en: { name: "Apple Store SEO case study", kind: "SEO · Storefront", desc: "A review of product page SEO, images, metadata and storefront performance.", steps: [] },
+    code: ""
+  }
 ] as const;
 

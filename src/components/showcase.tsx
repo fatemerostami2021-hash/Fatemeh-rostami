@@ -6,6 +6,7 @@ import { X, MessageCircle, BadgeDollarSign } from "lucide-react";
 import { sites, siteCats, catLabels } from "@/lib/sites";
 import { VisitSiteButton } from "./visit-site-button";
 import { ProjectCases } from "./project-cases";
+import { caseStudies } from "@/lib/case-studies";
 import { PHONE } from "@/lib/services";
 
 export function Showcase({ locale, compact = false, initialCategory = "all" }: { locale: "fa" | "en"; compact?: boolean; initialCategory?: string }) {
@@ -29,7 +30,7 @@ export function Showcase({ locale, compact = false, initialCategory = "all" }: {
       {<aside className={compact ? "showcase-side compact-project-filters" : "showcase-side"} aria-label={fa ? "فیلتر پروژه‌ها" : "Filter projects"}>
         <p className="dlg-title">{fa ? "فیلتر پروژه‌ها" : "Filter projects"}</p>
         <div className="side-chips">{(Object.keys(labels) as (keyof typeof labels)[]).filter(k => !compact || ["all","website","automation","seo"].includes(k)).map(k => <button type="button" key={k} aria-pressed={cat === k} onClick={() => setCat(k)}>{labels[k]}</button>)}</div>
-        <p className="search-count" aria-live="polite">{list.length + (cat === "all" ? 5 : cat === "automation" ? 4 : cat === "seo" ? 1 : 0)} {fa ? "پروژه" : "projects"}</p>
+        <p className="search-count" aria-live="polite">{list.length + caseStudies.filter(c => cat === "all" || c.category === cat).length} {fa ? "پروژه" : "projects"}</p>
         {!compact && <a className="side-link" href={`https://wa.me/${PHONE.slice(1)}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> {fa ? "مشاوره در واتساپ" : "Consult on WhatsApp"}</a>}
         {!compact && <Link className="side-link" href={`${base}/pricing`}><BadgeDollarSign size={16} /> {fa ? "تعرفه‌ها" : "Pricing"}</Link>}
       </aside>}
