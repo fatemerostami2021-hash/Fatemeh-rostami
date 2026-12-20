@@ -241,4 +241,4 @@ export const sites = [
  }
 ];
 export const siteCats: Record<string, "shop" | "corp" | "medical" | "food" | "cars"> = { apple: "shop", kimia: "shop", luxora: "shop", gia: "shop", motors: "cars", kabab: "food", kourosh: "corp", ezone: "corp", dental: "medical", cardia: "medical" };
-export const catLabels = (fa: boolean): Record<"all" | "shop" | "corp" | "medical" | "food" | "cars", string> => ({ all: fa ? "همه" : "All", shop: fa ? "فروشگاه" : "Stores", corp: fa ? "شرکتی" : "Corporate", medical: fa ? "پزشکی" : "Medical", food: fa ? "رستوران" : "Restaurants", cars: fa ? "خودرو" : "Cars" });
+export const catLabels = (fa: boolean): Record<"all" | "website" | "automation" | "seo" | "shop" | "corp" | "medical" | "food" | "cars", string> => ({ all: fa ? "همه" : "All", website: fa ? "وب‌سایت‌ها" : "Websites", automation: fa ? "اتوماسیون" : "Automation", seo: fa ? "سئو" : "SEO", shop: fa ? "فروشگاه" : "Stores", corp: fa ? "شرکتی" : "Corporate", medical: fa ? "پزشکی" : "Medical", food: fa ? "رستوران" : "Restaurants", cars: fa ? "خودرو" : "Cars" });

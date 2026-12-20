@@ -5,6 +5,7 @@ import { useRef, useState, type PointerEvent } from "react";
 import { X, MessageCircle, BadgeDollarSign } from "lucide-react";
 import { sites, siteCats, catLabels } from "@/lib/sites";
 import { VisitSiteButton } from "./visit-site-button";
+import { ProjectCases } from "./project-cases";
 import { PHONE } from "@/lib/services";
 
 export function Showcase({ locale, compact = false, initialCategory = "all" }: { locale: "fa" | "en"; compact?: boolean; initialCategory?: string }) {
@@ -13,7 +14,7 @@ export function Showcase({ locale, compact = false, initialCategory = "all" }: {
   const [cur, setCur] = useState(sites[0]);
   const [cat, setCat] = useState<keyof ReturnType<typeof catLabels>>(() => Object.hasOwn(catLabels(fa), initialCategory) ? initialCategory as keyof ReturnType<typeof catLabels> : "all");
   const labels = catLabels(fa);
-  const list = sites.filter(s => cat === "all" || siteCats[s.id] === cat);
+  const list = sites.filter(s => cat === "all" || cat === "website" || siteCats[s.id] === cat);
   const tilt = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
@@ -25,12 +26,12 @@ export function Showcase({ locale, compact = false, initialCategory = "all" }: {
   return <>
     {!compact && <figure className="showcase-hero"><Image src="/work/hero.webp" alt={fa ? "نمونه‌ای از وب‌سایت‌های طراحی‌شده توسط فاطمه رستمی" : "Websites designed and built by Fatemeh Rostami"} width={1400} height={788} sizes="(max-width:900px) 100vw, 1100px" /></figure>}
     <div className={compact ? "showcase-layout showcase-compact" : "showcase-layout"}>
-      {!compact && <aside className="showcase-side" aria-label={fa ? "فیلتر پروژه‌ها" : "Filter projects"}>
+      {<aside className={compact ? "showcase-side compact-project-filters" : "showcase-side"} aria-label={fa ? "فیلتر پروژه‌ها" : "Filter projects"}>
         <p className="dlg-title">{fa ? "فیلتر پروژه‌ها" : "Filter projects"}</p>
-        <div className="side-chips">{(Object.keys(labels) as (keyof typeof labels)[]).map(k => <button type="button" key={k} aria-pressed={cat === k} onClick={() => setCat(k)}>{labels[k]}</button>)}</div>
-        <p className="search-count" aria-live="polite">{list.length} {fa ? "پروژه" : "projects"}</p>
-        <a className="side-link" href={`https://wa.me/${PHONE.slice(1)}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> {fa ? "مشاوره در واتساپ" : "Consult on WhatsApp"}</a>
-        <Link className="side-link" href={`${base}/pricing`}><BadgeDollarSign size={16} /> {fa ? "تعرفه‌ها" : "Pricing"}</Link>
+        <div className="side-chips">{(Object.keys(labels) as (keyof typeof labels)[]).filter(k => !compact || ["all","website","automation","seo"].includes(k)).map(k => <button type="button" key={k} aria-pressed={cat === k} onClick={() => setCat(k)}>{labels[k]}</button>)}</div>
+        <p className="search-count" aria-live="polite">{list.length + (cat === "all" ? 5 : cat === "automation" ? 4 : cat === "seo" ? 1 : 0)} {fa ? "پروژه" : "projects"}</p>
+        {!compact && <a className="side-link" href={`https://wa.me/${PHONE.slice(1)}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> {fa ? "مشاوره در واتساپ" : "Consult on WhatsApp"}</a>}
+        {!compact && <Link className="side-link" href={`${base}/pricing`}><BadgeDollarSign size={16} /> {fa ? "تعرفه‌ها" : "Pricing"}</Link>}
       </aside>}
       <ul className="showcase-grid">{list.map(s => <li key={s.id}>
         <div className="site-card" onPointerMove={tilt} onPointerLeave={reset}>
@@ -39,6 +40,7 @@ export function Showcase({ locale, compact = false, initialCategory = "all" }: {
           <div className="card-name"><h3><button type="button" className="card-btn" onClick={() => { setCur(s); ref.current?.showModal(); }}>{s[locale].name}</button></h3></div>
         </div></li>)}</ul>
     </div>
+    <ProjectCases locale={locale} category={cat}/>
     <dialog ref={ref} className="search-dialog site-modal" dir={fa ? "rtl" : "ltr"} aria-label={d.name} onClick={e => e.target === ref.current && ref.current?.close()}>
       <div className="search-head"><p className="dlg-title">{d.name}</p><button type="button" onClick={() => ref.current?.close()} aria-label={fa ? "بستن" : "Close"}><X size={16} /></button></div>
       {cur.url ? <a className="modal-shot-link" href={cur.url} target="_blank" rel="noopener noreferrer" aria-label={fa ? `مشاهده سایت ${d.name} در زبانه جدید` : `Visit ${d.name} in a new tab`}><Image src={`/work/${cur.id}.webp`} alt="" width={760} height={400} className="modal-shot" /></a> : <Image src={`/work/${cur.id}.webp`} alt={d.name} width={760} height={400} className="modal-shot" />}
