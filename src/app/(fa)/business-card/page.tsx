@@ -1,5 +1,4 @@
-import BusinessCard from "@/components/business-card";
+import CardChoices from "@/components/card-choices";
 import { withSeo } from "@/lib/seo";
-export const metadata = withSeo({ title: "کارت ویزیت دیجیتال | فاطمه رستمی", description: "معرفی، نمونه‌کارها و راه‌های ارتباط با فاطمه رستمی." }, "fa", "/business-card");
-export default function Page() { return <BusinessCard locale="fa"/>; }
-
+export const metadata = withSeo({ title: "انتخاب مقصد | فاطمه رستمی", description: "بازدید از وب‌سایت، مشاهده شماره کارت‌ها و کارت ویزیت دیجیتال." }, "fa", "/business-card");
+export default function Page() { return <CardChoices locale="fa"/>; }

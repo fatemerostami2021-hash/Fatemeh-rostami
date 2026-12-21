@@ -1287,3 +1287,19 @@ a.site-card { color: #f8e088; text-decoration: none; }
   .dock .dock-business-card { padding-inline:4px; }
 }
 @media(prefers-reduced-motion:reduce) { .dock-consult-light { animation:none; } }
+
+.bc-choice-page { min-height:100svh; display:grid; place-items:center; padding:24px 16px; background:radial-gradient(ellipse at top,#29483a,#101a18 70%); color:#f7f1e4; }
+.bc-choice-panel { width:min(440px,100%); padding:clamp(22px,5vw,36px); border:1px solid #80663e; border-radius:24px; background:#17251f; text-align:center; }
+.bc-choice-panel > img { object-fit:contain; }
+.bc-choice-panel h1 { font-size:clamp(30px,7vw,42px); margin:8px 0; color:#fff5e3; }
+.bc-choice-panel p { margin:8px 0; line-height:1.7; }
+.bc-choice-links { display:grid; gap:10px; margin:24px 0 16px; }
+.bc-choice-links a { display:flex; align-items:center; gap:13px; padding:14px; border:1px solid #80663e; border-radius:14px; color:#f4d296; text-decoration:none; text-align:start; background:#20332a; }
+.bc-choice-links a:hover,.bc-choice-links a:focus-visible { background:#304538; }
+.bc-choice-links a span { flex:1; display:grid; gap:3px; }
+.bc-choice-links small { color:#e4dbc9; font-size:12px; }
+.bc-choice-language { color:#f4d296; font-size:14px; }
+.bc-payment { scroll-margin-top:100px; }
+
+.bc-bank-card { scroll-margin-top:110px; }
+.bc-bank-card:target { outline:2px solid #e4bd76; outline-offset:3px; }
