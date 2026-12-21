@@ -143,3 +143,69 @@
   .yalda-reading { border-radius:18px; margin-top:42px; }
   .yalda-topic-nav,.yalda-topic-reader { padding:14px; }
 }
+
+/* Three-dimensional Yalda stage */
+.yalda-hero { position:relative; isolation:isolate; padding-bottom:20px; }
+.yalda-three-scene { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.yalda-three-scene canvas { width:100%; height:100%; display:block; }
+.yalda-three-scene[data-fallback="true"]::before,
+.yalda-three-scene[data-fallback="true"]::after {
+  content:""; position:absolute; top:27%; width:clamp(60px,13vw,160px); aspect-ratio:1;
+  background:url("/yalda-media/pomegranate.webp") center/cover; border-radius:50%;
+  opacity:.65; filter:drop-shadow(0 10px 24px #0008);
+}
+.yalda-three-scene[data-fallback="true"]::before { left:8%; }
+.yalda-three-scene[data-fallback="true"]::after { right:8%; }
+.yalda-header { max-width:1160px; border-color:#c49c6266; }
+.yalda-content { max-width:720px; margin-top:clamp(22px,3vh,40px); }
+.yalda-content h1 { font-size:clamp(37px,5.4vw,70px); font-weight:900; letter-spacing:-.045em; line-height:1.45; }
+.yalda-page mark { color:#ffe2a0; background:#a2293d66; border-radius:5px; padding:0 .12em; box-decoration-break:clone; }
+.yalda-content h1 mark { background:linear-gradient(120deg,#8b2538,#b53b42); color:#ffe3a3;
+  box-shadow:0 3px 22px #b51b3633; }
+.yalda-book-stage { width:min(510px,90%); height:clamp(250px,32vw,320px); margin:18px auto 12px; }
+.yalda-book-cover { left:25%; transform:rotateY(-9deg) rotateZ(-2deg); transform-origin:left center;
+  transition:none; filter:drop-shadow(9px 13px 10px #0009); }
+.yalda-book-cover::before { inset:4px -7px 4px 7px; border-radius:6px; background:repeating-linear-gradient(90deg,#ad8953 0 1px,#e6cd91 1px 3px); }
+.yalda-book-cover img { object-fit:fill; border-radius:5px 9px 9px 5px; z-index:2; }
+.yalda-cover-spine { position:absolute; left:0; top:0; bottom:0; width:8%; z-index:3; border-radius:5px 0 0 5px;
+  background:linear-gradient(90deg,#32130799,#e4ab5b44 45%,transparent); pointer-events:none; }
+.yalda-book-stage:not(.is-open) .yalda-book-cover:hover { transform:rotateY(-3deg) rotateZ(0) translateY(-4px); }
+.yalda-book-stage.is-open .yalda-book-cover { left:50%; transform:rotateY(175deg); opacity:0; }
+.yalda-book-spread { transition:none; }
+.yalda-message { max-width:570px; font-size:clamp(16px,2.2vw,22px); font-weight:600; }
+.yalda-message strong { color:#ffda90; font-weight:850; }
+.yalda-fortune { padding:14px 30px; border-radius:14px; font-size:clamp(16px,2vw,19px); }
+.yalda-home { margin-top:20px; }
+.yalda-intro { background:#09130f url("/yalda-media/night.webp") center/cover; }
+.yalda-intro video { background:#09130f; object-fit:contain; }
+.yalda-reading { margin-top:clamp(35px,6vw,80px); }
+.yalda-reading-intro { max-width:none; display:grid; grid-template-columns:minmax(180px, .7fr) minmax(0,1.8fr);
+  align-items:start; gap:clamp(20px,4vw,44px); }
+.yalda-intro-art,.yalda-topic-image { position:relative; overflow:hidden; border:1px solid #c49c6266; border-radius:16px; }
+.yalda-intro-art { aspect-ratio:3/4; box-shadow:0 12px 30px #0005; }
+.yalda-intro-art img,.yalda-topic-image img { object-fit:cover; }
+.yalda-intro-text { min-width:0; }
+.yalda-reading h2 { font-size:clamp(27px,4.2vw,46px); font-weight:900; letter-spacing:-.035em; }
+.yalda-reading p { font-size:clamp(16px,1.8vw,19px); }
+.yalda-reading mark { background:linear-gradient(transparent 62%,#8d3544 62%); padding:0; }
+.yalda-topic-image { aspect-ratio:16/9; margin-bottom:18px; background:#102018; }
+.yalda-topic-image img { transition:transform .5s ease; }
+.yalda-topic-body:hover .yalda-topic-image img { transform:scale(1.035); }
+.yalda-topic-body + .yalda-topic-body { border-top:1px solid #b691524d; margin-top:24px; padding-top:24px; }
+.yalda-topic-reader section + section { border-top:none; }
+.yalda-topic-nav button[aria-pressed="true"] { border-color:#d4a25d; background:#8d354444; }
+@media(max-width:720px) {
+  .yalda-content h1 { font-size:clamp(32px,8vw,48px); }
+  .yalda-book-stage { width:min(340px,88%); height:235px; }
+  .yalda-reading-intro { grid-template-columns:1fr; gap:18px; }
+  .yalda-intro-art { aspect-ratio:16/9; max-height:250px; }
+  .yalda-intro-art img { object-position:center 38%; }
+  .yalda-topic-image { aspect-ratio:4/3; }
+  .yalda-header span { font-size:11px; letter-spacing:.03em; }
+  .yalda-reading h2 { font-size:clamp(25px,6vw,34px); }
+  .yalda-three-scene[data-fallback="true"]::before,
+  .yalda-three-scene[data-fallback="true"]::after { width:44px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .yalda-topic-image img { transition:none; }
+}
