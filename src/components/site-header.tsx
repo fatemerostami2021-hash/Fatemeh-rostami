@@ -10,6 +10,7 @@ import { TopBar } from "./top-bar";
 import { SiteSearch } from "./site-search";
 import { MegaMenu } from "./mega-menu";
 
+const PortfolioMotion = dynamic(() => import("./portfolio-motion").then(m => m.PortfolioMotion), { ssr: false });
 const SiteChat = dynamic(() => import("./site-chat").then(m => m.SiteChat), { ssr: false });
 
 export function SiteHeader({ locale, isAbout = false, isContact = false, service, path }: {
@@ -68,6 +69,7 @@ export function SiteHeader({ locale, isAbout = false, isContact = false, service
   const themeLabel = fa ? "تغییر تم روشن و تیره" : "Toggle light and dark theme";
   const flag = <Image src={fa ? "/brand/flags/gb.svg" : "/brand/flags/ir.svg"} alt="" aria-hidden width={22} height={15} />;
   return <>
+    <PortfolioMotion />
     <GalaxyExplorer locale={locale}/>
     <TopBar fa={fa}/>
     <header className="topbar">
