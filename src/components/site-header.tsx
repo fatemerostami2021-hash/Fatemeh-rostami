@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { SlidersHorizontal, X, Sun, Moon, MessageCircle, Bot, Instagram } from "lucide-react";
+import { WaveLabel } from "./wave-label";
 import { GalaxyExplorer } from "./galaxy-explorer";
 import { TopBar } from "./top-bar";
 import { SiteSearch } from "./site-search";
@@ -75,16 +76,16 @@ export function SiteHeader({ locale, isAbout = false, isContact = false, service
         <a className="brand-name" href={home}><b>{fa ? "فاطمه رستمی" : "Fatemeh Rostami"}</b><span>{fa ? "طراحی و توسعه وب در شیراز" : "Web development in Shiraz"}</span></a>
       </div>
       <nav id="main-navigation" className={menu ? "open" : ""} aria-label={fa ? "پیمایش اصلی" : "Main navigation"}>
-        <a href={home} onClick={() => setMenu(false)}>{fa ? "صفحه اصلی" : "Home"}</a>
-        <a href={home + "#services"} onClick={() => setMenu(false)}>{fa ? "خدمات" : "Services"}</a>
-        <a href={fa ? "/projects" : "/en/projects"} onClick={() => setMenu(false)}>{fa ? "پروژه‌ها" : "Projects"}</a>
-        <a href={fa ? "/pricing" : "/en/pricing"} onClick={() => setMenu(false)}>{fa ? "تعرفه‌ها" : "Pricing"}</a>
-        <a href={home + "#skills"} onClick={() => setMenu(false)}>{fa ? "مهارت‌ها" : "Skills"}</a>
-        <a href={about} onClick={() => setMenu(false)}>{fa ? "درباره ما" : "About"}</a>
-        <a href={fa ? "/articles" : "/en/articles"} onClick={() => setMenu(false)}>{fa ? "مقالات" : "Articles"}</a>
+        <a href={home} onClick={() => setMenu(false)}><WaveLabel>{fa ? "صفحه اصلی" : "Home"}</WaveLabel></a>
+        <a href={home + "#services"} onClick={() => setMenu(false)}><WaveLabel>{fa ? "خدمات" : "Services"}</WaveLabel></a>
+        <a href={fa ? "/projects" : "/en/projects"} onClick={() => setMenu(false)}><WaveLabel>{fa ? "پروژه‌ها" : "Projects"}</WaveLabel></a>
+        <a href={fa ? "/pricing" : "/en/pricing"} onClick={() => setMenu(false)}><WaveLabel>{fa ? "تعرفه‌ها" : "Pricing"}</WaveLabel></a>
+        <a href={home + "#skills"} onClick={() => setMenu(false)}><WaveLabel>{fa ? "مهارت‌ها" : "Skills"}</WaveLabel></a>
+        <a href={about} onClick={() => setMenu(false)}><WaveLabel>{fa ? "درباره ما" : "About"}</WaveLabel></a>
+        <a href={fa ? "/articles" : "/en/articles"} onClick={() => setMenu(false)}><WaveLabel>{fa ? "مقالات" : "Articles"}</WaveLabel></a>
         <div className="mobile-nav-actions">
-          <a href={contact}>{fa ? "تماس" : "Contact"}</a>
-          <a href={langHref}>{flag} {fa ? "English" : "فارسی"}</a>
+          <a href={contact}><WaveLabel>{fa ? "تماس" : "Contact"}</WaveLabel></a>
+          <a href={langHref}>{flag} <WaveLabel>{fa ? "English" : "فارسی"}</WaveLabel></a>
           <button type="button" onClick={toggleTheme}>{theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>} {themeLabel}</button>
         </div>
       </nav>

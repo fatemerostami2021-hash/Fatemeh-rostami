@@ -1082,3 +1082,65 @@ html[data-theme="light"] .eyebrow,html[data-theme="light"] .brand-name span,html
 .admin-check{display:flex;gap:8px;align-items:center}
 @media(prefers-reduced-motion:reduce){.galaxy-explorer,.galaxy-stars,.galaxy-center{animation:none}.galaxy-orbit{transform:none}}
 .cms-code{direction:ltr;text-align:left;overflow:auto;background:#172820;color:#fff4d4;border:1px solid var(--line);border-radius:12px;padding:18px;line-height:1.6}
+
+/* Consistent case cards */
+.case-grid { grid-auto-rows: 1fr; }
+.case-grid > li { display: flex; min-width: 0; }
+.case-grid .case-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+.case-grid .case-card .card-info { flex: 1 0 auto; align-content: start; }
+.case-grid .case-card > img { flex: none; width: 100%; aspect-ratio: 16 / 9; }
+.case-grid .case-card .card-name {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-height: 82px;
+  padding: 12px 14px;
+}
+.case-grid .case-card .case-open-hint { display: block; }
+
+/* Navigation text follows a small alternating wave. */
+.wave-label { position: relative; }
+.wave-label-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wave-label-visual { display: inline; }
+.wave-part { display: inline-block; }
+.wave-space { white-space: pre; }
+@media (prefers-reduced-motion: no-preference) {
+  .topbar nav a:hover .wave-part,
+  .topbar nav a:focus-visible .wave-part,
+  .topbar nav a:active .wave-part {
+    animation: navLetterWave 480ms ease-in-out both;
+    animation-delay: var(--wave-delay);
+  }
+  @keyframes navLetterWave {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    45% { transform: translateY(calc(var(--wave-direction) * 5px)) rotate(calc(var(--wave-direction) * 8deg)); }
+    72% { transform: translateY(calc(var(--wave-direction) * -2px)); }
+  }
+  @supports (animation-timeline: view()) {
+    main :is(h1, h2, h3, p) {
+      animation-name: textScrollRise;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    @keyframes textScrollRise {
+      from { translate: 0 12px; }
+      75% { translate: 0 -2px; }
+      to { translate: 0 0; }
+    }
+  }
+}
