@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { businessCardPayments } from "@/lib/business-card-payments";
 import { CopyCardNumber } from "./copy-card-number";
 import Link from "next/link";
@@ -13,7 +14,7 @@ export default function BusinessCard({ locale }: { locale: "fa" | "en" }) {
     <SiteHeader locale={locale} path="/business-card" />
     <div className="bc-wrap">
       <section className="bc-hero">
-        <div className="bc-monogram" aria-hidden="true"><span>FR.</span></div>
+        <div className="bc-monogram"><Image src="/brand/fatemeh-rostami.webp" alt={fa ? "لوگوی فاطمه رستمی" : "Fatemeh Rostami logo"} width={130} height={124} priority /></div>
         <div><p className="bc-kicker" dir="ltr">DIGITAL BUSINESS CARD</p>
         <h1>{fa ? "فاطمه رستمی" : "Fatemeh Rostami"}</h1>
         <p className="bc-role">{fa ? "توسعه‌دهنده فول‌استک و متخصص اتوماسیون" : "Full-Stack Developer & Automation Specialist"}</p>
@@ -35,7 +36,7 @@ export default function BusinessCard({ locale }: { locale: "fa" | "en" }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/business-card-qr.svg" width="180" height="180" alt={fa ? "کد QR کارت دیجیتال" : "Digital business card QR code"}/>
       </section>
-      <section className="bc-payment"><h2>{fa ? "اطلاعات پرداخت" : "Payment information"}</h2>{businessCardPayments.length > 0 ? <div className="bc-payment-list">{businessCardPayments.map((card, index) => <article className="bc-bank-card" key={index}><div className="bc-bank-heading"><span aria-hidden="true">FR.</span><h3>{card.bank}</h3></div><bdi dir="ltr">{card.number.replace(/(.{4})/g, "$1 ").trim()}</bdi><p>{card.owner}</p><CopyCardNumber number={card.number} locale={locale}/></article>)}</div> : <p>{fa ? "برای دریافت اطلاعات پرداخت با من تماس بگیرید." : "Please contact me for payment details."}</p>}<Link href={fa ? "/contact" : "/en/contact"}>{fa ? "درخواست اطلاعات پرداخت" : "Request payment details"} ↗</Link></section>
+      <section className="bc-payment"><h2>{fa ? "اطلاعات پرداخت" : "Payment information"}</h2>{businessCardPayments.length > 0 ? <div className="bc-payment-list">{businessCardPayments.map((card, index) => <article className="bc-bank-card" key={index}><div className="bc-bank-heading"><Image src="/brand/fatemeh-rostami.webp" alt="" width={38} height={36} /><h3>{card.bank}</h3></div><bdi dir="ltr">{card.number.replace(/(.{4})/g, "$1 ").trim()}</bdi><p>{card.owner}</p><CopyCardNumber number={card.number} locale={locale}/></article>)}</div> : <p>{fa ? "برای دریافت اطلاعات پرداخت با من تماس بگیرید." : "Please contact me for payment details."}</p>}<Link href={fa ? "/contact" : "/en/contact"}>{fa ? "درخواست اطلاعات پرداخت" : "Request payment details"} ↗</Link></section>
     </div>
   </main>;
 }

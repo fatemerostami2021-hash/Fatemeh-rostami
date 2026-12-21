@@ -1218,3 +1218,15 @@ a.site-card { color: #f8e088; text-decoration: none; }
 .bc-bank-heading span { font-weight:800; color:#e4bd76; direction:ltr; }
 .bc-bank-heading h3 { margin:0; color:#f4d296; }
 .bc-bank-card bdi { display:block; margin-top:20px; font-size:clamp(15px,3vw,20px); letter-spacing:.04em; color:#fff5e3; }
+
+.dock { width:min(610px,calc(100% - 24px)); }
+.dock .dock-business-card { display:flex; align-items:center; justify-content:center; gap:5px; padding-inline:8px; white-space:nowrap; font-size:12px; font-weight:700; border:1px solid #80663e; }
+.dock .dock-business-card:hover,.dock .dock-business-card:focus-visible { background:#e0b06d22; color:#fff0c7; }
+@media(max-width:520px) {
+  .dock { flex-wrap:wrap; justify-content:center; gap:4px; }
+  .dock .dock-business-card { padding-inline:5px; }
+}
+
+.bc-monogram { overflow:hidden; padding:8px; }
+.bc-monogram img { width:100%; height:100%; object-fit:contain; }
+.bc-bank-heading img { width:38px; height:36px; object-fit:contain; }
