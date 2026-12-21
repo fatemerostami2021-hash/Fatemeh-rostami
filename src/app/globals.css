@@ -1188,3 +1188,33 @@ a.site-card { color: #f8e088; text-decoration: none; }
 .preview-dashboard { display:grid; grid-template-columns:180px 1fr; gap:20px; }
 .preview-dashboard nav { display:flex; flex-direction:column; align-items:stretch; gap:8px; }
 @media(max-width:640px) { .preview-dashboard { grid-template-columns:1fr; } }
+/* Digital business card */
+.bc-page { min-height:100vh; background:#101a18; color:#f7f1e4; }
+.bc-wrap { max-width:900px; margin:auto; padding:56px 20px 80px; display:grid; gap:20px; }
+.bc-hero,.bc-qr,.bc-payment { border:1px solid #75603b; border-radius:24px; padding:clamp(22px,5vw,46px); background:linear-gradient(135deg,#20352c,#111b19); }
+.bc-hero { display:flex; align-items:center; gap:clamp(20px,4vw,40px); }
+.bc-monogram { flex:none; width:clamp(80px,18vw,150px); aspect-ratio:1; display:grid; place-content:center; border:1px solid #d5ab61; border-radius:24px; color:#f1d294; font:700 clamp(38px,8vw,72px)/1 sans-serif; background:#101714; }
+.bc-monogram span { display:inline; }
+.bc-kicker,.bc-tags { color:#e4bd76; font-size:12px; letter-spacing:.12em; }
+.bc-hero h1 { margin:8px 0; font-size:clamp(32px,6vw,58px); line-height:1.35; color:#fff5e3; }
+.bc-hero p,.bc-qr p,.bc-payment p { line-height:1.85; margin:8px 0; }
+.bc-role { color:#e9c78e; font-weight:700; }
+.bc-tags,.bc-links,.bc-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.bc-tags span { border:1px solid #75603b; padding:5px 10px; border-radius:20px; letter-spacing:0; }
+.bc-links a,.bc-download,.bc-actions button,.bc-payment a { display:inline-flex; align-items:center; justify-content:center; gap:9px; color:#f5d394; border:1px solid #80663e; border-radius:12px; padding:12px 17px; text-decoration:none; background:#1b2822; cursor:pointer; font:inherit; }
+.bc-links a:hover,.bc-download:hover,.bc-actions button:hover,.bc-payment a:hover { background:#344333; }
+.bc-qr { display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.bc-qr img { width:180px; height:180px; flex:none; background:white; border-radius:8px; }
+.bc-actions { margin-top:10px; font-size:13px; }
+.bc-qr h2,.bc-payment h2 { margin:0 0 8px; font-size:24px; }
+@media(max-width:600px) { .bc-hero,.bc-qr { flex-direction:column; align-items:flex-start; } .bc-wrap { padding-top:24px; } .bc-qr img { align-self:center; } }
+@media print { .bc-page header,.bc-links,.bc-actions,.bc-download,.bc-payment { display:none!important; } .bc-page,.bc-hero,.bc-qr { color:#111; background:white; } .bc-wrap { padding:0; } .bc-hero h1 { color:#111; } }
+.bc-payment-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:16px 0; }
+.bc-payment-list article { border:1px solid #75603b; border-radius:14px; padding:16px; }
+.bc-payment-list bdi { font-family:monospace; font-size:18px; }
+.bc-payment > a { margin-top:12px; }
+.bc-payment-list .bc-bank-card { background:linear-gradient(125deg,#243d35,#111c19); border-color:#a4824a; padding:22px; border-radius:18px; }
+.bc-bank-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.bc-bank-heading span { font-weight:800; color:#e4bd76; direction:ltr; }
+.bc-bank-heading h3 { margin:0; color:#f4d296; }
+.bc-bank-card bdi { display:block; margin-top:20px; font-size:clamp(15px,3vw,20px); letter-spacing:.04em; color:#fff5e3; }

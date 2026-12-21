@@ -44,6 +44,7 @@ export function MegaMenu({ locale, open, setOpen, onNavigate }: { locale: "fa" |
         <Link href={base + "/projects"} onClick={close}>{fa ? "همه پروژه‌ها" : "All projects"}</Link>
         <Link href={base + "/articles"} onClick={close}>{fa ? "همه مقاله‌ها" : "All articles"}</Link>
         <Link href={base + "/contact"} onClick={close}>{fa ? "تماس" : "Contact"}</Link>
+        <Link href={base + "/business-card"} onClick={close}>{fa ? "کارت ویزیت دیجیتال" : "Digital business card"}</Link>
         <Link href="/admin" onClick={close}>{fa ? "پنل مدیریت" : "Admin panel"}</Link>
       </div>
       <div className="mega-cols">
