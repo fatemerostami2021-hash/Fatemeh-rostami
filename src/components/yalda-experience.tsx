@@ -9,7 +9,7 @@ import YaldaReading from "./yalda-reading";
 
 const YaldaScene = dynamic(() => import("./yalda-scene"), { ssr:false });
 
-export default function YaldaExperience({ expiresAt }: { expiresAt: string }) {
+export default function YaldaExperience() {
   const [intro,setIntro]=useState(true);
   const [sound,setSound]=useState(false);
   const [videoRatio,setVideoRatio]=useState(9/16);
@@ -30,10 +30,7 @@ export default function YaldaExperience({ expiresAt }: { expiresAt: string }) {
     }
     window.scrollTo({top:0,left:0,behavior:"instant"});
   },[intro]);
-  useEffect(()=>{
-    const timer=setTimeout(()=>window.location.replace("/"),Math.max(0,Date.parse(expiresAt)-Date.now()));
-    return ()=>{clearTimeout(timer); if(burstTimer.current) clearTimeout(burstTimer.current);};
-  },[expiresAt]);
+  useEffect(()=>()=>{if(burstTimer.current) clearTimeout(burstTimer.current);},[]);
   useLayoutEffect(()=>{
     if(!isOpen || !stage.current) return;
     const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;

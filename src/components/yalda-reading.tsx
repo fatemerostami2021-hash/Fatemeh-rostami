@@ -73,6 +73,10 @@ export default function YaldaReading() {
         {selected==="all"?topics.map((topic,i)=><TopicBody key={topic.title} index={i}/>):<TopicBody key={selected} index={selected}/>}
       </article>
     </div>
+    <footer className="yalda-article-footer">
+      <time dateTime="2026-12-21">تاریخ نگارش: ۳۰ آذر ۱۴۰۵</time>
+      <a href="/">فاطمه رستمی · توسعه‌دهنده فول‌استک</a>
+    </footer>
   </section>;
 }
 

@@ -1,1 +1,0 @@
-export const YALDA_EXPIRES_AT = "2026-12-22T17:21:31Z";

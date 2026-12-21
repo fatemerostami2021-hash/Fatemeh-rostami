@@ -229,3 +229,16 @@
 @media(max-width:600px) {
   .yalda-video-actions .yalda-video-fortune { order:-1; flex-basis:100%; justify-content:center; }
 }
+.yalda-article-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 20px; margin-top:26px; padding-top:18px; border-top:1px solid #b6915259; color:#d5c6a9; font-size:14px; }
+.yalda-article-footer a { color:#f3d59f; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+@media (max-width: 600px) {
+  .yalda-video-greeting {
+    top: 8%;
+    inset-inline: 8%;
+    padding: 7px 9px;
+    border-radius: 10px;
+  }
+  .yalda-video-greeting strong { font-size: 19px; line-height: 1.35; }
+  .yalda-video-greeting p { margin: 3px 0; font-size: 12px; line-height: 1.55; }
+  .yalda-video-greeting span { font-size: 11px; line-height: 1.4; }
+}
