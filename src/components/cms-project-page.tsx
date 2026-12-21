@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { StageExperience } from "./stage-experience";
 import { CmsStageGallery } from "./cms-stage-gallery";
 import { SiteHeader } from "./site-header";
 import { getPublicContent } from "@/lib/cms";
@@ -23,10 +24,10 @@ export async function CmsProjectPage({ locale, slug }: { locale: "fa" | "en"; sl
       {data.image && <Image className="cms-project-cover" src={data.image} alt={t.title} width={1100} height={550}/>}
       {t.sections.map((s, i) => <section className="seo-process" key={i}><h2>{s.heading}</h2><p>{s.body}</p></section>)}
       {!!data.stages.length && <div className="seo-process"><h2>{fa ? "مراحل پروژه" : "Project stages"}</h2>
-        <div className="seo-stages">{data.stages.map((s, i) => <section className="seo-stage" key={i}>
+        <StageExperience locale={locale} stages={data.stages.map(s => ({ title: s[locale], images: [s.image, ...(s.images ?? [])].filter(Boolean) }))}>{data.stages.map((s, i) => <section className="seo-stage" key={i}>
           <div className="seo-stage-copy"><span className="seo-stage-number">{fa ? "مرحله" : "Stage"} {i + 1}</span><h3>{s[locale]}</h3><p>{fa ? s.faText : s.enText}</p></div>
           <CmsStageGallery images={[s.image, ...(s.images ?? [])]} locale={locale} title={s[locale]}/>
-        </section>)}</div></div>}
+        </section>)}</StageExperience></div>}
       {data.code && <section className="seo-process"><h2>{fa ? "نمونه کد" : "Example code"}</h2><pre className="cms-code" dir="ltr"><code>{data.code}</code></pre></section>}
     </div>
   </main>;

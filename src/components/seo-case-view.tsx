@@ -1,7 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { StageExperience } from "./stage-experience";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Layers3, X, ZoomIn } from "lucide-react";
 import { seoCases, type SeoCaseId } from "@/lib/seo-cases";
 
@@ -12,17 +13,9 @@ export function SeoCaseView({ locale, id }: { locale: "fa" | "en"; id: SeoCaseId
   const [active, setActive] = useState(0);
   const [imageIndex, setImageIndex] = useState(0);
   const viewer = useRef<HTMLDialogElement>(null);
-  const stageRefs = useRef<(HTMLElement | null)[]>([]);
-  useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        const index = stageRefs.current.indexOf(entry.target as HTMLElement);
-        if (index >= 0) setActive(index);
-      }
-    }, { rootMargin: "-18% 0px -55% 0px" });
-    stageRefs.current.forEach(el => { if (el) observer.observe(el); });
-    return () => observer.disconnect();
-  }, []);
+  const galleryStages = useMemo(() => data.stages.map(stage => ({
+    title: stage.title[locale], images: stage.images.map(name => "/work/cases/" + name + ".webp")
+  })), [data, locale]);
   function openImage(name: string) {
     setImageIndex(images.indexOf(name));
     viewer.current?.showModal();
@@ -49,8 +42,8 @@ export function SeoCaseView({ locale, id }: { locale: "fa" | "en"; id: SeoCaseId
           <span>{String(i + 1).padStart(2, "0")}</span>{s.title[locale]}
         </a>)}
       </nav>
-      <div className="seo-stages">
-        {data.stages.map((stage, i) => <section key={stage.title.en} id={"stage-" + i} ref={el => { stageRefs.current[i] = el; }} className="seo-stage">
+      <StageExperience locale={locale} stages={galleryStages} onActiveChange={setActive}>
+        {data.stages.map((stage, i) => <section key={stage.title.en} id={"stage-" + i} className="seo-stage">
           <div className="seo-stage-copy">
             <span className="seo-stage-number">{fa ? "مرحله" : "Stage"} {String(i + 1).padStart(2, "0")}</span>
             <h3>{stage.title[locale]}</h3><p>{stage.text[locale]}</p>
@@ -62,7 +55,7 @@ export function SeoCaseView({ locale, id }: { locale: "fa" | "en"; id: SeoCaseId
             </button>)}
           </div>}
         </section>)}
-      </div>
+      </StageExperience>
       <p className="seo-note">{fa ? "امتیازهای آزمایشگاهی ممکن است تغییر کنند. تفاوت امتیازها به‌تنهایی اثر یک تغییر مشخص را اثبات نمی‌کند." : "Lab scores can vary. Score differences alone do not prove the effect of a specific change."}</p>
     </div>
     <dialog ref={viewer} className="seo-image-viewer" aria-label={fa ? "نمایش گزارش سئو" : "SEO report viewer"} onClick={e => { if (e.target === viewer.current) viewer.current.close(); }} onKeyDown={e => { if (e.key === "ArrowRight") move(1); if (e.key === "ArrowLeft") move(-1); }}>

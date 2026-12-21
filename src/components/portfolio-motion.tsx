@@ -46,20 +46,23 @@ export function PortfolioMotion() {
               element.closest("header, nav, dialog, .admin-shell")) return;
           const card = element.matches(".showcase-grid > li, .seo-evidence-deck");
           const scene = gsap.context(() => {
-            gsap.fromTo(element,
-              { y: mobile ? 8 : card ? 18 : 12, ...(card ? { rotationX: mobile ? 2 : 5 } : {}) },
-              {
-                y: 0, ...(card ? { rotationX: 0 } : {}),
-                ease: "none",
-                scrollTrigger: {
-                  trigger: element,
-                  start: "top 98%",
-                  end: "top 74%",
-                  scrub: 0.45,
-                  invalidateOnRefresh: true
-                }
-              }
+            const direction = getComputedStyle(element).direction === "rtl" ? 1 : -1;
+            const reveal = gsap.fromTo(element,
+              { y: mobile ? 10 : card ? 22 : 14, x: card ? direction * (mobile ? 4 : 12) : 0,
+                opacity: card ? 0.82 : 0.72, ...(card ? { rotationX: mobile ? 2 : 5 } : {}) },
+              { y: 0, x: 0, opacity: 1, ...(card ? { rotationX: 0 } : {}),
+                duration: mobile ? 0.42 : 0.6, ease: "power2.out", paused: true }
             );
+            ScrollTrigger.create({
+              trigger: element,
+              start: "top 88%",
+              end: "bottom top",
+              onEnter: () => reveal.play(),
+              onEnterBack: () => reveal.play(),
+              onLeave: () => reveal.reverse(),
+              onLeaveBack: () => reveal.reverse(),
+              invalidateOnRefresh: true
+            });
           });
           scenes.set(element, scene);
         });
