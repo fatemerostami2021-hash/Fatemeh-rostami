@@ -1,5 +1,4 @@
-import { Article, postMeta, postParams, type Props } from "@/components/articles";
-export const dynamicParams = false;
-export const generateStaticParams = postParams;
+import { Article, postMeta, type Props } from "@/components/articles";
+export const dynamic = "force-dynamic";
 export const generateMetadata = ({ params }: Props) => postMeta(params, "en");
 export default function Page({ params }: Props) { return <Article params={params} locale="en" />; }

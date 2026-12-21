@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { SlidersHorizontal, X, Sun, Moon, MessageCircle, Bot, Instagram } from "lucide-react";
+import { GalaxyExplorer } from "./galaxy-explorer";
 import { TopBar } from "./top-bar";
 import { SiteSearch } from "./site-search";
 import { MegaMenu } from "./mega-menu";
@@ -66,6 +67,7 @@ export function SiteHeader({ locale, isAbout = false, isContact = false, service
   const themeLabel = fa ? "تغییر تم روشن و تیره" : "Toggle light and dark theme";
   const flag = <Image src={fa ? "/brand/flags/gb.svg" : "/brand/flags/ir.svg"} alt="" aria-hidden width={22} height={15} />;
   return <>
+    <GalaxyExplorer locale={locale}/>
     <TopBar fa={fa}/>
     <header className="topbar">
       <div className="brand-wrap">

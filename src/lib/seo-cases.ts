@@ -1,4 +1,17 @@
 export const seoCases = {
+  "portfolio-site": {
+    name: { fa: "سئوی سایت فاطمه رستمی", en: "Fatemeh Rostami Portfolio SEO" },
+    url: "https://fatemeh-rostami.vercel.app",
+    intro: { fa: "مطالعه موردی بهینه‌سازی همین سایت شخصی با ثبت گزارش‌های موبایل، بررسی متادیتا، داده ساختاریافته و برنامه پایش مرحله‌ای.", en: "An ongoing case study of this portfolio, with mobile reports, metadata, structured data and a staged monitoring plan." },
+    stages: [
+      { title: { fa: "ثبت وضعیت اولیه", en: "Record the baseline" }, text: { fa: "گزارش Greadme در ۱۶ دسامبر امتیاز کل ۸۰، متادیتا ۸۰ و داده ساختاریافته ۷۴ را ثبت کرده است. گزارش را برای جزئیات باز کنید.", en: "The December 16 Greadme report recorded 80 overall, 80 for metadata and 74 for structured data. Open the report for details." }, images: ["portfolio-audit-20261216"] },
+      { title: { fa: "مقایسه گزارش جدید", en: "Compare the newer report" }, text: { fa: "گزارش ۲۱ دسامبر Greadme امتیاز کل ۹۲، عملکرد ۹۸، متادیتا ۹۳ و داده ساختاریافته ۸۸ را نشان می‌دهد. تفاوت امتیازها به‌تنهایی علت تغییر را مشخص نمی‌کند.", en: "The December 21 Greadme report shows 92 overall, 98 for performance, 93 for metadata and 88 for structured data. Scores alone do not establish the cause of changes." }, images: ["portfolio-audit-20261221"] },
+      { title: { fa: "بررسی موبایل", en: "Review mobile results" }, text: { fa: "گزارش PageSpeed موبایل در ۲۱ دسامبر عملکرد ۹۵، دسترس‌پذیری ۱۰۰ و سئو ۱۰۰ را نشان می‌دهد. نتیجه آزمون‌های آزمایشگاهی ممکن است تغییر کند.", en: "The December 21 mobile PageSpeed report shows performance 95, accessibility 100 and SEO 100. Lab results may vary." }, images: ["portfolio-pagespeed-20261221"] },
+      { title: { fa: "برنامه پایش", en: "Monitoring plan" }, text: { fa: "پس از هر انتشار، صفحه اصلی و صفحات مهم را با شرایط مشابه بررسی کنید. تاریخ، امتیازها و معیارهای LCP، TBT و CLS را ثبت کنید و داده‌های Search Console را جداگانه دنبال کنید.", en: "After each release, test the homepage and key pages under comparable conditions. Record dates, scores, LCP, TBT and CLS, and track Search Console data separately." }, images: [] }
+    ],
+    evidence: { "portfolio-audit-20261216": "16 Dec · Greadme · 80", "portfolio-audit-20261221": "21 Dec · Greadme · 92", "portfolio-pagespeed-20261221": "21 Dec · PageSpeed · 95" }
+  },
+
   "kabab-dagh": {
     name: { fa: "سئوی کباب داغ", en: "Kabab Dagh SEO" },
     url: "https://kababdagh.com",

@@ -2,6 +2,8 @@ export const guideDetails: Record<string, {
   service: string;
   sources: { title: string; url: string }[];
 }> = {
+  "shiraz-website-project-brief": { service: "web-development", sources: [] },
+  "search-console-service-queries": { service: "seo", sources: [{ title: "Google Search Console — Performance report", url: "https://support.google.com/webmasters/answer/7576553" }] },
   "responsive-website-development": {
     service: "web-development",
     sources: [

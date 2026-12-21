@@ -4,6 +4,8 @@ import Link from "next/link";
 import { X, Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge, ShoppingBag } from "lucide-react";
 import { services } from "@/lib/services";
 import { posts, postCats } from "@/lib/posts";
+import { useCmsContent } from "./use-cms-content";
+import { cmsHref } from "@/lib/cms-types";
 import { catLabels } from "@/lib/sites";
 
 const icons = [Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge, ShoppingBag];
@@ -11,6 +13,7 @@ const icons = [Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge, Shop
 export function MegaMenu({ locale, open, setOpen, onNavigate }: { locale: "fa" | "en"; open: boolean; setOpen: (v: boolean) => void; onNavigate: (href: string, scroll: number) => void }) {
   const fa = locale === "fa", base = fa ? "" : "/en";
   const box = useRef<HTMLDivElement>(null);
+  const content = useCmsContent(open);
   useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
@@ -41,6 +44,7 @@ export function MegaMenu({ locale, open, setOpen, onNavigate }: { locale: "fa" |
         <Link href={base + "/projects"} onClick={close}>{fa ? "همه پروژه‌ها" : "All projects"}</Link>
         <Link href={base + "/articles"} onClick={close}>{fa ? "همه مقاله‌ها" : "All articles"}</Link>
         <Link href={base + "/contact"} onClick={close}>{fa ? "تماس" : "Contact"}</Link>
+        <Link href="/admin" onClick={close}>{fa ? "پنل مدیریت" : "Admin panel"}</Link>
       </div>
       <div className="mega-cols">
         <nav aria-label={fa ? "خدمات" : "Services"}>
@@ -49,6 +53,7 @@ export function MegaMenu({ locale, open, setOpen, onNavigate }: { locale: "fa" |
         </nav>
         <nav aria-label={fa ? "دسته‌های پروژه" : "Project categories"}>
           <p className="mega-h">{fa ? "پروژه‌ها بر اساس دسته" : "Project categories"}</p>
+          {content.entries.filter(e => e.type === "project").map(e => <Link key={e.id} href={cmsHref(e, locale)} onClick={close}>{e.data[locale].title} ↗</Link>)}
           {Object.entries(catLabels(fa)).filter(([k]) => k !== "all").map(([k, label]) =>
             <Link key={k} href={base + "/projects?category=" + k} onClick={close}>{label} ↗</Link>)}
         </nav>

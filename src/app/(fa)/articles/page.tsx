@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { ArticlesPage, listMeta } from "@/components/articles";
 export const metadata = listMeta("fa");
 export default async function Page({ searchParams }: { searchParams: Promise<{ category?: string }> }) {

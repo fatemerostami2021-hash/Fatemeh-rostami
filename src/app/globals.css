@@ -1040,3 +1040,45 @@ html[data-theme="light"] .eyebrow,html[data-theme="light"] .brand-name span,html
 @media(prefers-reduced-motion:reduce){
   .seo-evidence-card,.seo-evidence-card.featured{transform:none;transition:none}
 }
+
+/* Galaxy navigation */
+.galaxy-explorer{position:fixed;inset:0;z-index:200;pointer-events:none;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#1d4739f5 0%,#10291ff5 38%,#080e0cf2 100%);color:#fff0c7;animation:galaxyFade .85s both}
+.galaxy-stars{position:absolute;inset:-25%;background-image:radial-gradient(1px 1px at 12% 25%,#ffe4a3 90%,transparent),radial-gradient(2px 2px at 65% 42%,#c9e6d3 80%,transparent),radial-gradient(1px 1px at 34% 72%,#fff 90%,transparent);background-size:83px 97px,137px 121px,61px 79px;animation:galaxyDrift 1.4s ease-out both}
+.galaxy-orbit{position:absolute;width:min(78vw,650px);aspect-ratio:1;border:1px solid #e8bc7255;border-radius:50%;box-shadow:0 0 35px #e8bc7222}
+.galaxy-orbit-one{transform:rotateX(65deg) rotateZ(-20deg)}
+.galaxy-orbit-two{width:min(90vw,780px);transform:rotateX(70deg) rotateZ(25deg);border-color:#8fbd9f55}
+.galaxy-center{position:relative;display:grid;justify-items:center;gap:5px;text-align:center;padding:24px;animation:galaxyRise .55s ease-out both}
+.galaxy-mark{display:grid;place-items:center;width:50px;height:50px;border:1px solid #dfb56c;border-radius:16px;background:#1a3b2e;box-shadow:0 0 30px #dfb56c55}
+.galaxy-center small{letter-spacing:.24em;color:#e5ba72;font-size:10px;font-weight:800}
+.galaxy-center strong{font-size:clamp(24px,5vw,46px);line-height:1.35}
+.galaxy-center>span{font-size:clamp(14px,2.5vw,20px);color:#ecd39b}
+.galaxy-topics{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:8px;max-width:440px}
+.galaxy-topics span{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;border:1px solid #e8bc7244;border-radius:20px;font-size:12px}
+@keyframes galaxyFade{0%,100%{opacity:0}12%,72%{opacity:1}}
+@keyframes galaxyDrift{from{transform:scale(1.13) rotate(-3deg)}to{transform:scale(1) rotate(0)}}
+@keyframes galaxyRise{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.cms-project-cover,.cms-stage-image{display:block;width:100%;height:auto;object-fit:contain;border-radius:16px;margin-block:20px}
+.admin-shell{min-height:100vh;padding:clamp(16px,4vw,48px)}
+.admin-container,.admin-login{max-width:1100px;margin:auto}
+.admin-login{max-width:440px;border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--paper)}
+.admin-head,.admin-toolbar,.admin-tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-head{justify-content:space-between}
+.admin-shell h1,.admin-shell h2,.admin-shell h3{line-height:1.5}
+.admin-shell form,.admin-fields,.admin-box{display:grid;gap:14px}
+.admin-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.admin-fields label,.admin-box label,.admin-login label{display:grid;gap:6px;font-weight:700}
+.admin-shell input:not([type=checkbox]):not([type=file]),.admin-shell textarea,.admin-shell select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
+.admin-shell button,.admin-upload{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer;font:inherit;font-weight:700}
+.admin-shell button[aria-pressed=true],.admin-editor button[type=submit],.admin-login button{background:#e8bc78;color:#20170c}
+.admin-editor,.admin-list li,.admin-box{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper)}
+.admin-editor{margin-top:16px}
+.admin-list{list-style:none;padding:0;display:grid;gap:10px}
+.admin-list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-list li>div{flex:1;display:grid;gap:4px}
+.admin-list small{color:var(--muted)}
+.admin-tabs,.admin-toolbar{margin-block:12px}
+.admin-upload input{max-width:180px;font-size:12px}
+.admin-preview{object-fit:contain;border-radius:10px}
+.admin-check{display:flex;gap:8px;align-items:center}
+@media(prefers-reduced-motion:reduce){.galaxy-explorer,.galaxy-stars,.galaxy-center{animation:none}.galaxy-orbit{transform:none}}
+.cms-code{direction:ltr;text-align:left;overflow:auto;background:#172820;color:#fff4d4;border:1px solid var(--line);border-radius:12px;padding:18px;line-height:1.6}

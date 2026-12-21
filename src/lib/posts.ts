@@ -1,6 +1,8 @@
+import { localArticles } from "./local-articles";
 import { serviceGuides } from "./service-guides";
 
 export const posts = [
+ ...localArticles,
  ...serviceGuides,
  {
   "slug": "website-cost-factors",

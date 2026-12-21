@@ -55,6 +55,12 @@ return [{ json: { text: post.text.trim(), source: post.source ?? "" } }];`
     code: ""
   }
   ,{
+    id: "portfolio-seo", category: "seo", image: "portfolio-audit-20261221",
+    fa: { name: "سئوی سایت فاطمه رستمی", kind: "سئو · نمونه‌کار شخصی", desc: "پایش سئو، متادیتا و عملکرد موبایل سایت شخصی با گزارش‌های مرحله‌ای.", steps: [] },
+    en: { name: "Fatemeh Rostami Portfolio SEO", kind: "SEO · Portfolio", desc: "A staged review of portfolio SEO, metadata and mobile performance.", steps: [] },
+    code: ""
+  }
+  ,{
     id: "apple-seo", category: "seo", image: "seo-11",
     fa: { name: "مطالعه موردی سئوی فروشگاه اپل", kind: "سئو · فروشگاه", desc: "بررسی سئوی صفحات محصول، تصاویر، متادیتا و سرعت فروشگاه اپل و سامسونگ.", steps: [] },
     en: { name: "Apple Store SEO case study", kind: "SEO · Storefront", desc: "A review of product page SEO, images, metadata and storefront performance.", steps: [] },

@@ -5,10 +5,11 @@ import { and, desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { articleComments, articleRatings } from "@/db/schema";
 import { getDb } from "@/lib/db";
-import { posts } from "@/lib/posts";
+import { getPublicContent } from "@/lib/cms";
+import { publicArticles } from "@/lib/public-articles";
 
 export const runtime = "nodejs";
-const validSlug = (slug: string) => posts.some(p => p.slug === slug);
+const validSlug = async (slug: string) => publicArticles(await getPublicContent()).some(p => p.slug === slug);
 const payload = z.discriminatedUnion("type", [
   z.object({ type: z.literal("rating"), slug: z.string().max(160), stars: z.number().int().min(1).max(5) }),
   z.object({ type: z.literal("comment"), slug: z.string().max(160), name: z.string().trim().min(2).max(80), message: z.string().trim().min(5).max(2000) }),
@@ -17,7 +18,7 @@ const visitorPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-
 
 export async function GET(request: Request) {
   const slug = new URL(request.url).searchParams.get("slug") ?? "";
-  if (!validSlug(slug)) return NextResponse.json({ error: "Unknown article" }, { status: 404 });
+  if (!await validSlug(slug)) return NextResponse.json({ error: "Unknown article" }, { status: 404 });
   try {
     const db = getDb();
     const visitor = (await cookies()).get("article_visitor")?.value;
@@ -33,7 +34,7 @@ export async function POST(request: Request) {
   try { const raw = await request.text(); if (raw.length > 10000) throw new Error(); body = JSON.parse(raw); }
   catch { return NextResponse.json({ error: "Invalid request" }, { status: 400 }); }
   const parsed = payload.safeParse(body);
-  if (!parsed.success || !validSlug(parsed.data.slug)) return NextResponse.json({ error: "Invalid feedback" }, { status: 422 });
+  if (!parsed.success || !await validSlug(parsed.data.slug)) return NextResponse.json({ error: "Invalid feedback" }, { status: 422 });
   const jar = await cookies();
   const existing = jar.get("article_visitor")?.value;
   const visitor = existing && visitorPattern.test(existing) ? existing : randomUUID();
