@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
-import { SlidersHorizontal, X, Sun, Moon, MessageCircle, Bot, Instagram, LayoutDashboard, ContactRound } from "lucide-react";
+import { SlidersHorizontal, X, Sun, Moon, Bot, Instagram, LayoutDashboard, ContactRound } from "lucide-react";
 import { WaveLabel } from "./wave-label";
 import { GalaxyExplorer } from "./galaxy-explorer";
 import { TopBar } from "./top-bar";
@@ -110,7 +110,13 @@ export function SiteHeader({ locale, isAbout = false, isContact = false, service
     <div className="dock" role="toolbar" aria-label={fa ? "میان‌بر" : "Shortcuts"}><a className="dock-business-card" href={fa ? "/business-card" : "/en/business-card"} title={fa ? "کارت ویزیت دیجیتال" : "Digital business card"}><ContactRound size={20} aria-hidden="true"/><span>{fa ? "کارت ویزیت" : "Business card"}</span></a><a href="/admin" aria-label={fa ? "پنل مدیریت و داشبورد" : "Admin dashboard"} title={fa ? "پنل مدیریت" : "Dashboard"}><LayoutDashboard size={20}/></a>
       <button type="button" onClick={toggleTheme} aria-label={themeLabel}>{theme === "dark" ? <Sun size={20}/> : <Moon size={20}/>}</button>
       <button type="button" onClick={() => { setFilter(v => !v); setMenu(false); setChat(false); }} aria-expanded={filter} aria-label={fa ? "فیلتر" : "Filter"}><SlidersHorizontal size={20}/></button>
-      <a href="https://wa.me/989177892994" className="dock-main" target="_blank" rel="noopener noreferrer"><MessageCircle size={20}/> {fa ? "مشاوره" : "Consult"}</a>
+      <a href="https://wa.me/989177892994" className="dock-main" target="_blank" rel="noopener noreferrer" aria-label={fa ? "مشاوره در واتساپ" : "Consult via WhatsApp"} title={fa ? "مشاوره در واتساپ" : "Consult via WhatsApp"}>
+        <span className="dock-consult-label" aria-hidden="true">{fa ? "مشاوره" : "Consult"}</span>
+        <svg viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="16" cy="12" r="6"/><path d="M5 28c1-5 5-8 11-8s10 3 11 8M7 13v-2a9 9 0 0 1 18 0v5c0 3-2 5-5 5"/>
+          <rect x="5" y="12" width="4" height="6" rx="2"/><rect x="23" y="12" width="4" height="6" rx="2"/>
+        </svg><i className="dock-consult-light" aria-hidden="true"/>
+      </a>
       <button type="button" onClick={openChat} aria-label={fa ? "دستیار آنلاین" : "Assistant"} className="bot"><Bot size={20}/><i className="live-dot"/></button>
       <a href={langHref} aria-label={fa ? "English" : "فارسی"}>{flag}</a>
       <a className="dock-instagram" href="https://www.instagram.com/f.rostamii_web/" target="_blank" rel="noopener noreferrer" aria-label={fa ? "اینستاگرام فاطمه رستمی" : "Fatemeh Rostami on Instagram"}><Instagram size={20} aria-hidden="true"/></a>

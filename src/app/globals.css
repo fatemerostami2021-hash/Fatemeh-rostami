@@ -1254,3 +1254,36 @@ a.site-card { color: #f8e088; text-decoration: none; }
   .bc-page,.bc-page .bc-wrap { background:white!important; min-height:0; margin:0; padding:0; }
   .bc-print-sheet * { color:#111!important; }
 }
+
+/* Compact single-row bottom shortcuts */
+.dock {
+  width:min(540px,calc(100% - 24px)); height:48px; padding:3px 7px;
+  flex-wrap:nowrap; justify-content:space-between; gap:4px;
+  bottom:max(8px,env(safe-area-inset-bottom)); border-radius:17px;
+}
+.dock > * { min-width:32px; height:36px; border-radius:10px; flex-shrink:0; }
+.dock .dock-business-card { padding-inline:6px; gap:4px; font-size:11px; }
+.dock .dock-main {
+  position:relative; padding:0 7px; min-width:38px; gap:0;
+  background:#e0b06d!important; color:#160f09!important;
+}
+.dock-consult-label {
+  position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%);
+  background:#17140f; color:#f2cf7a; border:1px solid #80663e; border-radius:8px;
+  padding:2px 6px; font-size:10px; line-height:1.5; white-space:nowrap; pointer-events:none;
+}
+.dock-consult-light {
+  position:absolute; top:3px; inset-inline-end:3px; width:7px; height:7px;
+  background:#208c48; border:1px solid #e8ffd9; border-radius:50%;
+  animation:dock-consult-pulse 1.8s ease-in-out infinite;
+}
+@keyframes dock-consult-pulse { 50% { opacity:.45; } }
+@media(max-width:520px) {
+  .dock { flex-wrap:nowrap; gap:2px; padding:3px 5px; }
+  .dock > * { min-width:30px; }
+}
+@media(max-width:420px) {
+  .dock .dock-business-card span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .dock .dock-business-card { padding-inline:4px; }
+}
+@media(prefers-reduced-motion:reduce) { .dock-consult-light { animation:none; } }
