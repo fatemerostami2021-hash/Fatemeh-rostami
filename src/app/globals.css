@@ -1125,3 +1125,24 @@ html[data-theme="light"] .eyebrow,html[data-theme="light"] .brand-name span,html
   .stage-experience .seo-stage .seo-evidence-deck { display: grid; }
   .stage-preview { display: none; }
 }
+
+/* The full project card is the link or button target. */
+a.site-card { color: #f8e088; text-decoration: none; }
+.site-card .project-card-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.site-card:focus-within, a.site-card:focus-visible {
+  outline: 2px solid #e0b06d;
+  outline-offset: 3px;
+}
+.site-card .project-card-hit:focus-visible { outline: none; }

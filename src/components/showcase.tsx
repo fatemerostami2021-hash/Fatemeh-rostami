@@ -47,7 +47,8 @@ export function Showcase({ locale, compact = false, initialCategory = "all", ini
         <div className="site-card" onPointerMove={tilt} onPointerLeave={reset}>
           <div className="card-info"><small>{s[locale].kind}</small><p className="card-description">{s[locale].desc}</p></div>
           <Image src={`/work/${s.id}.webp`} alt="" width={760} height={400} sizes="(max-width:600px) 90vw, 320px" loading="lazy" />
-          <div className="card-name"><h3><button type="button" className="card-btn" onClick={() => { setCur(s); ref.current?.showModal(); }}>{s[locale].name}</button></h3></div>
+          <div className="card-name"><h3>{s[locale].name}</h3></div>
+          <button type="button" className="project-card-hit" aria-label={(fa ? "مشاهده پروژه " : "Explore project ") + s[locale].name} onClick={() => { setCur(s); ref.current?.showModal(); }} />
         </div></li>)}</ul>
     </div>
     <ProjectCases locale={locale} category={cat} excluded={excluded}/>

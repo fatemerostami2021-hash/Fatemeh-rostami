@@ -10,11 +10,11 @@ export function ProjectCases({ locale, category, excluded = [] }: { locale: "fa"
     const href = c.category === "seo"
       ? base + "/projects/seo/" + (c.id === "kabab-seo" ? "kabab-dagh" : c.id === "portfolio-seo" ? "portfolio-site" : "apple-store")
       : base + "/projects/automation/" + c.id;
-    return <li key={c.id}><div className="site-card case-card">
+    return <li key={c.id}><Link className="site-card case-card" href={href}>
       <div className="card-info"><small>{c[locale].kind}</small><p className="card-description">{c[locale].desc}</p></div>
       <Image src={"/work/cases/" + c.image + ".webp"} alt="" width={1000} height={500} sizes="(max-width:600px) 90vw, 320px" loading="lazy"/>
-      <div className="card-name"><h3><Link className="card-btn" href={href}>{c[locale].name}</Link></h3>
+      <div className="card-name"><h3>{c[locale].name}</h3>
         <span className="case-open-hint">{fa ? "مشاهده مراحل و تصاویر ←" : "Explore stages and reports →"}</span></div>
-    </div></li>;
+    </Link></li>;
   })}</ul>;
 }
