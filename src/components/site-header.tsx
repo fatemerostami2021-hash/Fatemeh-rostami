@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
-import { SlidersHorizontal, X, Sun, Moon, MessageCircle, Bot, Instagram } from "lucide-react";
+import { SlidersHorizontal, X, Sun, Moon, MessageCircle, Bot, Instagram, LayoutDashboard } from "lucide-react";
 import { WaveLabel } from "./wave-label";
 import { GalaxyExplorer } from "./galaxy-explorer";
 import { TopBar } from "./top-bar";
@@ -90,8 +90,9 @@ export function SiteHeader({ locale, isAbout = false, isContact = false, service
           <a href={langHref}>{flag} <WaveLabel>{fa ? "English" : "فارسی"}</WaveLabel></a>
           <button type="button" onClick={toggleTheme}>{theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>} {themeLabel}</button>
         </div>
+        <a href={fa ? "/personal" : "/en/personal"} onClick={() => setMenu(false)}><WaveLabel>{fa ? "صفحه اختصاصی من" : "Personal space"}</WaveLabel></a>
       </nav>
-      <div className="head-actions">
+      <div className="head-actions"><a className="dashboard-link" href="/admin">{fa ? "پنل مدیریت" : "Dashboard"}</a>
         <SiteSearch locale={locale}/>
         <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={themeLabel}>{theme === "dark" ? "☼" : "◐"}</button>
         <a className="lang" href={langHref}>{flag}<span>{fa ? "English" : "فارسی"}</span></a>
@@ -106,7 +107,7 @@ export function SiteHeader({ locale, isAbout = false, isContact = false, service
       <button type="button" onClick={() => { setFilter(true); setMenu(false); setChat(false); }}>{fa ? "بازگشت به فیلتر و انتخاب موضوع دیگر" : "Back to filter and choose another topic"}</button>
       <button type="button" onClick={dismissFilterReturn} aria-label={fa ? "بستن بازگشت" : "Dismiss return"}><X size={18}/></button>
     </div>}
-    <div className="dock" role="toolbar" aria-label={fa ? "میان‌بر" : "Shortcuts"}>
+    <div className="dock" role="toolbar" aria-label={fa ? "میان‌بر" : "Shortcuts"}><a href="/admin" aria-label={fa ? "پنل مدیریت و داشبورد" : "Admin dashboard"} title={fa ? "پنل مدیریت" : "Dashboard"}><LayoutDashboard size={20}/></a>
       <button type="button" onClick={toggleTheme} aria-label={themeLabel}>{theme === "dark" ? <Sun size={20}/> : <Moon size={20}/>}</button>
       <button type="button" onClick={() => { setFilter(v => !v); setMenu(false); setChat(false); }} aria-expanded={filter} aria-label={fa ? "فیلتر" : "Filter"}><SlidersHorizontal size={20}/></button>
       <a href="https://wa.me/989177892994" className="dock-main" target="_blank" rel="noopener noreferrer"><MessageCircle size={20}/> {fa ? "مشاوره" : "Consult"}</a>

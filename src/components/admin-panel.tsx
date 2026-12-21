@@ -10,7 +10,7 @@ type Draft = Omit<CmsEntry, "id" | "updatedAt"> & { id?: string };
 const fresh = (type: Draft["type"] = "project"): Draft => ({
   type, slug: "", category: type === "project" ? "website" : "guide", published: false, data: emptyCmsData()
 });
-const categoryNames: Record<string, string> = { website: "وب‌سایت", automation: "اتوماسیون", seo: "سئو", guide: "راهنما", shop: "فروشگاه", food: "رستوران", medical: "پزشکی", auto: "اتوماسیون" };
+const categoryNames: Record<string, string> = { website: "وب‌سایت", automation: "اتوماسیون", seo: "سئو", guide: "راهنما", shop: "فروشگاه", food: "رستوران", medical: "پزشکی", auto: "اتوماسیون", "personal-notes": "یادداشت شخصی", "personal-books": "کتاب‌های من", "personal-voice": "صدای من", "personal-music": "آهنگ‌های من", "personal-life": "ورزش و سبک زندگی" };
 
 export function AdminPanel({ authenticated, initial, unavailable }: { authenticated: boolean; initial: CmsEntry[]; unavailable: boolean }) {
   const router = useRouter();
@@ -53,6 +53,16 @@ export function AdminPanel({ authenticated, initial, unavailable }: { authentica
       setStatus("تصویر بارگذاری شد.");
     });
   }
+  async function uploadRecording(file: File) {
+    await action(async () => {
+      const form = new FormData(); form.set("file", file);
+      const response = await fetch("/api/admin/recordings", { method: "POST", body: form });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "بارگذاری ناموفق بود.");
+      changeData(d => ({ ...d, url: result.url + "?kind=" + (file.type.startsWith("video/") ? "video" : "audio") }));
+      setStatus("رسانه بارگذاری شد. محتوا را ذخیره کنید.");
+    });
+  }
   async function save(e: FormEvent) {
     e.preventDefault(); if (!draft) return;
     await action(async () => {
@@ -89,8 +99,10 @@ export function AdminPanel({ authenticated, initial, unavailable }: { authentica
         <label>دسته<select value={draft.category} onChange={e => setDraft({ ...draft, category: e.target.value })}>
           {(draft.type === "project" ? projectCategories : articleCategories).map(c => <option key={c} value={c}>{categoryNames[c]}</option>)}</select></label>
         <label>نشانی انگلیسی<input dir="ltr" required readOnly={!!draft.id} pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={150} value={draft.slug} onChange={e => setDraft({ ...draft, slug: e.target.value })}/></label>
-        <label>نشانی وب‌سایت (اختیاری)<input dir="ltr" type="url" value={draft.data.url} onChange={e => changeData(d => ({ ...d, url: e.target.value }))}/></label>
+        <label>نشانی وب‌سایت (اختیاری)<input dir="ltr" type="text" value={draft.data.url} onChange={e => changeData(d => ({ ...d, url: e.target.value }))}/></label>
       </div>
+      {draft.type === "article" && draft.category.startsWith("personal-") && <label className="admin-upload"><Upload size={16}/> بارگذاری ویس، آهنگ یا ویدیو (تا ۴ مگابایت)
+        <input type="file" accept="audio/*,video/mp4,video/webm,video/quicktime" disabled={busy} onChange={e => { const f = e.target.files?.[0]; if (f) void uploadRecording(f); e.target.value = ""; }}/></label>}
       <div className="admin-toolbar"><h3>تصویر اصلی</h3>{uploader("cover")}</div>
       {draft.data.image && <Image className="admin-preview" src={draft.data.image} alt="پیش‌نمایش" width={240} height={140} unoptimized/>}
       <div className="admin-tabs" role="group" aria-label="زبان محتوا">{(["fa","en"] as const).map(l => <button type="button" key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{l === "fa" ? "فارسی" : "English"}</button>)}</div>

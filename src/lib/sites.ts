@@ -145,23 +145,23 @@ export const sites = [
  },
  {
   "id": "luxora",
-  "url": "https://luxora-eosin-chi.vercel.app/en",
+  "url": "https://luxora-eosin-chi.vercel.app/",
   "fa": {
    "name": "لوکسورا",
-   "kind": "فروشگاه ابزار آرایشی",
-   "desc": "فروشگاه ابزار حالت‌دهنده مو با دسته‌بندی محصولات و حساب کاربری.",
+   "kind": "فروشگاه آنلاین زیبایی",
+   "desc": "فروشگاه زیبایی لوکسورا با دسته‌بندی محصولات آرایشی، مراقبت پوست، عطر و ابزار زیبایی.",
    "feats": [
-    "سشوار، اتو و برس",
+    "دسته‌بندی آرایش، پوست و عطر",
     "حساب کاربری و سبد خرید",
     "فارسی و انگلیسی"
    ]
   },
   "en": {
    "name": "LUXORA",
-   "kind": "Beauty tools store",
-   "desc": "A hair-styling tools store with product categories and accounts.",
+   "kind": "Beauty online store",
+   "desc": "A beauty store featuring makeup, skincare, fragrance and beauty tools.",
    "feats": [
-    "Dryers, straighteners and brushes",
+    "Makeup, skincare and fragrance categories",
     "Account and cart",
     "Persian and English"
    ]

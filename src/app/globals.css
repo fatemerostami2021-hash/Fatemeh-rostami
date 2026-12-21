@@ -1146,3 +1146,5 @@ a.site-card { color: #f8e088; text-decoration: none; }
   outline-offset: 3px;
 }
 .site-card .project-card-hit:focus-visible { outline: none; }
+.dashboard-link { display:inline-flex; align-items:center; padding:6px 12px; border:1px solid var(--line); border-radius:12px; font-size:12px; font-weight:700; color:var(--ink); white-space:nowrap; }
+@media(max-width:1100px) { .dashboard-link { display:none; } }

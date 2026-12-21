@@ -1,5 +1,5 @@
 export const projectCategories = ["website", "automation", "seo"] as const;
-export const articleCategories = ["guide", "seo", "shop", "food", "medical", "auto"] as const;
+export const articleCategories = ["guide", "seo", "shop", "food", "medical", "auto", "personal-notes", "personal-books", "personal-voice", "personal-music", "personal-life"] as const;
 export type CmsLocale = "fa" | "en";
 export type CmsSection = { heading: string; body: string };
 export type CmsTranslation = { title: string; summary: string; sections: CmsSection[] };

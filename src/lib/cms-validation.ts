@@ -8,7 +8,7 @@ const translation = z.object({
 });
 const media = z.string().max(100).regex(/^(|\/api\/media\/[0-9a-f-]{36}|\/(work|articles\/covers)\/[a-zA-Z0-9_/-]+\.(webp|png|jpg))$/);
 const url = z.string().max(2048).refine(v => {
-  if (!v) return true;
+  if (!v || /^\/api\/recordings\/[0-9a-f-]{36}\?kind=(audio|video)$/.test(v)) return true;
   try { return new URL(v).protocol === "https:"; } catch { return false; }
 });
 export const entryInput = z.object({
