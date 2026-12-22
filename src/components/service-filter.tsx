@@ -1,11 +1,11 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { MessageCircle, BadgeDollarSign, Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge, ShoppingBag, X } from "lucide-react";
+import Image from "next/image";
+import { MessageCircle, BadgeDollarSign, X } from "lucide-react";
 import { PHONE, services, serviceCats, svcCatLabels } from "@/lib/services";
 import { guideDetails } from "@/lib/guide-details";
 
-const icons = [Globe, Smartphone, Bot, PenTool, Search, ShieldCheck, Gauge, ShoppingBag];
 const guideFor = Object.fromEntries(Object.entries(guideDetails).map(([slug, detail]) => [detail.service, slug]));
 
 export function ServiceFilter({ locale }: { locale: "fa" | "en" }) {
@@ -23,10 +23,10 @@ export function ServiceFilter({ locale }: { locale: "fa" | "en" }) {
     </aside>
     <div className="service-grid">{services.map((item, i) => {
       if (cat !== "all" && serviceCats[item.slug] !== cat) return null;
-      const Icon = icons[i], slug = guideFor[item.slug];
+      const slug = guideFor[item.slug];
       const href = slug ? base + "/articles/" + slug : base + "/services/" + item.slug;
       return <article className="linked-service-card" key={item.slug}>
-        <span>0{i + 1}</span><Icon className="service-icon" aria-hidden="true"/>
+        <span>0{i + 1}</span><Image className="service-art" src={`/service-art/${item.slug}.webp`} alt="" width={240} height={200} unoptimized />
         <h3><Link className="service-card-link" href={href} aria-label={(fa ? "مطالعه مقاله " : "Read the article on ") + item[locale].name}>{item[locale].name}</Link></h3>
         <p>{item[locale].text}</p>
         <span className="service-read" aria-hidden="true">{fa ? "خواندن مقاله ←" : "Read article →"}</span>

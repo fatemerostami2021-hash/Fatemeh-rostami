@@ -1360,3 +1360,65 @@ html[data-theme="light"] .web-connection { background:linear-gradient(180deg,#EA
 html[lang="fa-IR"] body { font-family:var(--font-persian,"Vazirmatn Variable"),"Vazirmatn Variable",Tahoma,sans-serif; }
 html[data-theme="light"] .skills .skills-content > p { color:#39443B; }
 html[lang="en"] body .hero h1 { font-synthesis:weight style; }
+
+/* Compact service artwork */
+.services-section .service-grid .linked-service-card .service-art {
+  display:block;
+  width:clamp(54px, 5vw, 72px);
+  height:clamp(45px, 4.2vw, 60px);
+  object-fit:contain;
+  margin:2px auto 0;
+  pointer-events:none;
+}
+.services-section .service-grid .linked-service-card h3 { margin-top:3px; }
+
+/* FR clock */
+.footer .clock-footer { width:100%; flex:0 0 100%; }
+.royal-clock {
+  display:flex; align-items:center; justify-content:center; gap:clamp(20px,5vw,70px);
+  padding:clamp(16px,3vw,30px); border:1px solid #8b6837; border-radius:22px;
+  background:radial-gradient(ellipse at 30% 0%,#49321c 0%,#181511 48%,#100f0d 100%);
+  box-shadow:inset 0 1px 0 #f1cf7860,0 8px 24px #100b0730;
+  color:#f4d28e; text-align:start;
+}
+.clock-face-block { width:min(210px,100%); flex-shrink:0; display:grid; justify-items:center; gap:7px; }
+.royal-dial { width:100%; display:block; filter:drop-shadow(0 3px 8px #0008); }
+.clock-hand {
+  transform-origin:120px 120px;
+  transform-box:view-box;
+  animation:fr-clock-turn linear infinite;
+  animation-delay:var(--clock-offset);
+}
+.clock-hour { animation-duration:43200s; }
+.clock-minute { animation-duration:3600s; }
+.clock-second { animation-duration:60s; }
+@keyframes fr-clock-turn { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+.clock-digital {
+  display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+  border:1px solid #886437; border-radius:10px; padding:5px 8px;
+  background:linear-gradient(150deg,#2c251a,#0c0b09);
+}
+.clock-digital time {
+  color:#ffd887; font:600 clamp(17px,2.4vw,25px)/1.4 ui-monospace,Consolas,monospace;
+  letter-spacing:.025em; font-variant-numeric:tabular-nums; text-shadow:0 0 9px #c3893555;
+}
+.clock-live { display:flex; align-items:center; gap:4px; font:600 9px/1.5 system-ui,sans-serif; color:#d5e9c2; }
+.clock-live i { width:7px; height:7px; border-radius:50%; background:#63d37e; box-shadow:0 0 7px #63d37e80; }
+.clock-details { max-width:520px; min-width:0; }
+.clock-details h2 { font-size:clamp(22px,3vw,34px); line-height:1.4; margin:0 0 12px; color:#f5d79a; }
+.clock-details dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0; }
+.clock-details dl > div { background:#ffffff08; border:1px solid #b98c4645; border-radius:10px; padding:8px 12px; }
+.clock-details dt { font:500 12px/1.6 var(--fa),sans-serif; color:#d7b87f; }
+.clock-details dd { margin:2px 0 0; font:600 14px/1.6 var(--fa),sans-serif; color:#fff0ce; overflow-wrap:anywhere; }
+@media(max-width:600px) {
+  .royal-clock { flex-direction:column; gap:14px; padding:14px; }
+  .clock-face-block { width:min(165px,100%); }
+  .clock-details { width:100%; }
+  .clock-details dl > div { padding:7px 8px; }
+  .clock-details dd { font-size:12px; }
+  .services-section .service-grid .linked-service-card .service-art { width:52px; height:43px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .clock-hour { animation-timing-function:steps(12); }
+  .clock-minute,.clock-second { animation-timing-function:steps(60); }
+}
