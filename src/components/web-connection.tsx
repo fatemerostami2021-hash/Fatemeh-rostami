@@ -8,10 +8,12 @@ export function WebConnection() {
   useEffect(() => {
     const element = host.current, surface = canvas.current;
     if (!element || !surface) return;
-    let cancelled = false;
+    let cancelled = false, started = false;
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
     let cleanup = () => {};
     const start = new IntersectionObserver(async ([entry]) => {
-      if (!entry.isIntersecting) return;
+      if (!entry.isIntersecting || preference.matches || document.hidden || started) return;
+      started = true;
       start.disconnect();
       try {
         const [THREE, { gsap }, { ScrollTrigger }] = await Promise.all([
@@ -89,8 +91,11 @@ export function WebConnection() {
         // Keep the static SVG visible when WebGL is unavailable.
       }
     }, { rootMargin: "150px" });
+    const retry = () => { if (!started && !preference.matches && !document.hidden) start.observe(element); };
+    preference.addEventListener("change", retry);
+    document.addEventListener("visibilitychange", retry);
     start.observe(element);
-    return () => { cancelled = true; start.disconnect(); cleanup(); };
+    return () => { cancelled = true; start.disconnect(); cleanup(); preference.removeEventListener("change", retry); document.removeEventListener("visibilitychange", retry); };
   }, []);
   return <div ref={host} className="web-connection" aria-hidden="true">
     <svg className="connection-fallback" viewBox="0 0 600 90" preserveAspectRatio="none" fill="none">

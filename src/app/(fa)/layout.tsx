@@ -1,3 +1,4 @@
+import localFont from "next/font/local";
 import { headers } from "next/headers";
 import "@fontsource-variable/vazirmatn";
 import "@fontsource-variable/dm-sans";
@@ -5,6 +6,8 @@ import "@fontsource/dm-mono/400.css";
 import "@fontsource/dm-mono/500.css";
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
+
+const persianFont = localFont({ src: "../../../node_modules/@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2", weight: "100 900", display: "swap", variable: "--font-persian", adjustFontFallback: "Arial" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://fatemeh-rostami.vercel.app";
 export const metadata: Metadata = {
@@ -14,14 +17,14 @@ export const metadata: Metadata = {
   applicationName: "Fatemeh Rostami Portfolio",
   creator: "Fatemeh Rostami",
   alternates: { canonical: "/", languages: { "fa-IR": "/", en: "/en", "x-default": "/" } },
-  openGraph: { type: "website", locale: "fa_IR", alternateLocale: ["en_US"], siteName: "Fatemeh Rostami", title: "فاطمه رستمی | طراحی، اتوماسیون و بهینه‌سازی وبسایت در شیراز", description: "توسعه و طراحی تجربه‌های وب برای کسب‌وکارها در شیراز و سراسر ایران.", url: "/" },
-  twitter: { card: "summary_large_image", title: "فاطمه رستمی | طراحی، اتوماسیون و بهینه‌سازی وبسایت در شیراز", description: "طراحی و توسعه وب‌سایت‌های فروشگاهی، شرکتی و تجربه‌های دیجیتال." },
+  openGraph: { images: [{ url: "/brand/social-preview.jpg", alt: "Fatemeh Rostami portfolio" }], type: "website", locale: "fa_IR", alternateLocale: ["en_US"], siteName: "Fatemeh Rostami", title: "فاطمه رستمی | طراحی، اتوماسیون و بهینه‌سازی وبسایت در شیراز", description: "توسعه و طراحی تجربه‌های وب برای کسب‌وکارها در شیراز و سراسر ایران.", url: "/" },
+  twitter: { images: ["/brand/social-preview.jpg"], card: "summary_large_image", title: "فاطمه رستمی | طراحی، اتوماسیون و بهینه‌سازی وبسایت در شیراز", description: "طراحی و توسعه وب‌سایت‌های فروشگاهی، شرکتی و تجربه‌های دیجیتال." },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
 export const viewport: Viewport = { themeColor: "#0D2B21", width: "device-width", initialScale: 1 };
 export default async function PersianLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const nonce = (await headers()).get("x-csp-nonce") ?? undefined;
-  return <html lang="fa-IR" dir="rtl" suppressHydrationWarning><body><script nonce={nonce} dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}` }} />{children}</body></html>;
+  return <html lang="fa-IR" dir="rtl" className={persianFont.variable} suppressHydrationWarning><body><script nonce={nonce} dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}` }} />{children}</body></html>;
 }
 
 

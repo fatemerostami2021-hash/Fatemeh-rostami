@@ -11,10 +11,12 @@ export function ScrollFX() {
   useEffect(() => {
     const el = canvas.current;
     if (!el) return;
-    let cancelled = false;
+    let cancelled = false, started = false;
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
     let dispose = () => {};
     const observer = new IntersectionObserver(async ([entry]) => {
-      if (!entry.isIntersecting) return;
+      if (!entry.isIntersecting || preference.matches || document.hidden || started) return;
+      started = true;
       observer.disconnect();
       try {
         const THREE = await import("three");
