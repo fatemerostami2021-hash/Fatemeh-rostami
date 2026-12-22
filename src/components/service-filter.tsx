@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { serviceArt } from "@/lib/service-art";
 import { MessageCircle, BadgeDollarSign, X } from "lucide-react";
 import { PHONE, services, serviceCats, svcCatLabels } from "@/lib/services";
 import { guideDetails } from "@/lib/guide-details";
@@ -26,7 +27,7 @@ export function ServiceFilter({ locale }: { locale: "fa" | "en" }) {
       const slug = guideFor[item.slug];
       const href = slug ? base + "/articles/" + slug : base + "/services/" + item.slug;
       return <article className="linked-service-card" key={item.slug}>
-        <span>0{i + 1}</span><Image className="service-art" src={`/service-art/${item.slug}.webp`} alt="" width={240} height={200} unoptimized />
+        <span>0{i + 1}</span><div className="service-art-light" aria-hidden="true"><Image className="service-art" src={serviceArt[item.slug]} alt="" unoptimized /></div>
         <h3><Link className="service-card-link" href={href} aria-label={(fa ? "مطالعه مقاله " : "Read the article on ") + item[locale].name}>{item[locale].name}</Link></h3>
         <p>{item[locale].text}</p>
         <span className="service-read" aria-hidden="true">{fa ? "خواندن مقاله ←" : "Read article →"}</span>
