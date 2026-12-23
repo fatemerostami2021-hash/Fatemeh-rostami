@@ -1529,3 +1529,67 @@ html[lang="en"] body .hero h1 { font-synthesis:weight style; }
   .services-section .service-grid .linked-service-card h3 { font-size:19px; }
   .services-section .service-grid .linked-service-card p { font-size:14px; }
 }
+
+/* New Year 2027, active only during the scheduled celebration. */
+.new-year-fireworks {
+  position:fixed; inset:0; z-index:2; overflow:hidden; pointer-events:none;
+  color:#e6ad50; opacity:.42;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%);
+}
+.new-year-burst {
+  position:absolute; height:auto; transform:translate(-50%,-50%);
+  color:#e8b65d; opacity:.42;
+  animation:fr-burst 5s ease-in-out infinite;
+  animation-delay:var(--burst-delay);
+}
+.new-year-spark {
+  position:absolute; width:3px; height:3px; border-radius:50%;
+  background:#eac06d; box-shadow:0 0 5px #edba58;
+  animation:fr-spark 4s ease-in-out infinite;
+  animation-delay:var(--burst-delay);
+}
+@keyframes fr-burst {
+  0%,100% { opacity:.15; transform:translate(-50%,-50%) scale(.75); }
+  50% { opacity:.8; transform:translate(-50%,-50%) scale(1.05); }
+}
+@keyframes fr-spark {
+  0%,100% { opacity:.18; transform:translateY(0); }
+  50% { opacity:.85; transform:translateY(-9px); }
+}
+.new-year-fireworks.is-paused *,
+.new-year-fireworks.is-paused { animation-play-state:paused!important; }
+.new-year-banner {
+  position:relative; z-index:3; display:flex; align-items:center; justify-content:center;
+  gap:clamp(12px,3vw,34px); padding:12px max(16px,calc((100% - 1180px)/2));
+  color:#ffe3a3; border-block:1px solid #9a723a;
+  background:radial-gradient(ellipse at 50% 0%,#50351d 0%,#21170f 50%,#120f0c 100%);
+  text-align:center;
+}
+.new-year-art {
+  width:52px; height:70px; object-fit:cover; object-position:center 55%;
+  border:1px solid #a87d40; border-radius:10px;
+}
+.new-year-message p {
+  margin:0; color:#ffe2a0; font:600 clamp(25px,4.2vw,58px)/1.12 Georgia,serif;
+  letter-spacing:-.035em; text-shadow:0 0 18px #e4a34455;
+}
+.new-year-message strong { color:#ffcb6e; font-weight:inherit; }
+.new-year-kicker { font:600 10px/1.5 system-ui,sans-serif; letter-spacing:.18em; color:#dbb575; }
+.new-year-message > span:last-child { font-size:clamp(11px,1.3vw,15px); color:#f0d7aa; }
+.new-year-toggle {
+  border:1px solid #a57c40; background:#251b11; color:#ffe1a0;
+  border-radius:999px; padding:6px 12px; font:600 12px/1.5 var(--fa),system-ui,sans-serif;
+  cursor:pointer; white-space:nowrap;
+}
+.new-year-toggle:focus-visible { outline:2px solid #ffe1a0; outline-offset:3px; }
+@media(max-width:600px) {
+  .new-year-banner { gap:8px; padding:8px 10px; }
+  .new-year-art { width:34px; height:48px; border-radius:7px; }
+  .new-year-kicker { font-size:8px; }
+  .new-year-toggle { font-size:10px; padding:5px 7px; white-space:normal; }
+  .new-year-burst { max-width:76px; }
+  .new-year-burst:nth-of-type(n+4), .new-year-spark:nth-last-child(n+14) { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .new-year-burst,.new-year-spark { animation:none; }
+}

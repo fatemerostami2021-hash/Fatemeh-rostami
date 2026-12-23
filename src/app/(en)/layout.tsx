@@ -1,3 +1,4 @@
+import { NewYearProvider } from "@/components/new-year";
 import { headers } from "next/headers";
 import "@fontsource-variable/vazirmatn";
 import "@fontsource-variable/dm-sans";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#0D2B21", width: "device-width", initialScale: 1 };
 export default async function EnglishLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const nonce = (await headers()).get("x-csp-nonce") ?? undefined;
-  return <html lang="en" dir="ltr" className={headingFont.variable} suppressHydrationWarning><body><script nonce={nonce} dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}` }} />{children}</body></html>;
+  return <html lang="en" dir="ltr" className={headingFont.variable} suppressHydrationWarning><body><script nonce={nonce} dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}` }} /><NewYearProvider>{children}</NewYearProvider></body></html>;
 }
 
 

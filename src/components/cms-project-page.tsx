@@ -15,6 +15,14 @@ export async function CmsProjectPage({ locale, slug }: { locale: "fa" | "en"; sl
   const entry = (await getPublicContent()).entries.find(e => e.type === "project" && e.slug === slug);
   if (!entry) notFound();
   const fa = locale === "fa", base = fa ? "" : "/en", data = entry.data, t = data[locale];
+  const reportImage = "/work/cases/portfolio-audit-20261223.webp";
+  const stages = slug === "portfolio-seo" && !data.stages.some(s => s.image === reportImage || s.images?.includes(reportImage))
+    ? [...data.stages, {
+      fa: "گزارش ۲۳ دسامبر", en: "December 23 report",
+      faText: "گزارش موبایل Greadme امتیاز کل ۹۲، عملکرد ۹۶، دسترس‌پذیری ۱۰۰، متادیتا ۹۳ و داده ساختاریافته ۸۸ را نشان می‌دهد. زمان شروع پاسخ حدود ۹۳۴ میلی‌ثانیه گزارش شده است.",
+      enText: "The mobile Greadme report shows 92 overall, 96 performance, 100 accessibility, 93 metadata and 88 structured data. Time to first byte was reported at about 934 ms.",
+      image: reportImage, images: []
+    }] : data.stages;
   return <main className="pf" dir={fa ? "rtl" : "ltr"}><SiteHeader locale={locale} path={"/projects/" + slug}/>
     <div className="wrap seo-case-wrap">
       <Link className="seo-back" href={base + "/projects?category=" + entry.category}>← {fa ? "بازگشت به پروژه‌ها" : "Back to projects"}</Link>
@@ -23,8 +31,8 @@ export async function CmsProjectPage({ locale, slug }: { locale: "fa" | "en"; sl
       </div>
       {data.image && <Image className="cms-project-cover" src={data.image} alt={t.title} width={1100} height={550}/>}
       {t.sections.map((s, i) => <section className="seo-process" key={i}><h2>{s.heading}</h2><p>{s.body}</p></section>)}
-      {!!data.stages.length && <div className="seo-process"><h2>{fa ? "مراحل پروژه" : "Project stages"}</h2>
-        <StageExperience locale={locale} stages={data.stages.map(s => ({ title: s[locale], images: [s.image, ...(s.images ?? [])].filter(Boolean) }))}>{data.stages.map((s, i) => <section className="seo-stage" key={i}>
+      {!!stages.length && <div className="seo-process"><h2>{fa ? "مراحل پروژه" : "Project stages"}</h2>
+        <StageExperience locale={locale} stages={stages.map(s => ({ title: s[locale], images: [s.image, ...(s.images ?? [])].filter(Boolean) }))}>{stages.map((s, i) => <section className="seo-stage" key={i}>
           <div className="seo-stage-copy"><span className="seo-stage-number">{fa ? "مرحله" : "Stage"} {i + 1}</span><h3>{s[locale]}</h3><p>{fa ? s.faText : s.enText}</p></div>
           <CmsStageGallery images={[s.image, ...(s.images ?? [])]} locale={locale} title={s[locale]}/>
         </section>)}</StageExperience></div>}

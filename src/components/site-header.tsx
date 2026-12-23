@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { NewYearBanner } from "./new-year";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -102,6 +103,7 @@ export function SiteHeader({ locale, isAbout = false, isContact = false, service
         {menu ? <X size={24}/> : <><i/><i/><i/></>}
       </button>
     </header>
+    <NewYearBanner locale={locale}/>
     <MegaMenu locale={locale} open={filter} setOpen={setFilter} onNavigate={rememberFilter} />
     {filterReturn && !filter && <div className="filter-return-bar">
       <button type="button" onClick={() => { setFilter(true); setMenu(false); setChat(false); }}>{fa ? "بازگشت به فیلتر و انتخاب موضوع دیگر" : "Back to filter and choose another topic"}</button>
