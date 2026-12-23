@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
+import { randomBytes, scryptSync } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { cmsEntries } from "@/db/schema";
 import { getDb } from "@/lib/db";
 import { isAdmin, sameOrigin } from "@/lib/admin-auth";
 import { entryInput } from "@/lib/cms-validation";
-import { listCms } from "@/lib/cms";
+import { listAdminEntries } from "@/lib/cms-admin";
 import { posts } from "@/lib/posts";
 import { sites } from "@/lib/sites";
 import { seedEntries } from "@/lib/cms-seed";
@@ -14,7 +15,7 @@ export const runtime = "nodejs";
 const denied = () => NextResponse.json({ error: "Forbidden" }, { status: 403 });
 export async function GET() {
   if (!await isAdmin()) return denied();
-  try { return NextResponse.json(await listCms(false), { headers: { "Cache-Control": "no-store" } }); }
+  try { return NextResponse.json(await listAdminEntries(), { headers: { "Cache-Control": "no-store" } }); }
   catch { return NextResponse.json({ error: "Database unavailable" }, { status: 503 }); }
 }
 async function save(request: Request, update: boolean) {
@@ -26,7 +27,14 @@ async function save(request: Request, update: boolean) {
   const parsed = entryInput.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: "فیلدهای هر دو زبان، دسته و نشانی را بررسی کنید." }, { status: 422 });
   const value = parsed.data;
-  if (!update && ((value.type === "article" && posts.some(p => p.slug === value.slug)) ||
+  const secret = (body as { password?: unknown }).password;
+  if (typeof secret === "string" && secret) {
+    if (secret.length < 6 || secret.length > 128) return NextResponse.json({ error: "رمز مطلب باید حداقل ۶ حرف باشد." }, { status: 422 });
+    const salt = randomBytes(16).toString("hex");
+    value.data.passwordHash = "scrypt:" + salt + ":" + scryptSync(secret, salt, 64).toString("hex");
+  }
+  if (value.data.passwordHash) value.published = false;
+  if (!update && !seedEntries().some(s => s.type === value.type && s.slug === value.slug) && ((value.type === "article" && posts.some(p => p.slug === value.slug)) ||
       (value.type === "project" && (value.slug === "seo" || sites.some(s => s.id === value.slug)))))
     return NextResponse.json({ error: "این نشانی قبلاً استفاده شده است." }, { status: 409 });
   const id = new URL(request.url).searchParams.get("id");

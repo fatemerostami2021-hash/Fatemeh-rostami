@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  productionBrowserSourceMaps: true,
   async redirects() {
     return [
       { source: "/blog", destination: "/articles", permanent: true },
@@ -20,7 +21,6 @@ const nextConfig: NextConfig = {
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
       { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-      { key: "Content-Security-Policy-Report-Only", value: "require-trusted-types-for 'script'; trusted-types default" },
     ] }];
   },
 };

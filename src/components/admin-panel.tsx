@@ -4,21 +4,29 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Plus, Upload, Trash2, Save, LogOut } from "lucide-react";
+import { AdminStats } from "./admin-stats";
+import { services } from "@/lib/services";
 import { articleCategories, projectCategories, emptyCmsData, cmsHref, type CmsData, type CmsEntry, type CmsLocale } from "@/lib/cms-types";
 
 type Draft = Omit<CmsEntry, "id" | "updatedAt"> & { id?: string };
 const fresh = (type: Draft["type"] = "project"): Draft => ({
   type, slug: "", category: type === "project" ? "website" : "guide", published: false, data: emptyCmsData()
 });
-const categoryNames: Record<string, string> = { website: "وب‌سایت", automation: "اتوماسیون", seo: "سئو", guide: "راهنما", shop: "فروشگاه", food: "رستوران", medical: "پزشکی", auto: "اتوماسیون", "personal-notes": "یادداشت شخصی", "personal-books": "کتاب‌های من", "personal-voice": "صدای من", "personal-music": "آهنگ‌های من", "personal-life": "ورزش و سبک زندگی" };
+const categoryNames: Record<string, string> = { website: "وب‌سایت", automation: "اتوماسیون", seo: "سئو", guide: "راهنما", shop: "فروشگاه", food: "رستوران", medical: "پزشکی", auto: "اتوماسیون", "personal-notes": "یادداشت شخصی", "personal-books": "کتاب‌های من", "personal-voice": "صدای من", "personal-music": "آهنگ‌های من", "personal-life": "ورزش و سبک زندگی", "personal-youtube": "خلاصه یوتیوب" };
+const views = [["home", "نمای کلی"], ["project", "پروژه‌ها"], ["article", "مقاله‌ها"], ["personal-notes", "دل‌نوشته‌ها"], ["personal-music", "موسیقی"], ["personal-books", "کتاب‌ها"], ["personal-voice", "وویس‌ها"], ["personal-youtube", "یوتیوب"], ["personal-life", "سبک زندگی"], ["services", "خدمات"], ["inbox", "پیام‌ها"]] as const;
+const inView = (e: CmsEntry, view: string) => view === "home" || (view === "project" ? e.type === "project" : view === "article" ? e.type === "article" && !e.category.startsWith("personal-") : e.category === view);
 
-export function AdminPanel({ authenticated, initial, unavailable }: { authenticated: boolean; initial: CmsEntry[]; unavailable: boolean }) {
+type Message = { id: string; name: string; email: string; message: string; date: string };
+
+export function AdminPanel({ authenticated, initial, unavailable, messages }: { authenticated: boolean; initial: CmsEntry[]; unavailable: boolean; messages: Message[] }) {
+  const [query, setQuery] = useState("");
+  const [lock, setLock] = useState("");
+  const [view, setView] = useState<(typeof views)[number][0]>("home");
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [entries, setEntries] = useState(initial);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [lang, setLang] = useState<CmsLocale>("fa");
-  const [filter, setFilter] = useState<"all" | Draft["type"]>("all");
   const [status, setStatus] = useState(unavailable ? "پایگاه داده در دسترس نیست." : "");
   const [busy, setBusy] = useState(false);
   async function request(url: string, method: string, body?: unknown) {
@@ -63,10 +71,19 @@ export function AdminPanel({ authenticated, initial, unavailable }: { authentica
       setStatus("رسانه بارگذاری شد. محتوا را ذخیره کنید.");
     });
   }
+  function create() {
+    const personal = view.startsWith("personal-");
+    const next = fresh(view === "project" ? "project" : "article");
+    if (personal) Object.assign(next, { category: view, slug: view.slice(9) + "-" + Date.now() });
+    setDraft(next); setLang("fa"); setLock("");
+  }
   async function save(e: FormEvent) {
     e.preventDefault(); if (!draft) return;
     await action(async () => {
-      await request("/api/admin/entries" + (draft.id ? "?id=" + draft.id : ""), draft.id ? "PUT" : "POST", draft);
+      const { fa, en } = draft.data;
+      const body = draft.category.startsWith("personal-") ? { ...draft, data: { ...draft.data, en: { title: en.title || fa.title, summary: en.summary || fa.summary, sections: en.sections.length ? en.sections : fa.sections } } } : draft;
+      await request("/api/admin/entries" + (draft.id ? "?id=" + draft.id : ""), draft.id ? "PUT" : "POST", { ...body, password: draft.category.startsWith("personal-") ? lock : "" });
+      setLock("");
       await refresh(); setDraft(null); setStatus("محتوا ذخیره شد.");
     });
   }
@@ -92,7 +109,10 @@ export function AdminPanel({ authenticated, initial, unavailable }: { authentica
     <header className="admin-head"><div><Link href="/">← بازگشت به سایت</Link><h1>پنل مدیریت محتوا</h1></div>
       <button type="button" disabled={busy} onClick={() => void action(async () => { await request("/api/admin/session", "DELETE"); router.refresh(); })}><LogOut size={17}/> خروج</button></header>
     <p role="status" aria-live="polite">{status}</p>
-    {draft && translation ? <form className="admin-editor" onSubmit={save}>
+    <div className="admin-layout"><nav className="admin-side" aria-label="بخش‌های داشبورد">{views.map(([key, label]) => <button type="button" key={key} aria-pressed={view === key} onClick={() => { setView(key); setDraft(null); setQuery(""); }}><span>{label}</span><small>{(key === "inbox" ? messages.length : key === "services" ? services.length : entries.filter(e => inView(e, key)).length).toLocaleString("fa-IR")}</small></button>)}
+      <Link href="/personal">صفحه شخصی من ↗</Link></nav><section className="admin-main">
+    {!draft && view === "home" && <AdminStats entries={entries} services={services.length} messages={messages.length}/>}
+    {!draft && view === "services" ? <><p>خدمات فعلاً داخل کد هستند؛ اینجا می‌توانید آن‌ها را ببینید.</p><ul className="admin-list">{services.map(s => <li key={s.slug}><div><b>{s.fa.name}</b><small>{s.fa.text}</small></div><Link href={"/services/" + s.slug}>مشاهده</Link></li>)}</ul></> : !draft && view === "inbox" ? <ul className="admin-list">{messages.length === 0 && <li>هنوز پیامی نرسیده است.</li>}{messages.map(m => <li key={m.id}><div><b>{m.name}</b><small dir="ltr">{m.email} · {m.date}</small><p dir="auto">{m.message}</p></div><a href={"mailto:" + m.email}>پاسخ</a></li>)}</ul> : draft && translation ? <form className="admin-editor" onSubmit={save}>
       <div className="admin-toolbar"><h2>{draft.id ? "ویرایش محتوا" : "محتوای جدید"}</h2><button type="button" onClick={() => setDraft(null)}>بازگشت به فهرست</button></div>
       <div className="admin-fields">
         <label>نوع محتوا<select value={draft.type} disabled={!!draft.id} onChange={e => setDraft(fresh(e.target.value as Draft["type"]))}><option value="project">پروژه</option><option value="article">مقاله</option></select></label>
@@ -107,8 +127,8 @@ export function AdminPanel({ authenticated, initial, unavailable }: { authentica
       {draft.data.image && <Image className="admin-preview" src={draft.data.image} alt="پیش‌نمایش" width={240} height={140} unoptimized/>}
       <div className="admin-tabs" role="group" aria-label="زبان محتوا">{(["fa","en"] as const).map(l => <button type="button" key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{l === "fa" ? "فارسی" : "English"}</button>)}</div>
       <div dir={lang === "fa" ? "rtl" : "ltr"} className="admin-fields">
-        <label>{lang === "fa" ? "عنوان" : "Title"}<input required value={translation.title} onChange={e => updateTranslation("title", e.target.value)}/></label>
-        <label>{lang === "fa" ? "خلاصه" : "Summary"}<textarea required rows={3} value={translation.summary} onChange={e => updateTranslation("summary", e.target.value)}/></label>
+        <label>{lang === "fa" ? "عنوان" : "Title"}<input required={lang === "fa" || !draft.category.startsWith("personal-")} value={translation.title} onChange={e => updateTranslation("title", e.target.value)}/></label>
+        <label>{lang === "fa" ? "خلاصه" : "Summary"}<textarea required={lang === "fa" || !draft.category.startsWith("personal-")} rows={3} value={translation.summary} onChange={e => updateTranslation("summary", e.target.value)}/></label>
         <h3>{lang === "fa" ? "بخش‌های متن" : "Text sections"}</h3>
         {translation.sections.map((section, i) => <div className="admin-box" key={i}>
           <label>{lang === "fa" ? "تیتر" : "Heading"}<input value={section.heading} onChange={e => updateSection(i, "heading", e.target.value)}/></label>
@@ -129,20 +149,23 @@ export function AdminPanel({ authenticated, initial, unavailable }: { authentica
         <button type="button" onClick={() => changeData(d => ({ ...d, stages: [...d.stages, { fa: "", en: "", faText: "", enText: "", image: "" }] }))}><Plus size={16}/> افزودن مرحله</button>
       </section>}
       {draft.type === "project" && draft.category === "automation" && <label>نمونه کد<textarea dir="ltr" rows={6} value={draft.data.code ?? ""} onChange={e => changeData(d => ({ ...d, code: e.target.value }))}/></label>}
+      {draft.category.startsWith("personal-") && <label>رمز این مطلب (اختیاری، حداقل ۶ حرف)<input type="password" autoComplete="new-password" minLength={6} maxLength={128} value={lock} placeholder={draft.data.passwordHash ? "قفل است؛ برای تغییر، رمز تازه بنویسید" : "خالی = بدون قفل"} onChange={e => setLock(e.target.value)}/></label>}
+      {draft.data.passwordHash && <button type="button" onClick={() => { setLock(""); changeData(d => ({ ...d, passwordHash: "" })); }}>برداشتن قفل</button>}
       <label className="admin-check"><input type="checkbox" checked={draft.published} onChange={e => setDraft({ ...draft, published: e.target.checked })}/> انتشار عمومی</label>
       <button disabled={busy} type="submit"><Save size={17}/> ذخیره</button>
     </form> : <>
-      <div className="admin-toolbar"><button onClick={() => setDraft(fresh("project"))}><Plus size={16}/> پروژه جدید</button>
-        <button onClick={() => setDraft(fresh("article"))}><Plus size={16}/> مقاله جدید</button>
-        <button disabled={busy} onClick={() => void action(async () => { const r = await request("/api/admin/import", "POST"); await refresh(); setStatus(r.imported + " مورد وارد شد."); })}>وارد کردن محتوای فعلی</button></div>
-      <div className="admin-tabs">{(["all","project","article"] as const).map(k => <button key={k} aria-pressed={filter === k} onClick={() => setFilter(k)}>{{ all: "همه", project: "پروژه‌ها", article: "مقاله‌ها" }[k]}</button>)}</div>
-      <ul className="admin-list">{entries.filter(e => filter === "all" || e.type === filter).map(e => <li key={e.id}>
-        <div><b>{e.data.fa.title}</b><small>{categoryNames[e.category]} · {e.published ? "منتشرشده" : "پیش‌نویس"}</small></div>
-        <button onClick={() => { setDraft(e); setLang("fa"); }}>ویرایش</button>
+      <div className="admin-toolbar"><h2>{views.find(v => v[0] === view)?.[1]}</h2>
+        {view !== "home" && <button type="button" onClick={create}><Plus size={16}/> افزودن</button>}
+        {view === "home" && <><button type="button" onClick={create}><Plus size={16}/> مقاله جدید</button></>}</div>
+      <input type="search" aria-label="جستجو در محتوا" placeholder="جستجوی عنوان یا نشانی…" value={query} onChange={e => setQuery(e.target.value)}/>
+      <ul className="admin-list">{entries.filter(e => inView(e, view) && (e.data.fa.title + e.data.en.title + e.slug).toLowerCase().includes(query.trim().toLowerCase())).map(e => <li key={e.id || e.type + e.slug}>
+        <div><b>{e.data.fa.title}</b><small>{categoryNames[e.category]} · {e.data.passwordHash ? "🔒 رمزدار" : e.published ? "منتشرشده" : "پیش‌نویس"}</small></div>
+        <button onClick={() => { setDraft(e); setLang("fa"); setLock(""); }}>ویرایش</button>
         {e.published && <Link href={cmsHref(e, "fa")}>مشاهده</Link>}
-        <button disabled={busy} onClick={() => { if (confirm("این محتوا حذف شود؟")) void action(async () => { await request("/api/admin/entries?id=" + e.id, "DELETE"); await refresh(); setStatus("حذف شد."); }); }}><Trash2 size={16}/> حذف</button>
+        {e.id && <button disabled={busy} onClick={() => { if (confirm("این محتوا حذف شود؟")) void action(async () => { await request("/api/admin/entries?id=" + e.id, "DELETE"); await refresh(); setStatus("حذف شد."); }); }}><Trash2 size={16}/> حذف</button>}
       </li>)}</ul>
     </>}
+    </section></div>
   </div>;
 }
 
