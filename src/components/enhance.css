@@ -1,0 +1,11 @@
+:root{--blue:#61a7c9;--blue-ink:#1f6485;--blue-soft:#61a7c926}
+.hero{position:relative}.hero-copy,.hero-art{position:relative;z-index:1}
+.net-canvas{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100vw;height:100%;z-index:0;pointer-events:none}
+html[data-theme=light] .topbar{border-bottom:2px solid var(--blue)}
+html[data-theme=light] .hero{background:radial-gradient(900px 520px at 80% 25%,var(--blue-soft),transparent 70%)}
+html[data-theme=light] .portrait-frame{box-shadow:0 0 0 2px var(--blue),0 26px 60px #61a7c94d}
+html[data-theme=light] .service-icon{border-color:var(--blue);color:var(--blue-ink)}
+html[data-theme=light] .showcase-side,html[data-theme=light] .rail-tile,html[data-theme=light] .tier{border-color:var(--blue)}
+html[data-theme=light] .side-chips button[aria-pressed=true],html[data-theme=light] .search-chips button[aria-pressed=true]{background:var(--blue);color:#06202d}
+html[data-theme=light] .section-index,html[data-theme=light] .art-grid small{color:var(--blue-ink)}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] .brand-name b{font-family:var(--font-playfair),Georgia,serif;font-weight:700;letter-spacing:.005em}
