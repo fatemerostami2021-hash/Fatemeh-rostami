@@ -1887,3 +1887,12 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { background:linear-gradi
   .search-dialog>ul { flex:none; overflow:visible; }
   body:has(.search-dialog[open]) { overflow:hidden; }
 }
+
+/* Remove scroll locking from search; keep natural vertical scrolling available. */
+.search-dialog { max-height:90vh; max-height:90dvh; overflow-y:auto!important; overflow-x:hidden!important; overscroll-behavior:auto; touch-action:pan-y; }
+.search-dialog>ul { overflow:visible!important; max-height:none!important; }
+@media(max-width:760px) {
+  .search-dialog { max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); overflow-y:auto!important; overflow-x:hidden!important; }
+  .search-dialog>ul { overflow:visible!important; }
+  body:has(.search-dialog[open]) { overflow:auto!important; }
+}
