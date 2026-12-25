@@ -2058,3 +2058,16 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { background:linear-gradi
   .topbar .brand-name>.synaptic-wordmark .brand-synaptic { background:linear-gradient(180deg,#fff4bd,#f0c550 32%,#aa6c16 68%,#ffe9a0); -webkit-background-clip:text!important; background-clip:text!important; }
   .topbar .brand-name>.synaptic-wordmark .brand-web { background:linear-gradient(180deg,#b7ffe1,#49dba5 38%,#087c59 72%,#a0ffe0); -webkit-background-clip:text!important; background-clip:text!important; }
 }
+
+/* Mobile wordmark emphasis: live text only, bold and readable beside the logo. */
+@media(max-width:760px) {
+  .topbar .brand-name { display:flex!important; align-items:center!important; justify-content:center; min-width:0; }
+  .topbar .brand-name>span { display:none!important; }
+  .topbar .brand-name>.synaptic-wordmark { display:flex!important; align-items:baseline; gap:.15em; visibility:visible!important; opacity:1!important; white-space:nowrap; font-size:clamp(17px,5.2vw,22px)!important; font-weight:1000!important; letter-spacing:.01em; line-height:1.15; }
+  .topbar .brand-name>.synaptic-wordmark>span { display:inline!important; visibility:visible!important; opacity:1!important; -webkit-text-fill-color:transparent!important; filter:drop-shadow(0 1px 0 #40290b) drop-shadow(0 0 4px #e8b94c66); }
+  .topbar .brand-name>.synaptic-wordmark .brand-synaptic { background:linear-gradient(180deg,#fff8d4 0%,#f2c64f 38%,#b87312 72%,#ffe8a0 100%); -webkit-background-clip:text!important; background-clip:text!important; }
+  .topbar .brand-name>.synaptic-wordmark .brand-web { background:linear-gradient(180deg,#d6ffef 0%,#43d49b 42%,#08764f 78%,#a3ffe0 100%); -webkit-background-clip:text!important; background-clip:text!important; }
+}
+@media(max-width:390px) {
+  .topbar .brand-name>.synaptic-wordmark { font-size:clamp(16px,4.8vw,19px)!important; }
+}
