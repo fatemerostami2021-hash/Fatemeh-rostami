@@ -24,7 +24,7 @@ export function buildItems(locale: "fa" | "en", content: PublicContent): Item[] 
     ...publicArticles(content).map(p => ({ kind: "article" as const, href: base + "/articles/" + p.slug, title: p[locale].title, text: p[locale].body[0], keys: p.fa.title + " " + p.en.title })),
     { kind: "page", href: base + "/about", title: fa ? "درباره من" : "About", text: fa ? "تجربه و رویکرد کاری" : "Experience and approach", keys: "about درباره" },
     { kind: "page", href: base + "/contact", title: fa ? "تماس" : "Contact", text: fa ? "ارسال درخواست پروژه" : "Send a project inquiry", keys: "contact تماس واتساپ whatsapp" },
-    { kind: "page", href: base + "/pricing", title: fa ? "تعرفه‌ها" : "Pricing", text: fa ? "مقایسه پلن‌ها" : "Compare plans", keys: "pricing price تعرفه قیمت" },
+    { kind: "page", href: base + "/pricing", title: fa ? "تعرفه‌ها" : "Pricing", text: fa ? "مقایسه پلن‌ها" : "Compare plans", keys: "pricing price تعرفه تعرفه‌ها تعرفه ها قیمت پلن هزینه package plans" },
     { kind: "page", href: base + "/articles", title: fa ? "مقالات" : "Articles", text: fa ? "همه مقاله‌ها" : "All articles", keys: "blog مقالات مقاله" }
   ];
 }
