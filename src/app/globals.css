@@ -1832,3 +1832,30 @@ html[data-theme="light"] .synaptic-wordmark .brand-synaptic { background:linear-
 html[data-theme="light"] .synaptic-wordmark .brand-web { background:linear-gradient(180deg,#087653,#29b981 45%,#07573f 82%,#26a879); -webkit-background-clip:text; background-clip:text; }
 @media(max-width:760px) { .synaptic-wordmark { font-size:clamp(14px,3.7vw,19px); } }
 @media(max-width:420px) { .synaptic-wordmark { font-size:clamp(13px,3.5vw,16px); } }
+
+/* Keep mobile search controls fixed; only the results list may scroll. */
+.search-dialog { box-sizing:border-box; width:min(640px,calc(100vw - 20px)); max-height:min(88dvh,760px); overflow:hidden; overscroll-behavior:contain; }
+.search-dialog[open] { display:flex; flex-direction:column; }
+.search-dialog .search-head,.search-dialog>input,.search-dialog>.search-chips,.search-dialog>.search-count { flex:none; }
+.search-dialog>.search-chips { overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; padding-block:3px; }
+.search-dialog>.search-chips::-webkit-scrollbar { display:none; }
+.search-dialog>ul { min-height:0; flex:1; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; margin:8px 0 0; padding:0 2px 4px; }
+.search-dialog .result { color:var(--ink); }
+.search-dialog .result b { font-size:15px; line-height:1.55; font-weight:800; }
+.search-dialog .result small { font-size:12px; font-weight:700; }
+.search-dialog .result em { font-size:13px; line-height:1.55; }
+@media(max-width:760px) {
+  .search-dialog { width:calc(100vw - 20px); max-width:none; max-height:calc(100dvh - 24px); padding:12px; border-radius:15px; }
+  .search-dialog .search-head { min-height:38px; }
+  .search-dialog .dlg-title { font-size:15px; line-height:1.4; font-weight:900; margin:4px 0; }
+  .search-dialog input { min-height:42px; margin:8px 0; padding:9px 11px; font-size:14px; }
+  .search-dialog .search-chips { gap:6px; }
+  .search-dialog .search-chips button { flex:none; min-height:34px; padding:3px 11px; font-size:12px; font-weight:800; }
+  .search-dialog .search-count { margin:5px 0 0; font-size:13px; font-weight:800; }
+  .search-dialog>ul { margin-top:6px; }
+  .search-dialog li a.result { gap:9px; padding:8px 10px; margin-top:6px; }
+  .search-dialog .result img { width:72px; }
+  .search-dialog .result b { font-size:14px; }
+  .search-dialog .result em { font-size:12px; }
+  body:has(.search-dialog[open]) { overflow:hidden; }
+}
