@@ -2049,3 +2049,12 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { background:linear-gradi
   .topbar .brand-name>.synaptic-wordmark { font-size:15px!important; }
   .topbar .brand-name>span { max-width:144px; font-size:9px; }
 }
+
+/* On phones, keep only the brand title and its two styled word parts. */
+@media(max-width:760px) {
+  .topbar .brand-name>span { display:none!important; }
+  .topbar .brand-name>.synaptic-wordmark { display:flex!important; visibility:visible!important; opacity:1!important; }
+  .topbar .brand-name>.synaptic-wordmark>span { display:inline!important; visibility:visible!important; opacity:1!important; -webkit-text-fill-color:transparent!important; }
+  .topbar .brand-name>.synaptic-wordmark .brand-synaptic { background:linear-gradient(180deg,#fff4bd,#f0c550 32%,#aa6c16 68%,#ffe9a0); -webkit-background-clip:text!important; background-clip:text!important; }
+  .topbar .brand-name>.synaptic-wordmark .brand-web { background:linear-gradient(180deg,#b7ffe1,#49dba5 38%,#087c59 72%,#a0ffe0); -webkit-background-clip:text!important; background-clip:text!important; }
+}
