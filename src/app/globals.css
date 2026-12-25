@@ -1955,3 +1955,12 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { background:linear-gradi
 .topbar .brand-name>span { display:none!important; }
 .topbar .search-btn { border:0!important; outline:0; box-shadow:none!important; }
 .topbar .search-btn:focus-visible { outline:2px solid #ffe4a0; outline-offset:2px; }
+
+/* Show only the styled brand name beside the logo; keep search as a bare icon. */
+.topbar .brand-name { display:flex!important; align-items:center; min-width:0; }
+.topbar .brand-name>span { display:none!important; }
+.topbar .brand-name b.synaptic-wordmark { display:flex!important; visibility:visible!important; opacity:1!important; }
+.topbar .head-actions .search-btn { width:36px; height:36px; min-height:36px; padding:0!important; border:0!important; border-radius:0!important; background:transparent!important; color:#e7bb55!important; box-shadow:none!important; outline:0; }
+.topbar .head-actions .search-btn:hover,.topbar .head-actions .search-btn:focus-visible { background:transparent!important; color:#ffe4a0!important; box-shadow:none!important; outline:0; }
+.topbar .head-actions .search-btn svg { width:20px; height:20px; }
+@media(max-width:380px) { .topbar .head-actions .search-btn { width:32px; height:34px; min-height:34px; } }
