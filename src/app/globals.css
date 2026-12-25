@@ -1808,3 +1808,13 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { color:#153b2c; }
 .topbar-shell .header-socials a:hover,.topbar-shell .header-socials a:focus-visible { color:#ffe4a0; background:transparent; transform:translateY(-1px); }
 .topbar-shell .header-socials a:active { transform:none; }
 @media(max-width:760px) { .topbar-shell .header-socials a { width:30px; height:34px; } }
+
+/* High contrast quick-navigation actions in both color themes. */
+.mega .mega-destinations a { background:#103b2d; color:#ffe2a0; border:1px solid #b8913f; font-weight:800; }
+.mega .mega-destinations a:hover,.mega .mega-destinations a:focus-visible { background:#1b563f; color:#fff4d4; }
+.mega .mega-cols nav a { color:#17372b; background:#fff; border-color:#b7c9bd; font-weight:700; }
+.mega .mega-cols nav a:hover,.mega .mega-cols nav a:focus-visible { color:#102f24; background:#f2ead8; border-color:#a97932; }
+.mega .mega-h { color:#873b1d; font-weight:900; }
+html[data-theme="dark"] .mega .mega-cols nav a { color:#f8e088; background:#0d2b21; border-color:#76582a; }
+html[data-theme="dark"] .mega .mega-cols nav a:hover,html[data-theme="dark"] .mega .mega-cols nav a:focus-visible { color:#fff4d4; background:#174333; }
+html[data-theme="dark"] .mega .mega-h { color:#f1bd70; }
