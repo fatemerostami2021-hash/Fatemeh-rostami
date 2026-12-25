@@ -48,7 +48,7 @@ export function EnhanceFX() {
       const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.BufferAttribute(lpos, 3)); lg.setDrawRange(0, 0);
       const lm = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.35 });
       const group = new THREE.Group(); group.add(new THREE.Points(pg, pm), new THREE.LineSegments(lg, lm)); scene.add(group);
-      const theme = () => { const light = document.documentElement.dataset.theme !== "dark"; pm.color.set(light ? 0x61a7c9 : 0xe0b06d); lm.color.set(light ? 0x61a7c9 : 0xe0b06d); lm.opacity = light ? 0.4 : 0.22; };
+      const theme = () => { const light = document.documentElement.dataset.theme !== "dark"; pm.color.set(light ? 0xc3943a : 0xe9bf69); lm.color.set(light ? 0x0f5a3f : 0xe9bf69); lm.opacity = light ? 0.36 : 0.24; };
       theme();
       const mo = new MutationObserver(theme); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
       const resize = () => {
