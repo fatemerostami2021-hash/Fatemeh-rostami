@@ -1875,3 +1875,15 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { background:linear-gradi
   .search-dialog { height:calc(100dvh - 24px); max-height:calc(100dvh - 24px); }
   .search-dialog>ul { min-height:0; flex:1 1 0%; overflow-y:scroll; overflow-x:hidden; -webkit-overflow-scrolling:touch; }
 }
+
+/* Let the whole search panel scroll vertically through all controls and results. */
+.search-dialog { height:auto; max-height:88dvh; overflow-y:auto; overflow-x:hidden; display:block; overscroll-behavior-y:contain; -webkit-overflow-scrolling:touch; }
+.search-dialog[open] { display:block; }
+.search-dialog>ul { display:block; height:auto; max-height:none; min-height:0; overflow:visible; margin:8px 0 0; padding:0 2px 4px; }
+.search-dialog>.search-chips { flex-wrap:wrap; overflow:visible; }
+@media(max-width:760px) {
+  .search-dialog { height:auto; max-height:calc(100dvh - 24px); overflow-y:auto; overflow-x:hidden; padding:12px; }
+  .search-dialog[open] { display:block; }
+  .search-dialog>ul { flex:none; overflow:visible; }
+  body:has(.search-dialog[open]) { overflow:hidden; }
+}
