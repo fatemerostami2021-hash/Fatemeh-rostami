@@ -12,7 +12,7 @@ export default function BusinessCard({ locale }: { locale: "fa" | "en" }) {
     <SiteHeader locale={locale} path="/business-card/details" />
     <div className="bc-wrap">
       <section className="bc-hero">
-        <div className="bc-monogram"><Image src="/brand/fatemeh-rostami.webp" alt={fa ? "لوگوی فاطمه رستمی" : "Fatemeh Rostami logo"} width={130} height={124} priority /></div>
+        <div className="bc-monogram"><Image src="/brand/synaptic-web-orbital.webp" alt={fa ? "لوگوی Synaptic Web فاطمه رستمی" : "Fatemeh Rostami’s Synaptic Web logo"} width={130} height={119} priority /></div>
         <div><p className="bc-kicker" dir="ltr">DIGITAL BUSINESS CARD</p>
         <h1>{fa ? "فاطمه رستمی" : "Fatemeh Rostami"}</h1>
         <p className="bc-role">{fa ? "توسعه‌دهنده فول‌استک و متخصص اتوماسیون" : "Full-Stack Developer & Automation Specialist"}</p>
@@ -41,7 +41,7 @@ export default function BusinessCard({ locale }: { locale: "fa" | "en" }) {
       </section>
 
       <section className="bc-print-sheet" dir={fa ? "rtl" : "ltr"}>
-        <div className="bc-print-heading"><Image src="/brand/fatemeh-rostami.webp" alt="" width={54} height={52}/><div><h2>{fa ? "فاطمه رستمی" : "Fatemeh Rostami"}</h2><p>Full-Stack Developer</p></div></div>
+        <div className="bc-print-heading"><Image src="/brand/synaptic-web-orbital.webp" alt="" width={54} height={49}/><div><h2>{fa ? "فاطمه رستمی" : "Fatemeh Rostami"}</h2><p>Full-Stack Developer · Synaptic Web</p></div></div>
         <div className="bc-print-content">
           <div className="bc-print-qr">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/business-card-qr.svg" width="140" height="140" alt="QR"/><span dir="ltr">{url.replace(/^https?:\/\//, "")}</span></div>
         </div>

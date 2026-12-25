@@ -13,17 +13,17 @@ export async function PersonalPage({ locale }: { locale: "fa" | "en" }) {
   const locked = (await listCms(false).catch(() => [])).filter(e => !e.published && e.data.passwordHash && categories.includes(e.category));
   const icons = [NotebookPen, BookOpen, Headphones, Music, Dumbbell, SquarePlay];
   const count = (c: string) => [...entries, ...locked].filter(e => e.category === c).length;
+  const visibleCategories = categories.filter(category => count(category) > 0);
   const num = (n: number) => n.toLocaleString(fa ? "fa-IR" : "en-US");
   return <main className="pf ps" dir={fa ? "rtl" : "ltr"}><SiteHeader locale={locale} path="/personal"/>
     <div className="wrap ps-body">
       <header className="ps-hero">
-        <div className="ps-intro"><h1>{fa ? "اختصاصی" : "My personal space"}</h1>
-          <p>{fa ? "یادداشت‌ها، کتاب‌ها، صداها و روایت‌های روزمره فاطمه رستمی." : "Notes, books, recordings and everyday stories by Fatemeh Rostami."}</p>
-          <nav className="ps-cards">{categories.map((c, i) => { const Icon = icons[i]; return <a key={c} href={"#" + c}><Icon size={24} aria-hidden/><span><b>{labels[i]}</b><small>{num(count(c))} {fa ? "مطلب" : "entries"}</small></span></a>; })}</nav>
+        <div className="ps-intro"><p className="ps-kicker">{fa ? "فضای شخصی · SYNACTIC WEB" : "PERSONAL SPACE · SYNAPTIC WEB"}</p><h1>{fa ? "صفحهٔ شخصی فاطمه رستمی" : "Fatemeh Rostami’s personal space"}</h1>
+          <p>{fa ? "جایی برای کتاب‌ها، یادداشت‌ها و تجربه‌هایی که دوست دارم با شما به اشتراک بگذارم." : "A place for books, notes and moments I choose to share."}</p>
+          {visibleCategories.length > 0 && <nav className="ps-cards" aria-label={fa ? "دسته‌های دارای محتوا" : "Available sections"}>{visibleCategories.map(c => { const i = categories.indexOf(c); const Icon = icons[i]; return <a key={c} href={"#" + c}><Icon size={21} aria-hidden/><span><b>{labels[i]}</b><small>{num(count(c))} {fa ? "مطلب" : "entries"}</small></span></a>; })}</nav>}
         </div>
-        <Image className="ps-art" src="/personal/hero.webp" alt="" width={961} height={941} priority/>
       </header>
-      {categories.map((category, i) => { const Icon = icons[i]; return <section className="ps-section" id={category} key={category}><h2><Icon size={22} aria-hidden/> {labels[i]}</h2><div className="ps-grid">
+      {visibleCategories.map(category => { const i = categories.indexOf(category); const Icon = icons[i]; return <section className="ps-section" id={category} key={category}><h2><Icon size={22} aria-hidden/> {labels[i]}</h2><div className="ps-grid">
         {entries.filter(e => e.category === category).map(e => <article className="admin-box" key={e.id}>
           {e.data.image && <Image src={e.data.image} alt="" width={500} height={280} style={{width:"100%",height:"auto"}}/>}
           <h3>{e.data[locale].title}</h3><p>{e.data[locale].summary}</p>
@@ -35,8 +35,8 @@ export async function PersonalPage({ locale }: { locale: "fa" | "en" }) {
           </div>}
         </article>)}
         {locked.filter(e => e.category === category).map(e => <LockedEntry key={e.id} id={e.id} title={e.data[locale].title} locale={locale}/>)}
-        {!count(category) && <p className="ps-empty">{fa ? "هنوز محتوایی منتشر نشده است." : "No entries published yet."}</p>}
       </div></section>; })}
+      {!visibleCategories.length && <section className="ps-empty-panel"><p>{fa ? "هنوز محتوایی برای نمایش منتشر نشده است." : "There’s no personal content to show yet."}</p></section>}
       <Link href="/admin">{fa ? "پنل مدیریت" : "Manage content"}</Link>
     </div></main>;
 }

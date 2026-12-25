@@ -12,7 +12,7 @@ export default function CardChoices({ locale }: { locale: "fa" | "en" }) {
   ];
   return <main className="bc-choice-page" dir={fa ? "rtl" : "ltr"}>
     <section className="bc-choice-panel">
-      <Image src="/brand/fatemeh-rostami.webp" alt="" width={84} height={80} priority/>
+      <Image src="/brand/synaptic-web-orbital.webp" alt="" width={84} height={77} priority/>
       <p className="bc-kicker" dir="ltr">DIGITAL BUSINESS CARD</p>
       <h1>{fa ? "فاطمه رستمی" : "Fatemeh Rostami"}</h1>
       <p>{fa ? "برای ادامه یک گزینه را انتخاب کنید." : "Choose where you’d like to go."}</p>
