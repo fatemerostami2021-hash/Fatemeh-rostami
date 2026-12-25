@@ -1790,3 +1790,11 @@ html[data-theme="light"] .brand-orbit-symbol { background:#fffaf0; color:#784319
   .topbar-shell>.header-contact-row .header-phone { font-size:10px; }
   .topbar-shell>.header-contact-row .header-socials a { width:30px; height:30px; }
 }
+
+.synaptic-wordmark { display:flex; gap:.24em; direction:ltr; font:900 clamp(16px,1.5vw,22px)/1.2 var(--serif); letter-spacing:.025em; text-shadow:0 1px 0 #0003; }
+.synaptic-wordmark .brand-synaptic { color:#d6a844; }
+.synaptic-wordmark .brand-web { color:#183c30; }
+html[data-theme="dark"] .synaptic-wordmark .brand-web { color:#f4e8c7; }
+html[data-theme="light"] .synaptic-wordmark .brand-synaptic { color:#946315; }
+html[data-theme="light"] .synaptic-wordmark .brand-web { color:#153b2c; }
+.topbar .brand-name span:last-child { font-weight:800; }
