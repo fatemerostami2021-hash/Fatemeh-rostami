@@ -1896,3 +1896,18 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { background:linear-gradi
   .search-dialog>ul { overflow:visible!important; }
   body:has(.search-dialog[open]) { overflow:auto!important; }
 }
+
+/* Keep search result content inside the card at narrow mobile widths. */
+.search-dialog { min-width:0; }
+.search-dialog>ul,.search-dialog li { min-width:0; max-width:100%; }
+.search-dialog li a.result { width:100%; min-width:0; max-width:100%; align-items:flex-start; overflow:hidden; }
+.search-dialog .result span { display:grid; grid-template-columns:minmax(0,1fr); flex:1 1 0%; min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:normal; }
+.search-dialog .result small,.search-dialog .result b,.search-dialog .result em { min-width:0; max-width:100%; overflow-wrap:anywhere; white-space:normal; }
+.search-dialog .result em { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.search-dialog .result img { object-fit:cover; }
+@media(max-width:760px) {
+  .search-dialog { width:calc(100vw - 20px); }
+  .search-dialog .result img { width:64px; max-width:22vw; height:48px; object-fit:cover; }
+  .search-dialog .result b { font-size:14px; line-height:1.55; }
+  .search-dialog .result em { font-size:12px; line-height:1.5; }
+}
