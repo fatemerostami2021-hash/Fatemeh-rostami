@@ -1964,3 +1964,11 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { background:linear-gradi
 .topbar .head-actions .search-btn:hover,.topbar .head-actions .search-btn:focus-visible { background:transparent!important; color:#ffe4a0!important; box-shadow:none!important; outline:0; }
 .topbar .head-actions .search-btn svg { width:20px; height:20px; }
 @media(max-width:380px) { .topbar .head-actions .search-btn { width:32px; height:34px; min-height:34px; } }
+
+/* Keep the descriptor on desktop; reveal it on mobile from the logo tap. */
+@media(min-width:761px) { .topbar .brand-name>span { display:block!important; } }
+@media(max-width:760px) {
+  .topbar .brand-name>span { display:none!important; }
+  .topbar.brand-expanded .brand-name>span { display:block!important; position:absolute; z-index:8; inset-inline-start:10px; top:calc(100% + 4px); max-width:min(280px,calc(100vw - 20px)); padding:8px 12px; border:1px solid #b8913f; border-radius:10px; background:var(--paper); color:var(--ink); font-size:12px; line-height:1.55; box-shadow:0 8px 22px #0004; }
+  .topbar .brand-logo { cursor:pointer; }
+}
