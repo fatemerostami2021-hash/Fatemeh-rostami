@@ -1859,3 +1859,10 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { background:linear-gradi
   .search-dialog .result em { font-size:12px; }
   body:has(.search-dialog[open]) { overflow:hidden; }
 }
+
+/* Search results scroll vertically; category chips wrap instead of scrolling sideways. */
+.search-dialog>.search-chips { display:flex; flex-wrap:wrap; overflow-x:visible; overflow-y:visible; }
+@media(max-width:760px) {
+  .search-dialog>.search-chips { flex-wrap:wrap; max-width:100%; }
+  .search-dialog>ul { overflow-y:auto; overflow-x:hidden; }
+}
