@@ -1148,17 +1148,23 @@ a.site-card { color: #f8e088; text-decoration: none; }
 .site-card .project-card-hit:focus-visible { outline: none; }
 .dashboard-link { display:inline-flex; align-items:center; padding:6px 12px; border:1px solid var(--line); border-radius:12px; font-size:12px; font-weight:700; color:var(--ink); white-space:nowrap; }
 @media(max-width:900px) { .dashboard-link { display:none; } }
-.nav-personal { display:block; }
+.nav-personal,.nav-contact { display:none; }
 .nav-admin { display:none; }
 @media(max-width:900px) {
-  .nav-personal,.nav-admin { display:block; }
+  .nav-personal,.nav-admin,.nav-contact { display:block; }
   .dock .dock-shortcut { display:flex; align-items:center; justify-content:center; gap:4px; padding-inline:5px; min-width:56px; border:1px solid #80663e; white-space:nowrap; font-size:10px; font-weight:700; }
-  .dock .dock-visible-label { display:inline; font-size:11px; }
 }
 @media(max-width:420px) {
   .dock .dock-shortcut { min-width:30px; padding-inline:2px; }
-  .dock .dock-shortcut span,.dock .dock-visible-label { display:none; }
 }
+.dock [data-tooltip] { position:relative; }
+.dock [data-tooltip]::after { content:attr(data-tooltip); position:absolute; inset-block-end:calc(100% + 9px); inset-inline-start:50%; z-index:60; transform:translate(-50%,3px); opacity:0; pointer-events:none; white-space:nowrap; padding:3px 9px; border:1px solid #91431f; border-radius:8px; background:#fffaf1; color:#91431f; box-shadow:0 6px 18px #0003; font-size:11px; font-weight:700; line-height:1.6; transition:opacity .15s ease,transform .15s ease; }
+.dock [data-tooltip]:hover::after,.dock [data-tooltip]:focus-visible::after,.dock [data-tooltip][data-tip-active=true]::after { opacity:1; transform:translate(-50%,0); }
+.dock-consult-icon { position:relative; display:grid; place-items:center; width:22px; height:24px; }
+.dock-consult-icon svg:last-child { position:absolute; inset-block-start:0; inset-inline-end:-3px; stroke-width:2.5; }
+html[data-theme=light] .services-section .side-chips button[aria-pressed=true] { background:#91431f!important; border-color:#91431f!important; color:#fff!important; }
+@media(min-width:1281px) { html[data-theme=light] .contact-link { display:inline-flex; align-items:center; padding:7px 12px; border:1px solid #91431f; border-radius:10px; background:#91431f; color:#fff!important; font-weight:800; } }
+html[data-theme=light] .contact-link span { color:#fff!important; }
 /* Keep navigation and brand readable at every viewport width. */
 .topbar {
   display:flex!important; align-items:center; justify-content:space-between;
