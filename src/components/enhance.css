@@ -8,7 +8,7 @@ html[data-theme=light] .service-icon{border-color:var(--gold);color:var(--rust)}
 html[data-theme=light] .showcase-side,html[data-theme=light] .rail-tile,html[data-theme=light] .tier{border-color:var(--gold)}
 html[data-theme=light] .side-chips button[aria-pressed=true],html[data-theme=light] .search-chips button[aria-pressed=true]{background:var(--rust);color:#fff;border-color:var(--rust)}
 html[data-theme=light] .section-index,html[data-theme=light] .art-grid small{color:var(--rust)}
-html[lang=en] h1,html[lang=en] h2,html[lang=en] .brand-name b{font-family:var(--font-playfair),Georgia,serif;font-weight:700;letter-spacing:.005em}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] .brand-name b{font-family:var(--font-playfair,Georgia),Georgia,serif;font-weight:700;letter-spacing:.005em}
 
 /* A single warm action palette for the light theme. */
 html[data-theme=light] .showcase-side .side-chips button[aria-pressed=true]{

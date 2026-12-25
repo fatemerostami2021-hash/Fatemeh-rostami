@@ -1,14 +1,10 @@
 "use client";
 import { useEffect } from "react";
-import { Playfair_Display } from "next/font/google";
 import "./enhance.css";
-
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-playfair", display: "swap" });
 const below = (el: Element) => el.getBoundingClientRect().top > innerHeight * 0.92 && !el.closest("dialog");
 
 export function EnhanceFX() {
   useEffect(() => {
-    document.documentElement.classList.add(playfair.variable);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let dead = false;
     const cleanups: (() => void)[] = [];

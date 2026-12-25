@@ -10,7 +10,8 @@ export function proxy(request: NextRequest) {
     "font-src 'self' data:",
     "img-src 'self' data: blob:",
     "connect-src 'self'" + (dev ? " ws: wss:" : ""),
-    "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'"
+    "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
+    "trusted-types nextjs nextjs#bundler", "require-trusted-types-for 'script'"
   ].join("; ");
   const headers = new Headers(request.headers);
   headers.set("Content-Security-Policy", policy);
