@@ -1818,3 +1818,8 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { color:#153b2c; }
 html[data-theme="dark"] .mega .mega-cols nav a { color:#f8e088; background:#0d2b21; border-color:#76582a; }
 html[data-theme="dark"] .mega .mega-cols nav a:hover,html[data-theme="dark"] .mega .mega-cols nav a:focus-visible { color:#fff4d4; background:#174333; }
 html[data-theme="dark"] .mega .mega-h { color:#f1bd70; }
+
+.synaptic-wordmark-image { display:block; width:clamp(145px,15vw,230px); height:auto; object-fit:contain; }
+.topbar .brand-name { gap:5px; }
+@media(max-width:760px) { .synaptic-wordmark-image { width:clamp(100px,27vw,150px); } }
+@media(max-width:420px) { .synaptic-wordmark-image { width:clamp(94px,25vw,120px); } }
