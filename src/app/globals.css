@@ -1798,3 +1798,7 @@ html[data-theme="dark"] .synaptic-wordmark .brand-web { color:#f4e8c7; }
 html[data-theme="light"] .synaptic-wordmark .brand-synaptic { color:#946315; }
 html[data-theme="light"] .synaptic-wordmark .brand-web { color:#153b2c; }
 .topbar .brand-name span:last-child { font-weight:800; }
+
+/* Social buttons in the black contact strip use a clean gold face without an outline. */
+.topbar-shell .header-socials a { border:0; box-shadow:none; }
+.topbar-shell .header-socials a:hover,.topbar-shell .header-socials a:focus-visible { box-shadow:0 5px 16px #d2a34455; }
