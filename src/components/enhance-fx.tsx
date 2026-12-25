@@ -17,6 +17,16 @@ export function EnhanceFX() {
       if (dead) return;
       gsap.registerPlugin(ScrollTrigger);
       const ctx = gsap.context(() => {
+        // A quiet 3D GSAP orbit around the Synaptic Web mark.
+        const logo = document.querySelector<HTMLElement>(".topbar .brand-logo");
+        if (logo) {
+          const rings = gsap.utils.toArray<HTMLElement>(".brand-orbit-ring", logo);
+          rings.forEach((ring, index) => {
+            gsap.set(ring, { transformPerspective: 180, rotationX: index === 0 ? 66 : 52, rotationY: index === 0 ? 14 : -22, rotation: index === 0 ? -18 : 42, transformOrigin: "50% 50%" });
+            gsap.to(ring, { rotation: "+=360", duration: index === 0 ? 18 : 24, repeat: -1, ease: "none" });
+          });
+          gsap.to(".brand-orbit-symbol", { scale: 1.16, opacity: 0.72, duration: 1.7, repeat: -1, yoyo: true, stagger: 0.45, ease: "sine.inOut" });
+        }
         // Text reveal on scroll (no DOM mutation, safe for Persian letter joining)
         gsap.utils.toArray<HTMLElement>("main h1:not([data-type]), main h2:not([data-type]):not(.sr-only), .art-lead").filter(below).forEach(el =>
           gsap.fromTo(el, { clipPath: "inset(0 0 100% 0)", y: 28, opacity: 0 }, { clipPath: "inset(0 0 0% 0)", y: 0, opacity: 1, duration: 0.9, ease: "power3.out", onComplete: () => { gsap.set(el, { clearProps: "clipPath" }); }, scrollTrigger: { trigger: el, start: "top 90%", once: true } }));

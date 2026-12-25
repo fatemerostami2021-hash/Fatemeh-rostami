@@ -1725,3 +1725,53 @@ html[data-theme="light"] .ps {
 html[data-theme="light"] .ps {
   background-color:#f5f8f5;
 }
+
+/* Compact gold social links live inside the main header. */
+.header-socials { display:flex; align-items:center; gap:7px; flex:none; direction:ltr; }
+.header-contact-row { display:flex; align-items:center; justify-content:space-between; gap:18px; width:min(100%,1180px); min-height:58px; margin-inline:auto; padding-inline:24px; }
+.header-phone { display:inline-flex; align-items:center; gap:8px; color:#f1d17f; font:700 14px var(--mono); letter-spacing:.015em; white-space:nowrap; transition:color .18s ease; }
+.header-phone:hover,.header-phone:focus-visible { color:#fff0bd; }
+.header-socials a { display:grid; place-items:center; width:38px; height:38px; border:1px solid #9a6b27; border-radius:12px; background:linear-gradient(145deg,#f1d17f 0%,#d1a044 100%); color:#20150a; box-shadow:0 3px 0 #8f611c,0 6px 12px #7f541f24; transition:transform .18s ease,box-shadow .18s ease,filter .18s ease; }
+.header-socials a:hover,.header-socials a:focus-visible { transform:translateY(-2px); filter:saturate(1.12) brightness(1.04); box-shadow:0 5px 0 #8f611c,0 10px 18px #7f541f33; }
+.header-socials a:active { transform:translateY(1px); box-shadow:0 1px 0 #8f611c,0 3px 7px #7f541f26; }
+@media(max-width:760px) {
+  .header-contact-row { min-height:50px; padding-inline:14px; gap:10px; }
+  .header-phone { font-size:clamp(10px,3vw,13px); gap:5px; }
+  .header-phone svg { width:13px; height:13px; }
+  .topbar .head-actions { gap:5px; }
+  .topbar .head-actions>.header-socials { display:flex!important; gap:4px; }
+  .header-socials a { width:32px; height:32px; border-radius:10px; }
+}
+@media(max-width:420px) {
+  .header-contact-row { min-height:46px; padding-inline:10px; }
+  .header-phone { font-size:10px; }
+  .topbar .head-actions { gap:3px; }
+  .header-socials a { width:29px; height:29px; }
+  .topbar .brand-name span { display:none!important; }
+  .topbar .brand-name b { font-size:clamp(11px,3.2vw,14px); }
+}
+
+/* Use the supplied transparent Synaptic globe as a quiet personal-page backdrop. */
+.ps { background:#0d2b21 url('/personal/synaptic-tech-globe.webp') center 170px / min(1120px,94vw) auto no-repeat; }
+html[data-theme="light"] .ps { background-color:#f5f8f5; background-image:linear-gradient(rgba(245,248,245,.76),rgba(245,248,245,.84)),url('/personal/synaptic-tech-globe.webp'); background-position:center,center 150px; background-size:cover,min(1050px,92vw) auto; background-repeat:no-repeat; }
+/* Small 3D orbital details around the Synaptic Web header mark. */
+.topbar .brand-logo { position:relative; isolation:isolate; }
+.topbar .brand-logo img { position:relative; z-index:2; }
+.brand-orbit { position:absolute; z-index:1; inset:0; pointer-events:none; transform-style:preserve-3d; }
+.brand-orbit-ring { position:absolute; display:block; border:1px solid rgba(224,176,109,.72); border-radius:50%; transform-style:preserve-3d; box-shadow:0 0 7px rgba(224,176,109,.18),inset 0 0 6px rgba(224,176,109,.12); }
+.brand-orbit-ring-a { inset:-8px -13px; }
+.brand-orbit-ring-b { inset:-13px -7px; border-color:rgba(248,224,136,.5); }
+.brand-orbit-symbol { position:absolute; top:-7px; left:50%; display:grid; place-items:center; min-width:15px; height:15px; padding:0 2px; border:1px solid #d5aa57; border-radius:50%; background:#0d2b21; color:#f8e088; box-shadow:0 0 9px #e0b06d70; font:700 6px/1 var(--mono); white-space:nowrap; }
+.brand-orbit-ring-b .brand-orbit-symbol { top:auto; bottom:-7px; background:#0d2b21; }
+html[data-theme="light"] .brand-orbit-ring { border-color:rgba(145,105,43,.62); box-shadow:0 0 7px rgba(145,105,43,.14); }
+html[data-theme="light"] .brand-orbit-symbol { background:#fffaf0; color:#784319; border-color:#a97932; }
+@media(max-width:760px) {
+  .brand-orbit-ring-a { inset:-6px -9px; }
+  .brand-orbit-ring-b { inset:-9px -5px; }
+  .brand-orbit-symbol { min-width:12px; height:12px; top:-5px; font-size:5px; }
+  .brand-orbit-ring-b .brand-orbit-symbol { bottom:-5px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .brand-orbit-ring { transform:none!important; }
+  .brand-orbit-symbol { opacity:1!important; }
+}
