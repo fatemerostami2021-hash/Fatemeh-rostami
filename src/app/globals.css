@@ -1775,3 +1775,18 @@ html[data-theme="light"] .brand-orbit-symbol { background:#fffaf0; color:#784319
   .brand-orbit-ring { transform:none!important; }
   .brand-orbit-symbol { opacity:1!important; }
 }
+
+/* Dedicated black contact strip above the primary navigation header. */
+.topbar-shell { position:sticky; top:0; z-index:40; background:#0b0906; }
+.topbar-shell>.header-contact-row { width:min(100%,1180px); min-height:52px; padding-inline:24px; }
+.topbar-shell>.topbar { position:relative; top:auto; z-index:1; }
+@media(max-width:760px) {
+  .topbar-shell>.header-contact-row { min-height:46px; padding-inline:14px; }
+  .topbar-shell>.header-contact-row .header-socials { gap:5px; }
+  .topbar-shell>.header-contact-row .header-socials a { width:32px; height:32px; }
+}
+@media(max-width:420px) {
+  .topbar-shell>.header-contact-row { min-height:42px; padding-inline:10px; }
+  .topbar-shell>.header-contact-row .header-phone { font-size:10px; }
+  .topbar-shell>.header-contact-row .header-socials a { width:30px; height:30px; }
+}
