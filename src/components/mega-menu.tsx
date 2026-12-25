@@ -42,7 +42,7 @@ export function MegaMenu({ locale, open, setOpen, onNavigate }: { locale: "fa" |
         <button type="button" className="mega-close" onClick={close} aria-label={fa ? "بستن فیلتر" : "Close filter"}><X size={18}/></button></div>
       <div className="mega-destinations">
         <Link href={base + "/projects"} onClick={close}>{fa ? "همه پروژه‌ها" : "All projects"}</Link>
-        <Link href={base + "/articles"} onClick={close}>{fa ? "همه مقاله‌ها" : "All articles"}</Link>
+        <Link href={base + "/articles"} onClick={close}>{fa ? "همه مقاله‌ها" : "All articles"}</Link>`n        <Link href={base + "/pricing"} onClick={close}>{fa ? "تعرفه‌ها" : "Pricing"}</Link>
         <Link href={base + "/contact"} onClick={close}>{fa ? "تماس" : "Contact"}</Link>
         <Link href={base + "/business-card"} onClick={close}>{fa ? "کارت ویزیت دیجیتال" : "Digital business card"}</Link>
         <Link href={base + "/personal"} onClick={close}>{fa ? "صفحه اختصاصی من" : "My personal page"}</Link>
