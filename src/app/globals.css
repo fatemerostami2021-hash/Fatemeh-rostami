@@ -1866,3 +1866,12 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { background:linear-gradi
   .search-dialog>.search-chips { flex-wrap:wrap; max-width:100%; }
   .search-dialog>ul { overflow-y:auto; overflow-x:hidden; }
 }
+
+/* Give the dialog a definite viewport height so its results area can scroll. */
+.search-dialog { height:min(88dvh,760px); max-height:min(88dvh,760px); display:flex; flex-direction:column; overflow:hidden; }
+.search-dialog[open] { display:flex; }
+.search-dialog>ul { flex:1 1 auto; min-height:0; max-height:none; overflow-y:auto; overflow-x:hidden; overscroll-behavior-y:contain; touch-action:pan-y; scrollbar-gutter:stable; }
+@media(max-width:760px) {
+  .search-dialog { height:calc(100dvh - 24px); max-height:calc(100dvh - 24px); }
+  .search-dialog>ul { min-height:0; flex:1 1 0%; overflow-y:scroll; overflow-x:hidden; -webkit-overflow-scrolling:touch; }
+}
