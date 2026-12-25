@@ -1802,3 +1802,9 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { color:#153b2c; }
 /* Social buttons in the black contact strip use a clean gold face without an outline. */
 .topbar-shell .header-socials a { border:0; box-shadow:none; }
 .topbar-shell .header-socials a:hover,.topbar-shell .header-socials a:focus-visible { box-shadow:0 5px 16px #d2a34455; }
+
+/* Bare gold social glyphs: no tile, outline, or raised button treatment. */
+.topbar-shell .header-socials a { width:34px; height:38px; padding:0; border:0!important; border-radius:0; background:transparent; color:#e9bd58; box-shadow:none!important; }
+.topbar-shell .header-socials a:hover,.topbar-shell .header-socials a:focus-visible { color:#ffe4a0; background:transparent; transform:translateY(-1px); }
+.topbar-shell .header-socials a:active { transform:none; }
+@media(max-width:760px) { .topbar-shell .header-socials a { width:30px; height:34px; } }
