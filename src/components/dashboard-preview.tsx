@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
-const sections = ["نمای کلی", "پروژه‌ها", "مقاله‌ها", "صفحه اختصاصی", "رسانه‌ها"];
+const sections = ["نمای کلی", "پروژه‌ها", "مقاله‌ها", "اختصاصی", "رسانه‌ها"];
 export function DashboardPreview() {
   const [section, setSection] = useState(0);
   const [registration, setRegistration] = useState(true);

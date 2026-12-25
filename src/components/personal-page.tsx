@@ -17,7 +17,7 @@ export async function PersonalPage({ locale }: { locale: "fa" | "en" }) {
   return <main className="pf ps" dir={fa ? "rtl" : "ltr"}><SiteHeader locale={locale} path="/personal"/>
     <div className="wrap ps-body">
       <header className="ps-hero">
-        <div className="ps-intro"><h1>{fa ? "صفحه اختصاصی من" : "My personal space"}</h1>
+        <div className="ps-intro"><h1>{fa ? "اختصاصی" : "My personal space"}</h1>
           <p>{fa ? "یادداشت‌ها، کتاب‌ها، صداها و روایت‌های روزمره فاطمه رستمی." : "Notes, books, recordings and everyday stories by Fatemeh Rostami."}</p>
           <nav className="ps-cards">{categories.map((c, i) => { const Icon = icons[i]; return <a key={c} href={"#" + c}><Icon size={24} aria-hidden/><span><b>{labels[i]}</b><small>{num(count(c))} {fa ? "مطلب" : "entries"}</small></span></a>; })}</nav>
         </div>

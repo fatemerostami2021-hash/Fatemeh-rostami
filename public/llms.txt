@@ -1,0 +1,36 @@
+# Fatemeh Rostami (فاطمه رستمی)
+> Full-stack web developer and freelancer in Shiraz, Iran. Web design, automation and website optimization (طراحی، اتوماسیون و بهینه‌سازی وبسایت در شیراز). Persian and English.
+
+## Services
+- [Web Development](https://fatemeh-rostami.vercel.app/en/services/web-development): Fast, responsive business and e-commerce websites built with React and Next.js.
+- [App Development](https://fatemeh-rostami.vercel.app/en/services/app-development): Custom web applications and dashboards shaped around your workflow.
+- [AI, Automation & Integration](https://fatemeh-rostami.vercel.app/en/services/ai-automation): Chatbots, n8n automation and API integrations that remove repetitive work.
+- [UX/UI Design](https://fatemeh-rostami.vercel.app/en/services/ux-ui-design): Content structure, user journeys and clear, accessible interfaces.
+- [SEO & GEO](https://fatemeh-rostami.vercel.app/en/services/seo): Technical SEO, structured data and content ready for Google and AI answer engines.
+- [Website Security](https://fatemeh-rostami.vercel.app/en/services/web-security): Security headers, input validation, dependency updates and backups.
+- [Website Optimization](https://fatemeh-rostami.vercel.app/en/services/performance): Speed, Core Web Vitals, images and mobile experience improvements.
+
+## Projects
+- Apple Store (Online store): A bilingual Apple and Samsung store with a video hero slider, cart and articles. https://apple-store-xi-dun.vercel.app
+- Kourosh Kabir Construction (Corporate site): A construction company site with project showcases, video, 360° virtual tours and multiple languages. https://construction-website-eosin.vercel.app
+- Kimia Mart (Online hypermarket): A hypermarket store with search, categories, cart and wishlist. https://market-shop-l4t5.vercel.app
+- Motors USA (Luxury cars): A luxury car sales site with a full-screen hero and search.
+- E-ZONE (Customs & trade platform): A customs and free-zone management platform with a 3D logistics globe and a portal. https://e-zone-app.vercel.app
+- GIA Jewelry (Jewelry): A jewelry and gemstone store with collections and auctions. https://gia-jewelry.vercel.app/fa
+- LUXORA (Beauty tools store): A hair-styling tools store with product categories and accounts. https://luxora-eosin-chi.vercel.app/en
+- Grand Dental Clinic (Dental clinic): A dental clinic site with a before/after hero and booking. https://modern-dental-psi.vercel.app
+- Cardia (Cardiology clinic): A cardiologist site with an animated 3D heart and booking. https://cardiology-vercelapp.vercel.app
+- Kabab Dagh Nan Dagh (Restaurant): An online ordering site for an Iranian restaurant in Doha, in three languages. https://kababdagh.com
+
+## Articles
+- [What affects the cost of a website?](https://fatemeh-rostami.vercel.app/en/articles/website-cost-factors): Price is not just about page count; features, content, languages and timeline matter more.
+- [Where should SEO start?](https://fatemeh-rostami.vercel.app/en/articles/seo-basics): Four baseline steps to be found on Google, without unrealistic promises.
+- [A guide to starting an online store](https://fatemeh-rostami.vercel.app/en/articles/online-store-guide): Category structure, product page and checkout: the three places where a sale is decided.
+- [Restaurant websites: menu and online ordering](https://fatemeh-rostami.vercel.app/en/articles/restaurant-website): What a fast menu, simple ordering and multiple languages change.
+- [Clinic websites: trust and booking](https://fatemeh-rostami.vercel.app/en/articles/clinic-website-trust): How a doctor's site builds trust from the first screen and simplifies booking.
+- [Which repetitive tasks should you automate?](https://fatemeh-rostami.vercel.app/en/articles/business-automation): How to spot repetitive work and automate it with tools like n8n.
+
+## Contact
+- Website: https://fatemeh-rostami.vercel.app
+- Phone / WhatsApp: +98 917 789 2994
+- Pricing: https://fatemeh-rostami.vercel.app/en/pricing
