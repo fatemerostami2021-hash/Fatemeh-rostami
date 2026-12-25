@@ -1950,3 +1950,8 @@ html[data-theme="light"] .synaptic-wordmark .brand-web { background:linear-gradi
   .topbar .burger { width:30px; }
   .topbar .search-btn { width:34px; height:34px; min-height:34px; }
 }
+
+/* Requested header-only cleanup: wordmark alone, borderless search button. */
+.topbar .brand-name>span { display:none!important; }
+.topbar .search-btn { border:0!important; outline:0; box-shadow:none!important; }
+.topbar .search-btn:focus-visible { outline:2px solid #ffe4a0; outline-offset:2px; }
