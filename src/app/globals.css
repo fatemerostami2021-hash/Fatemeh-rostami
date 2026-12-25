@@ -1823,3 +1823,12 @@ html[data-theme="dark"] .mega .mega-h { color:#f1bd70; }
 .topbar .brand-name { gap:5px; }
 @media(max-width:760px) { .synaptic-wordmark-image { width:clamp(100px,27vw,150px); } }
 @media(max-width:420px) { .synaptic-wordmark-image { width:clamp(94px,25vw,120px); } }
+
+/* Render the wordmark as live text with the glossy gold and emerald finish. */
+.synaptic-wordmark { display:flex; align-items:baseline; gap:.2em; direction:ltr; white-space:nowrap; font-family:var(--serif); font-size:clamp(17px,1.55vw,24px); font-weight:900; font-style:italic; letter-spacing:.015em; line-height:1.12; }
+.synaptic-wordmark .brand-synaptic { color:#f4cf77; background:linear-gradient(180deg,#fff4bd 0%,#f0c550 26%,#aa6c16 58%,#ffe9a0 78%,#b4771d 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 1px 0 #6e4513) drop-shadow(0 0 5px #d69e3f55); }
+.synaptic-wordmark .brand-web { color:#55e2ad; background:linear-gradient(180deg,#b7ffe1 0%,#49dba5 38%,#087c59 72%,#a0ffe0 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 1px 0 #073f30) drop-shadow(0 0 5px #19b77c66); }
+html[data-theme="light"] .synaptic-wordmark .brand-synaptic { background:linear-gradient(180deg,#a66d12,#f0c550 42%,#81500c 78%,#d9a52f); -webkit-background-clip:text; background-clip:text; }
+html[data-theme="light"] .synaptic-wordmark .brand-web { background:linear-gradient(180deg,#087653,#29b981 45%,#07573f 82%,#26a879); -webkit-background-clip:text; background-clip:text; }
+@media(max-width:760px) { .synaptic-wordmark { font-size:clamp(14px,3.7vw,19px); } }
+@media(max-width:420px) { .synaptic-wordmark { font-size:clamp(13px,3.5vw,16px); } }
