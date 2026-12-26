@@ -43,7 +43,7 @@ export function Portfolio({ locale }: Props) {
     <SiteHeader locale={locale} />
     <section className="hero wrap" id="home"><div className="hero-copy"><p className="eyebrow"><i />{t.eyebrow}</p><h1>{t.title}</h1><p className="intro">{t.intro}</p><div className="hero-links"><a className="button" href={locale==="fa"?"/projects":"/en/projects"}><span>{t.seeWork}</span><b>↙</b></a><a className="quiet-link" href={locale==="fa"?"/contact":"/en/contact"}>{t.startProject} <b>↗</b></a></div></div><div className="hero-art" aria-label="Abstract web development illustration">
       <HeroMotion/>
-      <div className="portrait-frame"><Image src="/brand/fatemeh-workspace-wide.webp" alt={locale === "fa" ? "فاطمه رستمی، طراح و توسعه‌دهنده وب" : "Fatemeh Rostami, web designer and developer"} fill priority fetchPriority="high" sizes="(max-width: 760px) 96vw, (max-width: 1180px) 52vw, 620px" /></div>
+      <div className="portrait-frame"><Image src="/brand/fatemeh-workspace-wide.webp" alt={locale === "fa" ? "فاطمه رستمی، طراح و توسعه‌دهنده وب" : "Fatemeh Rostami, web designer and developer"} fill priority fetchPriority="high" quality={65} sizes="(max-width: 760px) 96vw, (max-width: 1180px) 52vw, 620px" /></div>
 
     </div><div className="hero-foot"><span>{t.scroll}</span><span className="mono">29.5918° N &nbsp; 52.5837° E</span></div></section>
     <section className="work-section" id="work"><div className="wrap"><div className="section-heading"><span className="section-index">{locale === "fa" ? "پروژه‌ها" : "SELECTED WORK"}</span><h2 data-type><Words text={locale === "fa" ? "مشاهده پروژه‌ها" : "View projects"}/></h2></div><Showcase locale={locale} compact/></div></section>
