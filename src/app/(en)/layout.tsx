@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   applicationName: "Fatemeh Rostami Portfolio",
   creator: "Fatemeh Rostami",
   alternates: { canonical: "/en", languages: { "fa-IR": "/", en: "/en", "x-default": "/" } },
-  openGraph: { images: [{ url: "/brand/social-preview.jpg", alt: "Fatemeh Rostami portfolio" }], type: "website", locale: "en_US", alternateLocale: ["fa_IR"], siteName: "Fatemeh Rostami", title: "Fatemeh Rostami | Web design, automation & optimization in Shiraz", description: "Web design and development for growing businesses in Shiraz, Iran and beyond.", url: "/en" },
-  twitter: { images: ["/brand/social-preview.jpg"], card: "summary_large_image", title: "Fatemeh Rostami | Web design, automation & optimization in Shiraz", description: "E-commerce, corporate and interactive web experiences." },
+  openGraph: { images: [{ url: "/brand/synaptic-share.jpg", alt: "Fatemeh Rostami portfolio" }], type: "website", locale: "en_US", alternateLocale: ["fa_IR"], siteName: "Synaptic Web", title: "Fatemeh Rostami | Web design, automation & optimization in Shiraz", description: "Web design and development for growing businesses in Shiraz, Iran and beyond.", url: "/en" },
+  twitter: { images: ["/brand/synaptic-share.jpg"], card: "summary_large_image", title: "Fatemeh Rostami | Web design, automation & optimization in Shiraz", description: "E-commerce, corporate and interactive web experiences." },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
 export const viewport: Viewport = { themeColor: "#0D2B21", width: "device-width", initialScale: 1 };

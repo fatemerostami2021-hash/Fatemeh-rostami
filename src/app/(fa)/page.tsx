@@ -4,7 +4,7 @@ import { Portfolio } from "@/components/portfolio";
 
 export const metadata: Metadata = withSeo({
   title: "فاطمه رستمی | طراحی سایت اختصاصی در شیراز و توسعه وب",
-  description: "فاطمه رستمی، طراح و توسعه‌دهنده وب در شیراز؛ طراحی سایت اختصاصی، فروشگاه اینترنتی، وب‌اپلیکیشن و اتوماسیون برای کسب‌وکارها.",
+  description: "Synaptic Web؛ سئو، اتوماسیون و هوشمندسازی، طراحی سایت، ساخت ربات تلگرام، ویدیو تبلیغاتی و لوگو در شیراز با فاطمه رستمی.",
   alternates: { canonical: "/", languages: { "fa-IR": "/", en: "/en", "x-default": "/" } },
 }, "fa", "/");
 
