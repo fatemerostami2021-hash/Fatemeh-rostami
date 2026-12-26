@@ -55,7 +55,7 @@ return [{ json: { text: post.text.trim(), source: post.source ?? "" } }];`
     code: ""
   }
   ,{
-    id: "portfolio-seo", category: "seo", image: "portfolio-audit-20261221",
+    id: "portfolio-seo", category: "seo", image: "portfolio-audit-20261226-c",
     fa: { name: "سئوی سایت فاطمه رستمی", kind: "سئو · نمونه‌کار شخصی", desc: "پایش سئو، متادیتا و عملکرد موبایل سایت شخصی با گزارش‌های مرحله‌ای.", steps: [] },
     en: { name: "Fatemeh Rostami Portfolio SEO", kind: "SEO · Portfolio", desc: "A staged review of portfolio SEO, metadata and mobile performance.", steps: [] },
     code: ""

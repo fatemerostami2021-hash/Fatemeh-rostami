@@ -2080,3 +2080,6 @@ html[data-theme="light"] .topbar .brand-wrap .brand-name > b.synaptic-wordmark >
 html[data-theme="light"] .topbar .brand-wrap .brand-name > b.synaptic-wordmark > .brand-web { color: #066a4a !important; -webkit-text-fill-color: #066a4a !important; }
 @media (min-width: 761px) { html body .topbar .brand-wrap .brand-name > b.synaptic-wordmark { font-size: clamp(22px,1.7vw,30px) !important; } }
 html body .topbar .brand-wrap .brand-name > b.synaptic-wordmark > span { font-size: 1em !important; line-height: 1.15; }
+
+/* A closed dialog must stay hidden: earlier display rules were showing it under the projects grid */
+dialog.search-dialog:not([open]) { display: none !important; }

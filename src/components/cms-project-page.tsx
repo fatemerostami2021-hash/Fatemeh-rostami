@@ -15,7 +15,7 @@ export async function CmsProjectPage({ locale, slug }: { locale: "fa" | "en"; sl
   const entry = (await getPublicContent()).entries.find(e => e.type === "project" && e.slug === slug);
   if (!entry) notFound();
   const fa = locale === "fa", base = fa ? "" : "/en", data = entry.data, t = data[locale];
-  const reportImage = "/work/cases/portfolio-audit-20261223.webp";
+  const reportImage = "/work/cases/portfolio-audit-20261223-clean.webp";
   const stages = slug === "portfolio-seo" && !data.stages.some(s => s.image === reportImage || s.images?.includes(reportImage))
     ? [...data.stages, {
       fa: "گزارش ۲۳ دسامبر", en: "December 23 report",
