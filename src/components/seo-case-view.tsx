@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
+import { SeoScoreboard } from "./seo-scoreboard";
 import { StageExperience } from "./stage-experience";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Layers3, X, ZoomIn } from "lucide-react";
 import { seoCases, type SeoCaseId } from "@/lib/seo-cases";
@@ -34,6 +35,7 @@ export function SeoCaseView({ locale, id }: { locale: "fa" | "en"; id: SeoCaseId
         <a href={data.url} target="_blank" rel="noopener noreferrer">{fa ? "بازدید وب‌سایت" : "Visit website"} <ArrowUpRight size={17}/></a>
       </div>
     </div>
+    {id === "portfolio-site" && <SeoScoreboard locale={locale} onOpen={openImage}/>}
     <div id="seo-process" className="seo-process">
       <h2>{fa ? "مسیر بهینه‌سازی" : "Optimization process"}</h2>
       <p>{fa ? "هر مرحله را انتخاب کنید. برای دیدن جزئیات گزارش، روی تصویر یا دکمه بزرگ‌نمایی بزنید." : "Choose a stage. Select an image or its zoom button to inspect the report."}</p>

@@ -1,0 +1,15 @@
+.scoreboard{margin:36px 0}
+.score-summary,.score-grid{list-style:none;margin:18px 0;padding:0;display:grid;gap:14px}
+.score-summary{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.score-summary li{display:grid;gap:4px;text-align:center;border:1px solid #b8913f;border-radius:14px;padding:12px}
+.score-summary b{font-size:22px}
+.score-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.score-grid button{width:100%;display:grid;gap:10px;padding:14px;border:1px solid #b8913f;border-radius:16px;background:var(--paper);color:var(--ink);font:inherit;text-align:start;cursor:zoom-in}
+.score-grid button:hover,.score-grid button:focus-visible{outline:2px solid #e0b06d}
+.score-grid img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:10px}
+.score-top,.score-metrics>span{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.score-top strong{font-size:40px;line-height:1}
+.score-metrics{display:grid;gap:4px}
+.score-metrics>span>span{margin-inline-end:auto}
+.scoreboard .up{color:#1f9d67;font-weight:800}
+.scoreboard .down{color:#d0552f;font-weight:800}
