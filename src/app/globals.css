@@ -2083,3 +2083,12 @@ html body .topbar .brand-wrap .brand-name > b.synaptic-wordmark > span { font-si
 
 /* A closed dialog must stay hidden: earlier display rules were showing it under the projects grid */
 dialog.search-dialog:not([open]) { display: none !important; }
+
+/* Website screenshot on SEO cards and case pages */
+.case-site{display:grid;gap:4px;text-align:center;padding-bottom:8px}
+.case-grid .case-card .case-site img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover!important;object-position:top}
+.case-site bdi{font-weight:900;font-size:14px}
+.case-site>span{font-size:12px}
+.seo-site-shot{position:relative;z-index:1;margin:0 0 22px;max-width:900px}
+.seo-site-shot img{width:100%;height:auto;border-radius:14px;border:2px solid #e8bf75}
+.seo-site-shot figcaption{margin-top:8px;font-weight:800}

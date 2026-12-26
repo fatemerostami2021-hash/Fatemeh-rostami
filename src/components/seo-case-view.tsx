@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import { SeoScoreboard, hasScoreboard } from "./seo-scoreboard";
 import { StageExperience } from "./stage-experience";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Layers3, X, ZoomIn } from "lucide-react";
+import { seoSites } from "@/lib/seo-sites";
 import { seoCases, type SeoCaseId } from "@/lib/seo-cases";
 
 export function SeoCaseView({ locale, id }: { locale: "fa" | "en"; id: SeoCaseId }) {
@@ -30,6 +31,10 @@ export function SeoCaseView({ locale, id }: { locale: "fa" | "en"; id: SeoCaseId
       <div className="seo-case-kicker"><Layers3 size={18}/> {fa ? "مطالعه موردی سئو" : "SEO case study"}</div>
       <h1>{data.name[locale]}</h1>
       <p>{data.intro[locale]}</p>
+      <figure className="seo-site-shot">
+        <Image src={seoSites[id].image} alt={(fa ? "صفحه اصلی وب‌سایت " : "Home page of ") + seoSites[id].domain} width={1200} height={620} sizes="(max-width:900px) 90vw, 900px" priority/>
+        <figcaption>{fa ? "وب‌سایت این مطالعه موردی:" : "Website in this case study:"} <bdi dir="ltr">{seoSites[id].domain}</bdi></figcaption>
+      </figure>
       <div className="seo-hero-actions">
         <a href="#seo-process">{fa ? "مشاهده مراحل" : "Explore the process"} ↓</a>
         <a href={data.url} target="_blank" rel="noopener noreferrer">{fa ? "بازدید وب‌سایت" : "Visit website"} <ArrowUpRight size={17}/></a>
