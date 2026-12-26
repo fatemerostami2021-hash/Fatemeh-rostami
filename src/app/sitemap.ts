@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/articles", "/en/articles", "/contact", "/en/contact",
     ...publicArticles(content).flatMap(p => ["/articles/" + p.slug, "/en/articles/" + p.slug]),
     ...content.entries.filter(e => e.type === "project").flatMap(e => [cmsHref(e, "fa"), cmsHref(e, "en")]),
-    ...Object.keys(seoCases).filter(slug => !overridden.has(slug === "kabab-dagh" ? "kabab-seo" : slug === "portfolio-site" ? "portfolio-seo" : "apple-seo"))
+    ...Object.keys(seoCases).filter(slug => !overridden.has(slug === "kabab-dagh" ? "kabab-seo" : slug === "portfolio-site" ? "portfolio-seo" : slug === "luxora-store" ? "luxora-seo" : "apple-seo"))
       .flatMap(slug => ["/projects/seo/" + slug, "/en/projects/seo/" + slug]),
     ...caseStudies.filter(c => c.category === "automation" && !overridden.has(c.id))
       .flatMap(c => ["/projects/automation/" + c.id, "/en/projects/automation/" + c.id]),

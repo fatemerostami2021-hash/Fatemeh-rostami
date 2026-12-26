@@ -66,5 +66,11 @@ return [{ json: { text: post.text.trim(), source: post.source ?? "" } }];`
     en: { name: "Apple Store SEO case study", kind: "SEO · Storefront", desc: "A review of product page SEO, images, metadata and storefront performance.", steps: [] },
     code: ""
   }
+  ,{
+    id: "luxora-seo", category: "seo", image: "luxora-audit-20261226-b",
+    fa: { name: "سئوی فروشگاه LUXORA", kind: "سئو · فروشگاه", desc: "بهبود سرعت، پایداری چیدمان، امنیت و متادیتای فروشگاه آرایشی LUXORA.", steps: [] },
+    en: { name: "LUXORA Store SEO", kind: "SEO · Storefront", desc: "Speed, layout stability, security and metadata work on the LUXORA cosmetics store.", steps: [] },
+    code: ""
+  }
 ] as const;
 

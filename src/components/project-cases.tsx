@@ -8,7 +8,7 @@ export function ProjectCases({ locale, category, excluded = [] }: { locale: "fa"
   const items = caseStudies.filter(c => !excluded.includes(c.id) && (category === "all" || category === c.category));
   return <ul className="showcase-grid case-grid">{items.map(c => {
     const href = c.category === "seo"
-      ? base + "/projects/seo/" + (c.id === "kabab-seo" ? "kabab-dagh" : c.id === "portfolio-seo" ? "portfolio-site" : "apple-store")
+      ? base + "/projects/seo/" + (c.id === "kabab-seo" ? "kabab-dagh" : c.id === "portfolio-seo" ? "portfolio-site" : c.id === "luxora-seo" ? "luxora-store" : "apple-store")
       : base + "/projects/automation/" + c.id;
     return <li key={c.id}><Link className="site-card case-card" href={href}>
       <div className="card-info"><small>{c[locale].kind}</small><p className="card-description">{c[locale].desc}</p></div>

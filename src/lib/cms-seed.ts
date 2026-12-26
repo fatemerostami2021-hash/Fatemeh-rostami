@@ -30,7 +30,7 @@ export function seedEntries(): Seed[] {
       stages: c.fa.steps.map((step, i) => ({ fa: step, en: c.en.steps[i] ?? "", faText: "", enText: "", image: "" }))
     }
   }));
-  for (const [slug, c] of [["portfolio-seo", seoCases["portfolio-site"]], ["kabab-seo", seoCases["kabab-dagh"]], ["apple-seo", seoCases["apple-store"]]] as const) {
+  for (const [slug, c] of [["portfolio-seo", seoCases["portfolio-site"]], ["kabab-seo", seoCases["kabab-dagh"]], ["apple-seo", seoCases["apple-store"]], ["luxora-seo", seoCases["luxora-store"]]] as const) {
     const current = cases.find(x => x.slug === slug);
     const data = { ...emptyCmsData(), image: "/work/cases/" + Object.keys(c.evidence)[0] + ".webp", url: c.url,
       fa: { title: c.name.fa, summary: c.intro.fa, sections: [] },

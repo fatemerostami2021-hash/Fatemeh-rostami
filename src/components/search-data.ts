@@ -19,7 +19,7 @@ export function buildItems(locale: "fa" | "en", content: PublicContent): Item[] 
     ...projects,
     ...sites.filter(s => !excluded.has(s.id)).map(s => ({ kind: "project" as const, projectCategory: "website", href: s.url ?? base + "/projects?category=website", ext: !!s.url, title: s[locale].name, text: s[locale].desc, img: "/work/" + s.id + ".webp", keys: s.fa.name + " " + s.en.name })),
     ...caseStudies.filter(c => !excluded.has(c.id)).map(c => ({ kind: "project" as const, projectCategory: c.category,
-      href: c.category === "seo" ? base + "/projects/seo/" + (c.id === "kabab-seo" ? "kabab-dagh" : c.id === "portfolio-seo" ? "portfolio-site" : "apple-store") : base + "/projects/automation/" + c.id,
+      href: c.category === "seo" ? base + "/projects/seo/" + (c.id === "kabab-seo" ? "kabab-dagh" : c.id === "portfolio-seo" ? "portfolio-site" : c.id === "luxora-seo" ? "luxora-store" : "apple-store") : base + "/projects/automation/" + c.id,
       title: c[locale].name, text: c[locale].desc, img: "/work/cases/" + c.image + ".webp", keys: c.fa.name + " " + c.en.name + " " + c.category })),
     ...publicArticles(content).map(p => ({ kind: "article" as const, href: base + "/articles/" + p.slug, title: p[locale].title, text: p[locale].body[0], keys: p.fa.title + " " + p.en.title })),
     { kind: "page", href: base + "/about", title: fa ? "درباره من" : "About", text: fa ? "تجربه و رویکرد کاری" : "Experience and approach", keys: "about درباره" },

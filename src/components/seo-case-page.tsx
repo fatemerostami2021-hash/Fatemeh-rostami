@@ -16,7 +16,7 @@ export function caseMetadata(locale: "fa" | "en", slug: string) {
 export async function SeoCasePage({ locale, slug }: { locale: "fa" | "en"; slug: string }) {
   if (!isSeoCaseId(slug)) notFound();
   const content = await getPublicContent();
-  const original = slug === "kabab-dagh" ? "kabab-seo" : slug === "portfolio-site" ? "portfolio-seo" : "apple-seo";
+  const original = slug === "kabab-dagh" ? "kabab-seo" : slug === "portfolio-site" ? "portfolio-seo" : slug === "luxora-store" ? "luxora-seo" : "apple-seo";
   if (content.hidden.some(e => e.type === "project" && e.slug === original)) notFound();
   if (content.entries.some(e => e.type === "project" && e.slug === original))
     redirect((locale === "fa" ? "" : "/en") + "/projects/" + original);
