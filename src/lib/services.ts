@@ -88,7 +88,7 @@ export const services = [
   }
  }
 ] as const;
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.synapticweb.ir";
+export const SITE_URL = "https://www.synapticweb.ir";
 export const PHONE = "+989177892994";
 export const PHONE_LABEL = "+98 917 789 2994";
 export const serviceCats: Record<string, "build" | "design" | "growth"> = { "web-development": "build", "app-development": "build", "ai-automation": "build", "ux-ui-design": "design", seo: "growth", performance: "growth", "web-security": "growth", "ecommerce-development": "build" };

@@ -7,7 +7,7 @@ import { publicArticles } from "@/lib/public-articles";
 import { cmsHref } from "@/lib/cms-types";
 
 export const dynamic = "force-dynamic";
-const base = process.env.NEXT_PUBLIC_SITE_URL || "https://www.synapticweb.ir";
+const base = "https://www.synapticweb.ir";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const content = await getPublicContent();
   const overridden = new Set([...content.entries.filter(e => e.type === "project"), ...content.hidden.filter(e => e.type === "project")].map(e => e.slug));

@@ -2092,3 +2092,33 @@ dialog.search-dialog:not([open]) { display: none !important; }
 .seo-site-shot{position:relative;z-index:1;margin:0 0 22px;max-width:900px}
 .seo-site-shot img{width:100%;height:auto;border-radius:14px;border:2px solid #e8bf75}
 .seo-site-shot figcaption{margin-top:8px;font-weight:800}
+
+/* Compact hero, one-line projects heading, chip filters */
+.work-section h2.two-tone{white-space:nowrap;font-size:clamp(28px,7.5vw,56px);margin:0}
+.work-section h2.two-tone em{font-style:normal;color:#c8741f}
+.compact-project-filters .side-chips{display:flex;flex-wrap:wrap;gap:8px}
+.filter-empty{text-align:center;padding:24px 12px;font-weight:700}
+.filter-empty a{display:inline-block;margin-inline-start:8px;color:#c8741f;text-decoration:underline}
+.about-extra{padding:32px 20px;text-align:center}
+.about-extra ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.about-extra li{border:1px solid #b8913f;border-radius:999px;padding:8px 16px;font-weight:700}
+.about-intro p+p{margin-top:12px}
+@media (max-width:760px){
+  html body .pf .hero{display:flex!important;flex-direction:column;align-items:stretch;gap:14px;min-height:0!important;padding-top:16px!important;padding-bottom:24px!important}
+  html body .pf .hero .hero-copy{display:contents}
+  html body .pf .hero h1{order:1!important;font-size:clamp(18px,6vw,34px)!important;line-height:1.7!important;text-align:center;margin:0!important}
+  html body .pf .hero h1>span{display:block;white-space:nowrap}
+  html body .pf .hero>:not(.hero-copy){order:2!important;margin-block:0!important}
+  html body .pf .hero .eyebrow{order:3!important;margin:0!important}
+  html body .pf .hero .hero-links{order:4!important;margin:0!important;justify-content:center}
+  html body .pf .hero .hero-foot{order:5!important}
+  html body .pf .work-section{padding-top:28px!important}
+  html body .pf .work-section .section-heading{margin-bottom:14px!important;min-height:0!important}
+  html body .pf .compact-project-filters{padding:10px!important;margin-bottom:12px!important}
+  html body .pf .compact-project-filters .side-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  html body .pf .compact-project-filters .side-chips button{flex:0 0 auto;white-space:nowrap}
+}
+@media (max-width:760px){
+  html body main section#home.hero>.hero-copy{display:contents!important}
+  html body main section#home.hero>.hero-art{order:2!important;width:100%}
+}
