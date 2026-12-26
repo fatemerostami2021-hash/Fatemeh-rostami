@@ -1,7 +1,7 @@
 export const seoCases = {
   "portfolio-site": {
     name: { fa: "سئوی سایت فاطمه رستمی", en: "Fatemeh Rostami Portfolio SEO" },
-    url: "https://fatemeh-rostami.vercel.app",
+    url: "https://www.synapticweb.ir",
     intro: { fa: "مطالعه موردی بهینه‌سازی همین سایت شخصی با ثبت گزارش‌های موبایل، بررسی متادیتا، داده ساختاریافته و برنامه پایش مرحله‌ای.", en: "An ongoing case study of this portfolio, with mobile reports, metadata, structured data and a staged monitoring plan." },
     stages: [
       { title: { fa: "ثبت وضعیت اولیه", en: "Record the baseline" }, text: { fa: "گزارش Greadme در ۱۶ دسامبر امتیاز کل ۸۰، متادیتا ۸۰ و داده ساختاریافته ۷۴ را ثبت کرده است. گزارش را برای جزئیات باز کنید.", en: "The December 16 Greadme report recorded 80 overall, 80 for metadata and 74 for structured data. Open the report for details." }, images: ["portfolio-audit-20261216-clean"] },

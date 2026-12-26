@@ -10,7 +10,7 @@ import "../globals.css";
 
 const headingFont = localFont({ src: "../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2", weight: "200 900", display: "swap", variable: "--font-heading", adjustFontFallback: "Times New Roman" });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://fatemeh-rostami.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.synapticweb.ir";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Fatemeh Rostami | Web design, automation & optimization in Shiraz",

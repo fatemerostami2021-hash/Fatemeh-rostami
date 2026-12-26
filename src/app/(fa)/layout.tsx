@@ -10,7 +10,7 @@ import "../globals.css";
 
 const persianFont = localFont({ src: "../../../node_modules/@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2", weight: "100 900", display: "swap", variable: "--font-persian", adjustFontFallback: "Arial" });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://fatemeh-rostami.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.synapticweb.ir";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "فاطمه رستمی | طراحی، اتوماسیون و بهینه‌سازی وبسایت در شیراز", template: "%s | فاطمه رستمی" },
