@@ -1,13 +1,13 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import Link from "next/link";
 
-const items = [["سئو", "SEO"], ["اتوماسیون و هوشمندسازی", "Automation & AI"], ["طراحی سایت", "Web design"], ["ربات تلگرام", "Telegram bots"], ["ویدیو تبلیغاتی", "Promo videos"], ["ساخت لوگو", "Logo design"]];
+const items = [["سئو", "SEO", "/services/seo"], ["اتوماسیون و هوشمندسازی", "Automation & AI", "/services/ai-automation"], ["طراحی سایت", "Web design", "/services/web-development"], ["ربات تلگرام", "Telegram bots", "/services/ai-automation"], ["ویدیو تبلیغاتی", "Promo videos", "/contact"], ["ساخت لوگو", "Logo design", "/contact"]];
 
 // A 3D "synaptic web": service nodes linked to a core, with signals travelling between them.
 export function SynapseScene({ locale }: { locale: "fa" | "en" }) {
   const box = useRef<HTMLDivElement>(null);
   const selected = useRef(-1);
-  const [active, setActive] = useState(-1);
   const fa = locale === "fa";
 
   useEffect(() => {
@@ -36,6 +36,20 @@ export function SynapseScene({ locale }: { locale: "fa" | "en" }) {
       const pulses = nodes.map(() => { const d = ball(0.07, 0xffffff); web.add(d); return d; });
       const size = () => { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.z = w < h * 1.2 ? 8.6 : 7.2; camera.updateProjectionMatrix(); };
       size();
+      // Darker colours on the light theme so the web stays visible without a backdrop.
+      const paint = () => {
+        const light = document.documentElement.dataset.theme === "light";
+        web.traverse((o) => {
+          const m = (o as InstanceType<typeof THREE.Mesh>).material as InstanceType<typeof THREE.MeshBasicMaterial> | undefined;
+          if (!m) return;
+          m.userData.base ??= m.color.getHex();
+          m.userData.alpha ??= m.opacity;
+          const c = m.userData.base as number;
+          m.color.setHex(!light ? c : c === 0xf0bd52 ? 0xa87412 : c === 0xffffff ? 0x0d2b21 : 0x17704f);
+          if (m.transparent) m.opacity = light ? Math.min(1, m.userData.alpha * 1.9) : m.userData.alpha;
+        });
+      };
+      paint();
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       let frame = 0, visible = true, drag = 0, lastX: number | null = null;
       const draw = (t: number) => {
@@ -47,12 +61,14 @@ export function SynapseScene({ locale }: { locale: "fa" | "en" }) {
       const loop = (t: number) => { draw(t); if (visible && !still) frame = requestAnimationFrame(loop); };
       const seen = new IntersectionObserver(([e]) => { visible = e.isIntersecting; cancelAnimationFrame(frame); if (visible) frame = requestAnimationFrame(loop); });
       seen.observe(host);
+      const theme = new MutationObserver(() => { paint(); draw(performance.now()); });
+      theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
       const down = (e: PointerEvent) => { lastX = e.clientX; };
       const move = (e: PointerEvent) => { if (lastX === null) return; drag += (e.clientX - lastX) * 0.008; lastX = e.clientX; if (still) draw(performance.now()); };
       const up = () => { lastX = null; };
       host.addEventListener("pointerdown", down); window.addEventListener("pointermove", move); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up); window.addEventListener("resize", size);
       stop = () => {
-        cancelAnimationFrame(frame); seen.disconnect();
+        cancelAnimationFrame(frame); seen.disconnect(); theme.disconnect();
         host.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); window.removeEventListener("resize", size);
         scene.traverse((o) => { const m = o as InstanceType<typeof THREE.Mesh>; m.geometry?.dispose(); (m.material as InstanceType<typeof THREE.Material> | undefined)?.dispose(); });
         renderer.dispose(); renderer.domElement.remove();
@@ -64,10 +80,9 @@ export function SynapseScene({ locale }: { locale: "fa" | "en" }) {
     return () => { cancelled = true; near.disconnect(); stop(); };
   }, []);
 
-  return <section className="ab-web">
-    <h2>{fa ? "یک شبکه‌ی متصل برای کسب‌وکار شما" : "One connected web for your business"}</h2>
-    <p>{fa ? "مثل سیناپس‌ها، خدمات ما به هم وصل‌اند. برای چرخاندن بکشید و یک خدمت را انتخاب کنید." : "Like synapses, our services connect. Drag to rotate and pick a service."}</p>
+  const pick = (i: number) => () => { selected.current = i; };
+  return <div className="ab-web">
     <div ref={box} className="ab-canvas" role="img" aria-label={fa ? "شبکه سه‌بعدی خدمات Synaptic Web" : "3D network of Synaptic Web services"} />
-    <ul>{items.map((x, i) => <li key={x[1]}><button type="button" aria-pressed={active === i} onClick={() => { const next = active === i ? -1 : i; selected.current = next; setActive(next); }}>{x[fa ? 0 : 1]}</button></li>)}</ul>
-  </section>;
+    <ul>{items.map((x, i) => <li key={x[1]}><Link href={(fa ? "" : "/en") + x[2]} onPointerEnter={pick(i)} onPointerLeave={pick(-1)} onFocus={pick(i)} onBlur={pick(-1)}>{x[fa ? 0 : 1]}</Link></li>)}</ul>
+  </div>;
 }
