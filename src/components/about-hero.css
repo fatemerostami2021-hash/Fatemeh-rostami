@@ -1,0 +1,24 @@
+.ab-hero,.ab-web{max-width:1180px;margin:20px auto;padding:28px 20px;border-radius:28px;background:radial-gradient(circle at 20% 10%,#17503a,#0b2219 70%);color:#fff;border:1px solid #b8913f}
+.ab-hero{display:grid;grid-template-columns:1fr 1.15fr;grid-template-areas:"head photo" "text photo";gap:18px 28px;align-items:center}
+.ab-head{grid-area:head;align-self:end}.ab-photo{grid-area:photo}.ab-text{grid-area:text;align-self:start}
+html body .ab-hero h1{margin:0;display:grid;gap:10px;line-height:1.5}
+.ab-brand{font-family:Arial,Helvetica,sans-serif;font-size:clamp(32px,4.6vw,58px);font-weight:900;font-style:italic;color:#f0bd52;white-space:nowrap}.ab-brand b{color:#4fdca4}
+html body .ab-hero h1 span{font-size:clamp(19px,2.2vw,28px);color:#fff}
+.ab-photo{margin:0}.ab-photo img{display:block;width:100%;height:auto;border-radius:22px;border:2px solid #e8bf75}
+.ab-text p{margin:0 0 16px;color:#e8efe9}.ab-text div{display:flex;flex-wrap:wrap;gap:12px}
+.ab-text a{padding:11px 18px;border-radius:12px;border:1px solid #e8bf75;color:#fff;font-weight:800;text-decoration:none}.ab-text a.ab-go{background:#f0bd52;color:#10251b}
+.ab-web{text-align:center}.ab-web h2{margin:0;color:#f0bd52;font-size:clamp(21px,3vw,34px)}.ab-web p{color:#e8efe9;margin:8px 0}
+.ab-canvas{height:min(440px,90vw);cursor:grab;touch-action:pan-y}.ab-canvas canvas{width:100%;height:100%;display:block}
+.ab-web ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ab-web button{font:inherit;font-weight:700;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #b8913f;background:transparent;color:#fff;cursor:pointer}
+.ab-web button[aria-pressed=true]{background:#f0bd52;color:#10251b}
+@media (max-width:760px){
+  .ab-hero,.ab-web{margin:12px 10px;padding:18px 14px;border-radius:20px}
+  .ab-hero{grid-template-columns:1fr;grid-template-areas:"head" "photo" "text";text-align:center}
+  .ab-text div{justify-content:center}
+  html body .about-page .about-services>div{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  html body .about-page .about-services article{min-height:0!important;padding:10px!important}
+  html body .about-page .about-services article img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+  html body .about-page .about-services h3{font-size:13px!important;line-height:1.7!important}
+  html body .about-page .about-intro{padding:28px 16px!important;text-align:center}
+}
