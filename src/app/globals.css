@@ -2106,8 +2106,9 @@ dialog.search-dialog:not([open]) { display: none !important; }
 @media (max-width:760px){
   html body .pf .hero{display:flex!important;flex-direction:column;align-items:stretch;gap:14px;min-height:0!important;padding-top:16px!important;padding-bottom:24px!important}
   html body .pf .hero .hero-copy{display:contents}
-  html body .pf .hero h1{order:1!important;font-size:clamp(18px,6vw,34px)!important;line-height:1.7!important;text-align:center;margin:0!important}
-  html body .pf .hero h1>span{display:block;white-space:nowrap}
+  html body .pf .hero h1{order:1!important;font-size:calc(clamp(18px,6vw,34px) * var(--fit,1))!important;line-height:1.7!important;text-align:center;margin:0!important}
+  html body .pf .hero h1>span{display:block}
+  html body .pf .hero h1.fit>span{white-space:nowrap}
   html body .pf .hero>:not(.hero-copy){order:2!important;margin-block:0!important}
   html body .pf .hero .eyebrow{order:3!important;margin:0!important}
   html body .pf .hero .hero-links{order:4!important;margin:0!important;justify-content:center}

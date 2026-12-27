@@ -1,3 +1,4 @@
+import { HeadlineFit } from "@/components/headline-fit";
 import { RoyalClock } from "@/components/royal-clock";
 import { HeroMotion } from "@/components/hero-motion";
 import Image from "next/image";
@@ -47,7 +48,7 @@ export function Portfolio({ locale }: Props) {
 
     </div><div className="hero-foot"><span>{t.scroll}</span><span className="mono">29.5918° N &nbsp; 52.5837° E</span></div></section>
     <section className="work-section" id="work"><div className="wrap"><div className="section-heading"><h2 className="two-tone">{locale === "fa" ? <>مشاهده <em>پروژه‌ها</em></> : <>View <em>projects</em></>}</h2></div><Showcase locale={locale} compact/></div></section>
-    <WebConnection />
+    <HeadlineFit /><WebConnection />
     <section className="services-section" id="services"><ScrollFX /><div className="wrap"><div className="services-heading"><span className="section-index">{locale === "fa" ? "خدمات" : "SERVICES"}</span><h2 data-type><Words text={t.servicesTitle}/></h2><p>{t.servicesIntro}</p></div><ServiceFilter locale={locale}/></div></section>
     <section className="section skills" id="skills"><div className="section-heading"><span className="section-index">{locale === "fa" ? "مهارت‌ها" : "SKILLS & TOOLS"}</span><h2 data-type><Words text={t.skillsTitle}/></h2></div><div className="skills-content"><p>{t.skillsIntro}</p><DeferredSkills locale={locale} fallback={<div className="skills-fallback"><ul>{skillLinks.map(tool => <li key={tool.name}><a href={tool.url} target="_blank" rel="noopener noreferrer">{tool.name} ↗</a></li>)}</ul></div>}/></div></section>
     <footer className="footer wrap"><a className="brand-logo footer-logo" href={locale === "fa" ? "/" : "/en"} aria-label="Synaptic Web by Fatemeh Rostami"><Image src="/brand/synaptic-web-orbital.webp" alt="Synaptic Web orbital FR logo" width={120} height={110}/></a><span>{t.footer}</span><div className="socials"><a href={locale==="fa"?"/projects":"/en/projects"}>{locale==="fa"?"پروژه‌ها":"Projects"} ↗</a><a href={locale==="fa"?"/pricing":"/en/pricing"}>{locale==="fa"?"تعرفه‌ها":"Pricing"} ↗</a><a href="https://github.com/fatemerostami2021-hash" target="_blank" rel="noopener noreferrer">{locale==="fa"?"پروفایل گیت‌هاب فاطمه رستمی":"Fatemeh Rostami on GitHub"} ↗</a><a href="mailto:fatimarostami963369@gmail.com">Email ↗</a></div><span className="mono">© {new Date().getFullYear()} FATEMEH ROSTAMI</span><div className="clock-footer"><RoyalClock locale={locale}/></div></footer>

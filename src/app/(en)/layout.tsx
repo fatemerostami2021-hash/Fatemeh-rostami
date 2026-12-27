@@ -1,3 +1,4 @@
+import { PwaInstall } from "@/components/pwa-install";
 import { NewYearProvider } from "@/components/new-year";
 import { headers } from "next/headers";
 import "@fontsource-variable/vazirmatn";
@@ -18,14 +19,14 @@ export const metadata: Metadata = {
   applicationName: "Fatemeh Rostami Portfolio",
   creator: "Fatemeh Rostami",
   alternates: { canonical: "/en", languages: { "fa-IR": "/", en: "/en", "x-default": "/" } },
-  openGraph: { images: [{ url: "/brand/synaptic-share.jpg", alt: "Fatemeh Rostami portfolio" }], type: "website", locale: "en_US", alternateLocale: ["fa_IR"], siteName: "Synaptic Web", title: "Fatemeh Rostami | Web design, automation & optimization in Shiraz", description: "Web design and development for growing businesses in Shiraz, Iran and beyond.", url: "/en" },
-  twitter: { images: ["/brand/synaptic-share.jpg"], card: "summary_large_image", title: "Fatemeh Rostami | Web design, automation & optimization in Shiraz", description: "E-commerce, corporate and interactive web experiences." },
+  openGraph: { images: [{ url: "/brand/synaptic-share-v2.jpg", alt: "Synaptic Web" }], type: "website", locale: "en_US", alternateLocale: ["fa_IR"], siteName: "Synaptic Web", title: "Fatemeh Rostami | Web design, automation & optimization in Shiraz", description: "Web design and development for growing businesses in Shiraz, Iran and beyond.", url: "/en" },
+  twitter: { images: ["/brand/synaptic-share-v2.jpg"], card: "summary_large_image", title: "Fatemeh Rostami | Web design, automation & optimization in Shiraz", description: "E-commerce, corporate and interactive web experiences." },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
 export const viewport: Viewport = { themeColor: "#0D2B21", width: "device-width", initialScale: 1 };
 export default async function EnglishLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const nonce = (await headers()).get("x-csp-nonce") ?? undefined;
-  return <html lang="en" dir="ltr" className={headingFont.variable} suppressHydrationWarning><body><script nonce={nonce} dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}` }} /><NewYearProvider>{children}</NewYearProvider></body></html>;
+  return <html lang="en" dir="ltr" className={headingFont.variable} suppressHydrationWarning><body><script nonce={nonce} dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}` }} /><NewYearProvider>{children}</NewYearProvider><PwaInstall locale="en" /></body></html>;
 }
 
 
