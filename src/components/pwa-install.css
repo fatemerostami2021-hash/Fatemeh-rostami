@@ -1,5 +1,9 @@
-.pwa-card{position:fixed;inset-inline:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));margin-inline:auto;max-width:430px;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #b8913f;border-radius:16px;background:#0d2a1f;color:#fff;box-shadow:0 10px 30px rgb(0 0 0 / .35)}
-.pwa-card p{margin:0;flex:1;display:grid;font-size:13px;line-height:1.7}.pwa-card b{color:#f0bd52}
-.pwa-card button{font:inherit;cursor:pointer;border:0;min-width:40px;min-height:40px;border-radius:10px}
-.pwa-card .pwa-go{background:#f0bd52;color:#10251b;font-weight:800;padding:0 16px}.pwa-card .pwa-x{background:transparent;color:#fff;font-size:22px}
-html body .pwa-card p, html body .pwa-card p *{font-size:13px!important;line-height:1.7!important}
+/* Install card: icon, text and close on one row; the button gets its own full row, so it fits any phone. */
+html body .pwa-card{position:fixed;left:8px;right:8px;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:400px;z-index:60;box-sizing:border-box;display:grid;grid-template-columns:40px minmax(0,1fr) 36px;align-items:center;gap:8px;padding:10px;border:1px solid #b8913f;border-radius:16px;background:#0d2a1f;color:#fff;box-shadow:0 10px 30px rgb(0 0 0 / .35)}
+html body .pwa-card img{width:40px;height:40px;grid-column:1;grid-row:1}
+html body .pwa-card p{grid-column:2;grid-row:1;margin:0;display:grid;min-width:0;font-size:13px;line-height:1.6;text-align:start}
+html body .pwa-card p b{color:#f0bd52;font-size:14px;white-space:nowrap}
+html body .pwa-card p span{font-size:12px;color:#fff}
+html body .pwa-card button{font:inherit;font-size:14px;line-height:1;cursor:pointer;border:0;margin:0;min-width:0;min-height:36px;height:36px;border-radius:10px;box-shadow:none;transform:none}
+html body .pwa-card .pwa-x{grid-column:3;grid-row:1;width:36px;padding:0;background:transparent;color:#fff;font-size:22px}
+html body .pwa-card .pwa-go{grid-column:1 / -1;grid-row:2;width:100%;background:#f0bd52;color:#10251b;font-weight:800}
