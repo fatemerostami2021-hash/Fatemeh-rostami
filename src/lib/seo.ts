@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/services";
 
-export function withSeo(meta: Metadata, locale: "fa" | "en", path: string, image = "/brand/synaptic-share-v2.jpg"): Metadata {
+export function withSeo(meta: Metadata, locale: "fa" | "en", path: string, image = "/brand/synaptic-share-v3.jpg"): Metadata {
   const fa = path === "/" ? "/" : path;
   const en = path === "/" ? "/en" : "/en" + path;
   const canonical = locale === "fa" ? fa : en;

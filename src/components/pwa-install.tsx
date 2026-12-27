@@ -25,7 +25,7 @@ export function PwaInstall({ locale }: { locale: "fa" | "en" }) {
     <img src="/icons/icon-192.png" alt="" width={44} height={44} />
     <p><b>Synaptic Web</b><span>{mode === "ios"
       ? (fa ? "برای نصب: دکمه Share و سپس Add to Home Screen" : "To install: tap Share, then Add to Home Screen")
-      : (fa ? "سایت را مثل اپلیکیشن نصب کنید" : "Install this site as an app")}</span></p>
+      : (fa ? "نصب اپلیکیشن" : "Install our app")}</span></p>
     {mode === "button" && <button type="button" className="pwa-go" onClick={install}>{fa ? "نصب" : "Install"}</button>}
     <button type="button" className="pwa-x" onClick={close} aria-label={fa ? "بستن" : "Close"}>×</button>
   </aside>;
