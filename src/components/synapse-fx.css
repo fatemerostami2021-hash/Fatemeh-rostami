@@ -1,0 +1,13 @@
+.syn-burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000}
+.ny-back{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:14px;background:rgb(5 20 14 / .82);animation:ny-fade .3s both}
+.ny-card{width:min(440px,100%);max-height:100%;overflow:auto;box-sizing:border-box;text-align:center;padding:22px 16px;border-radius:26px;border:1px solid #e8bf75;background:radial-gradient(circle at 50% 0,#1b5c43,#0b2219 72%);color:#fff;box-shadow:0 0 60px rgb(240 189 82 / .35);animation:syn-pop .7s cubic-bezier(.2,1.5,.4,1) both}
+.ny-card img{border-radius:50%}
+html body .ny-card .ny-title{margin:8px 0 0;font-size:26px;font-weight:900;color:#f0bd52}
+html body .ny-card .ny-brand{margin:0;font:italic 900 24px Arial,sans-serif;color:#f0bd52}.ny-brand b{color:#4fdca4}
+.ny-card ul{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body .ny-card li{margin:0;padding:6px;border:1px solid #b8913f;border-radius:12px;font-size:13px;font-weight:700;line-height:1.8;animation:syn-pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.ny-card button{font:inherit;font-weight:800;border:0;border-radius:999px;min-height:42px;padding:0 26px;background:#f0bd52;color:#10251b;cursor:pointer}
+/* Pop-in for the menus and popups that already exist. */
+#mega-panel,dialog[open].site-modal,dialog[open].search-dialog{animation:syn-pop .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes syn-pop{from{opacity:0;scale:.6}}@keyframes ny-fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ny-back,.ny-card,.ny-card li,#mega-panel,dialog[open].site-modal,dialog[open].search-dialog{animation:none}}
