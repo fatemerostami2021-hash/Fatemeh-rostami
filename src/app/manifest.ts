@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    id: "/", name: "Synaptic Web | سیناپتیک وب", short_name: "Synaptic Web",
+    id: "/", name: "Synaptic", short_name: "Synaptic",
     description: "سئو، اتوماسیون، طراحی سایت، ربات تلگرام، ویدیو تبلیغاتی و لوگو",
     start_url: "/", scope: "/", display: "standalone", lang: "fa", dir: "rtl",
     background_color: "#0d2a1f", theme_color: "#0d2a1f",
