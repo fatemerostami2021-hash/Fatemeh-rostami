@@ -21,8 +21,8 @@ export default function AboutPage({ locale = "fa" }: { locale?: "fa" | "en" }) {
   return <main className="about-page" dir={isFa ? "rtl" : "ltr"}>
     <SiteHeader locale={locale} isAbout />
     <section className="ab-hero">
-      <div className="ab-head"><h1><bdi className="ab-brand" dir="ltr">SYNAPTIC <b>WEB</b></bdi><span>{isFa ? "راهکارهای دیجیتال برای رشد کسب‌وکارها" : "Digital solutions for business growth"}</span></h1></div>
-      <figure className="ab-photo"><Image src="/brand/fatemeh-workspace-wide.webp" alt={isFa ? "فاطمه رستمی، بنیان‌گذار Synaptic Web، در فضای کار" : "Fatemeh Rostami of Synaptic Web at work"} width={1200} height={675} priority sizes="(max-width:900px) 94vw, 620px"/></figure>
+      <figure className="ab-photo"><Image src="/brand/about-synaptic.webp" alt={isFa ? "درباره ما، Synaptic Web: توسعه، طراحی، انیمیشن سه‌بعدی و نوآوری" : "About Synaptic Web: development, design, 3D animation and innovation"} width={1600} height={900} priority sizes="(max-width:1180px) 96vw, 1140px"/></figure>
+      <div className="ab-head"><h1><bdi dir="ltr">Synaptic Web</bdi> · {isFa ? "راهکارهای دیجیتال برای رشد کسب‌وکارها" : "Digital solutions for business growth"}</h1></div>
       <div className="ab-text"><p>{isFa ? "فاطمه رستمی · طراح و توسعه‌دهنده وب در شیراز" : "Fatemeh Rostami · web developer in Shiraz"}</p><div><a className="ab-go" href="#services">{isFa ? "خدمات ما" : "Our services"}</a><a href="#contact">{isFa ? "گفت‌وگو درباره پروژه" : "Discuss your project"}</a></div></div>
     </section>
     <SynapseScene locale={locale} />
