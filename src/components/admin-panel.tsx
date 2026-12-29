@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Plus, Upload, Trash2, Save, LogOut } from "lucide-react";
+import { CHUNK, MAX_MEDIA, mediaTypes } from "@/lib/media";
+import { EditorTools } from "./editor-tools";
 import { AdminStats } from "./admin-stats";
 import { services } from "@/lib/services";
 import { articleCategories, projectCategories, emptyCmsData, cmsHref, type CmsData, type CmsEntry, type CmsLocale } from "@/lib/cms-types";
@@ -63,11 +65,29 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
   }
   async function uploadRecording(file: File) {
     await action(async () => {
-      const form = new FormData(); form.set("file", file);
-      const response = await fetch("/api/admin/recordings", { method: "POST", body: form });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "بارگذاری ناموفق بود.");
-      changeData(d => ({ ...d, url: result.url + "?kind=" + (file.type.startsWith("video/") ? "video" : "audio") }));
+      const ext = file.name.split(".").pop()?.toLowerCase() || "";
+      const type = file.type || ({ mp3: "audio/mpeg", m4a: "audio/mp4", aac: "audio/aac", ogg: "audio/ogg", wav: "audio/wav", mp4: "video/mp4" } as Record<string, string>)[ext] || "";
+      if (!mediaTypes.includes(type)) throw new Error("این فرمت پشتیبانی نمی‌شود.");
+      if (file.size > MAX_MEDIA) throw new Error("حداکثر حجم ۶۰ مگابایت است.");
+      const total = Math.ceil(file.size / CHUNK), ids: string[] = new Array(total);
+      let next = 0, done = 0;
+      const send = async (i: number) => {
+        for (let attempt = 1; ; attempt++) {
+          try {
+            const form = new FormData(); form.set("part", file.slice(i * CHUNK, (i + 1) * CHUNK), "part");
+            const response = await fetch("/api/admin/recordings", { method: "POST", body: form });
+            if (!response.ok) throw new Error("part");
+            ids[i] = (await response.json()).id; return;
+          } catch {
+            if (attempt >= 4) throw new Error("اینترنت قطع شد. دوباره تلاش کنید.");
+            await new Promise(r => setTimeout(r, attempt * 1500));
+          }
+        }
+      };
+      setStatus("در حال بارگذاری: ۰٪");
+      await Promise.all([0, 1, 2].map(async () => { while (next < total) { await send(next++); setStatus(`در حال بارگذاری: ${Math.round((++done / total) * 100)}٪`); } }));
+      const result = await request("/api/admin/recordings", "POST", { type, size: file.size, ids });
+      changeData(d => ({ ...d, url: result.url + "?kind=" + (type.startsWith("video/") ? "video" : "audio") }));
       setStatus("رسانه بارگذاری شد. محتوا را ذخیره کنید.");
     });
   }
@@ -94,7 +114,7 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
       <button disabled={busy}>ورود</button></form><p role="status">{status}</p>
   </div>;
   const translation = draft?.data[lang];
-  function updateTranslation(field: "title" | "summary", value: string) {
+  function updateTranslation(field: "title" | "summary" | "keywords", value: string) {
     changeData(d => ({ ...d, [lang]: { ...d[lang], [field]: value } }));
   }
   function updateSection(index: number, field: "heading" | "body", value: string) {
@@ -121,7 +141,7 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
         <label>نشانی انگلیسی<input dir="ltr" required readOnly={!!draft.id} pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={150} value={draft.slug} onChange={e => setDraft({ ...draft, slug: e.target.value })}/></label>
         <label>نشانی وب‌سایت (اختیاری)<input dir="ltr" type="text" value={draft.data.url} onChange={e => changeData(d => ({ ...d, url: e.target.value }))}/></label>
       </div>
-      {draft.type === "article" && draft.category.startsWith("personal-") && <label className="admin-upload"><Upload size={16}/> بارگذاری ویس، آهنگ یا ویدیو (تا ۴ مگابایت)
+      {draft.type === "article" && draft.category.startsWith("personal-") && <label className="admin-upload"><Upload size={16}/> بارگذاری ویس، آهنگ یا ویدیو (تا ۶۰ مگابایت)
         <input type="file" accept="audio/*,video/mp4,video/webm,video/quicktime" disabled={busy} onChange={e => { const f = e.target.files?.[0]; if (f) void uploadRecording(f); e.target.value = ""; }}/></label>}
       <div className="admin-toolbar"><h3>تصویر اصلی</h3>{uploader("cover")}</div>
       {draft.data.image && <Image className="admin-preview" src={draft.data.image} alt="پیش‌نمایش" width={240} height={140} unoptimized/>}
@@ -129,10 +149,11 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
       <div dir={lang === "fa" ? "rtl" : "ltr"} className="admin-fields">
         <label>{lang === "fa" ? "عنوان" : "Title"}<input required={lang === "fa" || !draft.category.startsWith("personal-")} value={translation.title} onChange={e => updateTranslation("title", e.target.value)}/></label>
         <label>{lang === "fa" ? "خلاصه" : "Summary"}<textarea required={lang === "fa" || !draft.category.startsWith("personal-")} rows={3} value={translation.summary} onChange={e => updateTranslation("summary", e.target.value)}/></label>
+        <label>{lang === "fa" ? "کلمات کلیدی (با ویرگول جدا کنید)" : "Keywords (comma separated)"}<input maxLength={400} value={translation.keywords || ""} onChange={e => updateTranslation("keywords", e.target.value)}/></label>
         <h3>{lang === "fa" ? "بخش‌های متن" : "Text sections"}</h3>
         {translation.sections.map((section, i) => <div className="admin-box" key={i}>
           <label>{lang === "fa" ? "تیتر" : "Heading"}<input value={section.heading} onChange={e => updateSection(i, "heading", e.target.value)}/></label>
-          <label>{lang === "fa" ? "متن" : "Text"}<textarea rows={5} value={section.body} onChange={e => updateSection(i, "body", e.target.value)}/></label>
+          <EditorTools lang={lang} value={section.body} onChange={v => updateSection(i, "body", v)}/>
           <button type="button" onClick={() => changeData(d => ({ ...d, [lang]: { ...d[lang], sections: d[lang].sections.filter((_, n) => n !== i) } }))}>−</button>
         </div>)}
         <button type="button" onClick={() => changeData(d => ({ ...d, [lang]: { ...d[lang], sections: [...d[lang].sections, { heading: "", body: "" }] } }))}><Plus size={16}/> {lang === "fa" ? "افزودن بخش" : "Add section"}</button>

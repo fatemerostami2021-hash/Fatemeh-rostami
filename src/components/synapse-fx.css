@@ -11,3 +11,12 @@ html body .ny-card li{margin:0;padding:6px;border:1px solid #b8913f;border-radiu
 #mega-panel,dialog[open].site-modal,dialog[open].search-dialog{animation:syn-pop .45s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes syn-pop{from{opacity:0;scale:.6}}@keyframes ny-fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.ny-back,.ny-card,.ny-card li,#mega-panel,dialog[open].site-modal,dialog[open].search-dialog{animation:none}}
+
+/* Light, full-screen 2027 greeting that continues the phone's own light launch screen. */
+html body .ny-back{padding:0;background:radial-gradient(circle at 50% 30%,#fff 0,#fbf6ea 60%,#f3e6c4 100%)}
+html body .ny-back .ny-card{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;border-radius:0;box-shadow:none;background:transparent;color:#12301f}
+html body .ny-card .ny-title{color:#9a6510;font-size:clamp(30px,8vw,56px)}
+html body .ny-card .ny-brand{color:#8a5a0c;font-size:clamp(28px,7vw,48px)}html body .ny-card .ny-brand b{color:#066a4a}
+.ny-card ul{width:min(420px,100%)}
+html body .ny-card li{background:#fff;border-color:#e3c681;box-shadow:0 4px 14px rgb(154 101 16 / .14)}
+.ny-card button{flex:none}

@@ -1,3 +1,5 @@
+import { RichText } from "./rich-text";
+import { When } from "./when";
 import { NotebookPen, BookOpen, Headphones, Music, Dumbbell, SquarePlay } from "lucide-react";
 import Link from "next/link";
 import { SiteHeader } from "./site-header";
@@ -45,9 +47,10 @@ export async function PersonalPage({ locale }: { locale: "fa" | "en" }) {
             {categoryEntries.map(entry => <article className="admin-box" key={entry.id}>
               {entry.data.image && <Image src={entry.data.image} alt="" width={500} height={280} style={{ width: "100%", height: "auto" }} />}
               <h3>{entry.data[locale].title}</h3>
+              <When iso={entry.data.publishedAt || entry.updatedAt} locale={locale} />
               <p>{entry.data[locale].summary}</p>
               {entry.data[locale].sections.map((section, sectionIndex) => <div key={sectionIndex}>
-                <h4>{section.heading}</h4><p>{section.body}</p>
+                <h4>{section.heading}</h4><RichText text={section.body} />
               </div>)}
               {entry.data.url && <div>
                 {entry.data.url.includes("kind=video") ? <video controls preload="metadata" src={entry.data.url} style={{ width: "100%" }} /> :

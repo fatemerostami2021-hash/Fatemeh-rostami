@@ -47,6 +47,9 @@ async function save(request: Request, update: boolean) {
       if (existing.slug !== value.slug || existing.type !== value.type)
         return NextResponse.json({ error: "نوع و نشانی محتوای موجود قابل تغییر نیست." }, { status: 409 });
     }
+    // The server sets the time itself; editing keeps the first one.
+    const before = update ? (await db.select({ data: cmsEntries.data, at: cmsEntries.updatedAt }).from(cmsEntries).where(eq(cmsEntries.id, id!)).limit(1))[0] : undefined;
+    value.data.publishedAt = before ? before.data.publishedAt || before.at.toISOString() : new Date().toISOString();
     const [row] = update
       ? await db.update(cmsEntries).set({ ...value, updatedAt: new Date() }).where(eq(cmsEntries.id, id!)).returning()
       : await db.insert(cmsEntries).values(value).returning();

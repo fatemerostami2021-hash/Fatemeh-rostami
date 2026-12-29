@@ -1,0 +1,4 @@
+.rich-text p{white-space:pre-line}.rich-text mark{background:#ffe27a;color:#1b1b1b;padding:0 4px;border-radius:4px}.rich-text a{text-decoration:underline}.rich-text ul{padding-inline-start:22px}
+.admin-fields{display:grid;gap:14px}.admin-fields label{display:grid;gap:6px;width:100%}.admin-fields input,.admin-fields textarea{width:100%;box-sizing:border-box}.admin-fields textarea{min-height:120px;line-height:2}
+.editor-tools{display:grid;gap:8px}.editor-bar{display:flex;flex-wrap:wrap;gap:6px}.editor-preview{border:1px dashed #b8913f;border-radius:10px;padding:8px 14px}
+.when{display:block;font-size:13px;opacity:.75}.art-keys{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.art-keys li{border:1px solid #b8913f;border-radius:999px;padding:2px 12px;font-size:13px}
