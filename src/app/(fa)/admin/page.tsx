@@ -6,7 +6,7 @@ import { getDb } from "@/lib/db";
 import { contactRequests } from "@/db/schema";
 import { AdminPanel } from "@/components/admin-panel";
 
-export const metadata: Metadata = { title: "پنل مدیریت", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "پنل مدیریت", robots: { index: false, follow: false }, alternates: {} };
 export const dynamic = "force-dynamic";
 export default async function AdminPage() {
   const authenticated = await isAdmin();
