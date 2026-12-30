@@ -1,0 +1,23 @@
+/* Light, checked background and a one-column layout on phones. */
+html body main.admin-shell{--paper:#fff;--ink:#13281d;--line:#dcc58d;--muted:#5d6b62;color:#13281d!important;background:#fbf8f0 linear-gradient(#e9dfc6 1px,transparent 1px) 0 0/26px 26px!important;background-image:linear-gradient(#ece3cd 1px,transparent 1px),linear-gradient(90deg,#ece3cd 1px,transparent 1px)!important}
+html body .admin-shell :is(h1,h2,h3){color:#8a5a0c!important}
+html body .admin-shell :is(label,p,span,small,b,li,a,time){color:#13281d}
+html body .admin-shell :is(.admin-editor,.admin-side,.admin-box,.admin-list li,.admin-stats div){background:#fff!important;border-color:#dcc58d!important}
+html body .admin-shell :is(input:not([type=checkbox]),textarea,select){background:#fff!important;color:#13281d!important;border:1.5px solid #cdb575!important;font-size:16px;max-width:100%;box-sizing:border-box}
+html body .admin-shell :is(button,.admin-upload,.editor-bar label){background:#fff;color:#13281d;border:1.5px solid #cdb575;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:6px 14px;cursor:pointer;font-weight:700}
+html body .admin-shell :is(button[aria-pressed=true],button[type=submit]),html body .admin-shell button[type=submit] *{background:#f0bd52;color:#10251b}
+html body .admin-shell button[type=submit]{position:static;width:100%;min-height:52px;font-size:18px}
+.admin-shell .admin-main{min-width:0;scroll-margin-top:12px}
+@media (max-width:760px){
+  html body main.admin-shell{padding:10px!important;padding-bottom:110px!important}
+  html body .admin-shell .admin-layout{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  html body .admin-shell .admin-side{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .admin-shell :is(.admin-editor,.admin-box){padding:10px}
+  html body .admin-shell :is(.admin-editor,.admin-editor *){min-width:0}
+  html body .admin-shell .admin-fields{grid-template-columns:minmax(0,1fr)}
+  html body .admin-shell .admin-upload{flex-wrap:wrap;max-width:100%}
+  html body .admin-shell .admin-upload input{max-width:100%}
+}
+html body:has(main.admin-shell){background:#fbf8f0!important}
+html body main.admin-shell::before,html body main.admin-shell::after{display:none!important}
+html body .admin-shell .admin-container{background:transparent!important}

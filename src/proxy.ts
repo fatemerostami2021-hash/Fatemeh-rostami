@@ -11,7 +11,7 @@ export function proxy(request: NextRequest) {
     "img-src 'self' data: blob:",
     "connect-src 'self'" + (dev ? " ws: wss:" : ""),
     "trusted-types nextjs nextjs#bundler default", "require-trusted-types-for 'script'",
-    "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
+    "frame-src https://www.youtube-nocookie.com", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
   ].join("; ");
   const headers = new Headers(request.headers);
   headers.set("Content-Security-Policy", policy);

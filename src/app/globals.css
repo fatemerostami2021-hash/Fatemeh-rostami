@@ -2123,3 +2123,5 @@ dialog.search-dialog:not([open]) { display: none !important; }
   html body main section#home.hero>.hero-copy{display:contents!important}
   html body main section#home.hero>.hero-art{order:2!important;width:100%}
 }
+@media (max-width:760px){html body .site-card{min-height:0!important;height:auto!important}}
+@media (max-width:760px){html body .site-card.case-card .card-info{flex:0 0 auto!important;height:auto!important;min-height:0!important}html body .site-card.case-card{align-self:start}}

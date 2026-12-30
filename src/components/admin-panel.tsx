@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Plus, Upload, Trash2, Save, LogOut } from "lucide-react";
 import { CHUNK, MAX_MEDIA, mediaTypes } from "@/lib/media";
+import "./admin-light.css";
 import { EditorTools } from "./editor-tools";
 import { AdminStats } from "./admin-stats";
 import { services } from "@/lib/services";
@@ -95,13 +96,19 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
     const personal = view.startsWith("personal-");
     const next = fresh(view === "project" ? "project" : "article");
     if (personal) Object.assign(next, { category: view, slug: view.slice(9) + "-" + Date.now() });
+    if (next.type === "article" && !personal) for (const l of ["fa", "en"] as const) next.data[l] = { ...next.data[l], sections: [{ heading: "", body: "" }] };
     setDraft(next); setLang("fa"); setLock("");
   }
   async function save(e: FormEvent) {
     e.preventDefault(); if (!draft) return;
     await action(async () => {
       const { fa, en } = draft.data;
-      const body = draft.category.startsWith("personal-") ? { ...draft, data: { ...draft.data, en: { title: en.title || fa.title, summary: en.summary || fa.summary, sections: en.sections.length ? en.sections : fa.sections } } } : draft;
+      // English, summary and address may be left empty; they are filled from the Persian text.
+      const faSummary = fa.summary.trim() || fa.sections.map(s => s.body).join(" ").replace(/!\[[^\]]*\]\([^)]*\)|@\[video\]\([^)]*\)|\]\([^)]*\)|[=*#\[]/g, "").trim().slice(0, 200);
+      const enEmpty = !en.sections.some(s => s.body.trim());
+      const body = { ...draft, slug: draft.slug.trim() || "post-" + Date.now(), data: { ...draft.data,
+        fa: { ...fa, summary: faSummary },
+        en: { ...en, title: en.title || fa.title, summary: en.summary || faSummary, sections: enEmpty ? fa.sections : en.sections } } };
       await request("/api/admin/entries" + (draft.id ? "?id=" + draft.id : ""), draft.id ? "PUT" : "POST", { ...body, password: draft.category.startsWith("personal-") ? lock : "" });
       setLock("");
       await refresh(); setDraft(null); setStatus("محتوا ذخیره شد.");
@@ -129,7 +136,7 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
     <header className="admin-head"><div><Link href="/">← بازگشت به سایت</Link><h1>پنل مدیریت محتوا</h1></div>
       <button type="button" disabled={busy} onClick={() => void action(async () => { await request("/api/admin/session", "DELETE"); router.refresh(); })}><LogOut size={17}/> خروج</button></header>
     <p role="status" aria-live="polite">{status}</p>
-    <div className="admin-layout"><nav className="admin-side" aria-label="بخش‌های داشبورد">{views.map(([key, label]) => <button type="button" key={key} aria-pressed={view === key} onClick={() => { setView(key); setDraft(null); setQuery(""); }}><span>{label}</span><small>{(key === "inbox" ? messages.length : key === "services" ? services.length : entries.filter(e => inView(e, key)).length).toLocaleString("fa-IR")}</small></button>)}
+    <div className="admin-layout"><nav className="admin-side" aria-label="بخش‌های داشبورد">{views.map(([key, label]) => <button type="button" key={key} aria-pressed={view === key} onClick={() => { setView(key); setDraft(null); setQuery(""); setTimeout(() => document.querySelector(".admin-main")?.scrollIntoView({ behavior: "smooth" }), 60); }}><span>{label}</span><small>{(key === "inbox" ? messages.length : key === "services" ? services.length : entries.filter(e => inView(e, key)).length).toLocaleString("fa-IR")}</small></button>)}
       <Link href="/personal">صفحه شخصی من ↗</Link></nav><section className="admin-main">
     {!draft && view === "home" && <AdminStats entries={entries} services={services.length} messages={messages.length}/>}
     {!draft && view === "services" ? <><p>خدمات فعلاً داخل کد هستند؛ اینجا می‌توانید آن‌ها را ببینید.</p><ul className="admin-list">{services.map(s => <li key={s.slug}><div><b>{s.fa.name}</b><small>{s.fa.text}</small></div><Link href={"/services/" + s.slug}>مشاهده</Link></li>)}</ul></> : !draft && view === "inbox" ? <ul className="admin-list">{messages.length === 0 && <li>هنوز پیامی نرسیده است.</li>}{messages.map(m => <li key={m.id}><div><b>{m.name}</b><small dir="ltr">{m.email} · {m.date}</small><p dir="auto">{m.message}</p></div><a href={"mailto:" + m.email}>پاسخ</a></li>)}</ul> : draft && translation ? <form className="admin-editor" onSubmit={save}>
@@ -138,7 +145,7 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
         <label>نوع محتوا<select value={draft.type} disabled={!!draft.id} onChange={e => setDraft(fresh(e.target.value as Draft["type"]))}><option value="project">پروژه</option><option value="article">مقاله</option></select></label>
         <label>دسته<select value={draft.category} onChange={e => setDraft({ ...draft, category: e.target.value })}>
           {(draft.type === "project" ? projectCategories : articleCategories).map(c => <option key={c} value={c}>{categoryNames[c]}</option>)}</select></label>
-        <label>نشانی انگلیسی<input dir="ltr" required readOnly={!!draft.id} pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={150} value={draft.slug} onChange={e => setDraft({ ...draft, slug: e.target.value })}/></label>
+        <label>نشانی انگلیسی<input dir="ltr" placeholder="خالی = خودکار" readOnly={!!draft.id} pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={150} value={draft.slug} onChange={e => setDraft({ ...draft, slug: e.target.value })}/></label>
         <label>نشانی وب‌سایت (اختیاری)<input dir="ltr" type="text" value={draft.data.url} onChange={e => changeData(d => ({ ...d, url: e.target.value }))}/></label>
       </div>
       {draft.type === "article" && draft.category.startsWith("personal-") && <label className="admin-upload"><Upload size={16}/> بارگذاری ویس، آهنگ یا ویدیو (تا ۶۰ مگابایت)
@@ -147,10 +154,10 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
       {draft.data.image && <Image className="admin-preview" src={draft.data.image} alt="پیش‌نمایش" width={240} height={140} unoptimized/>}
       <div className="admin-tabs" role="group" aria-label="زبان محتوا">{(["fa","en"] as const).map(l => <button type="button" key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{l === "fa" ? "فارسی" : "English"}</button>)}</div>
       <div dir={lang === "fa" ? "rtl" : "ltr"} className="admin-fields">
-        <label>{lang === "fa" ? "عنوان" : "Title"}<input required={lang === "fa" || !draft.category.startsWith("personal-")} value={translation.title} onChange={e => updateTranslation("title", e.target.value)}/></label>
-        <label>{lang === "fa" ? "خلاصه" : "Summary"}<textarea required={lang === "fa" || !draft.category.startsWith("personal-")} rows={3} value={translation.summary} onChange={e => updateTranslation("summary", e.target.value)}/></label>
+        <label>{lang === "fa" ? "عنوان" : "Title"}<input required={lang === "fa"} value={translation.title} onChange={e => updateTranslation("title", e.target.value)}/></label>
+        <label>{lang === "fa" ? "خلاصه" : "Summary"}<textarea rows={3} maxLength={260} placeholder={lang === "fa" ? "دو خط کوتاه؛ متن کامل را پایین‌تر بنویسید. خالی هم بماند، خودکار پر می‌شود." : "Two short lines"} value={translation.summary} onChange={e => updateTranslation("summary", e.target.value)}/></label>
         <label>{lang === "fa" ? "کلمات کلیدی (با ویرگول جدا کنید)" : "Keywords (comma separated)"}<input maxLength={400} value={translation.keywords || ""} onChange={e => updateTranslation("keywords", e.target.value)}/></label>
-        <h3>{lang === "fa" ? "بخش‌های متن" : "Text sections"}</h3>
+        <h3>{lang === "fa" ? "متن کامل مقاله" : "Full article"}</h3>
         {translation.sections.map((section, i) => <div className="admin-box" key={i}>
           <label>{lang === "fa" ? "تیتر" : "Heading"}<input value={section.heading} onChange={e => updateSection(i, "heading", e.target.value)}/></label>
           <EditorTools lang={lang} value={section.body} onChange={v => updateSection(i, "body", v)}/>
