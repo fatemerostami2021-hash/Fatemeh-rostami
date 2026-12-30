@@ -4,7 +4,7 @@ type TT = { createPolicy: (name: string, rules: { createHTML: (s: string) => str
 const tt = (window as unknown as { trustedTypes?: TT }).trustedTypes;
 
 tt?.createPolicy("default", {
-  createScriptURL: (url) => (url === "/sw.js" ? url : null),
+  createScriptURL: (url) => (url === "/sw.js" || /^https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-[A-Z0-9]+$/.test(url) ? url : null),
   createHTML(value) {
     if (value === "<script></script>") return value;
     if (value.startsWith('{"@context"') && !value.includes("<")) return value;

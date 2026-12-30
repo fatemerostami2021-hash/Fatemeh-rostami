@@ -1,3 +1,4 @@
+import { AnalyticsConsent } from "@/components/analytics-consent";
 import { SynapseFx } from "@/components/synapse-fx";
 import { PwaInstall } from "@/components/pwa-install";
 import { NewYearProvider } from "@/components/new-year";
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#0D2B21", width: "device-width", initialScale: 1 };
 export default async function PersianLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const nonce = (await headers()).get("x-csp-nonce") ?? undefined;
-  return <html lang="fa-IR" dir="rtl" className={persianFont.variable} suppressHydrationWarning><body><script nonce={nonce} dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}` }} /><NewYearProvider>{children}</NewYearProvider><PwaInstall locale="fa" /><SynapseFx locale="fa" /></body></html>;
+  return <html lang="fa-IR" dir="rtl" className={persianFont.variable} suppressHydrationWarning><body><script nonce={nonce} dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}` }} /><NewYearProvider>{children}</NewYearProvider><PwaInstall locale="fa" /><SynapseFx locale="fa" /><AnalyticsConsent locale="fa" /></body></html>;
 }
 
 
