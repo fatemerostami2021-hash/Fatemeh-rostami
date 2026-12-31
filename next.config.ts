@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: true,
   async redirects() {
     return [
+      { source: "/:path*", has: [{ type: "host", value: "synapticweb.ir" }], destination: "https://www.synapticweb.ir/:path*", permanent: true },
       // The old Vercel address permanently points to the new domain (query strings are kept).
       { source: "/:path*", has: [{ type: "host", value: "fatemeh-rostami.vercel.app" }], destination: "https://www.synapticweb.ir/:path*", permanent: true },
       { source: "/blog", destination: "/articles", permanent: true },
