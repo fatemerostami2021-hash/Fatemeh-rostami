@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Clapperboard, Globe, PenTool, Search, Send, Workflow } from "lucide-react";
 import "./synapse-fx.css";
 
+const icons = [Search, Workflow, Globe, Send, Clapperboard, PenTool];
 const services = { fa: ["سئو", "اتوماسیون و هوشمندسازی", "طراحی سایت", "ربات تلگرام", "ویدیو تبلیغاتی", "ساخت لوگو"], en: ["SEO", "Automation & AI", "Web design", "Telegram bots", "Promo videos", "Logo design"] };
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -57,7 +59,7 @@ export function SynapseFx({ locale }: { locale: "fa" | "en" }) {
 
   useEffect(() => {
     if (!welcome) return;
-    const timer = setTimeout(() => setWelcome(false), 6000);
+    const timer = setTimeout(() => setWelcome(false), 7000);
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") setWelcome(false); };
     addEventListener("keydown", key);
     return () => { clearTimeout(timer); removeEventListener("keydown", key); };
@@ -66,10 +68,12 @@ export function SynapseFx({ locale }: { locale: "fa" | "en" }) {
   if (!welcome) return null;
   return <div className="ny-back" onClick={() => setWelcome(false)}>
     <div className="ny-card" role="dialog" aria-modal="true" aria-label={fa ? "تبریک سال نو" : "Happy New Year"} dir={fa ? "rtl" : "ltr"} onClick={(e) => e.stopPropagation()}>
-      <img src="/icons/icon-192.png" alt="" width={84} height={84} />
       <p className="ny-title">{fa ? "سال نو ۲۰۲۷ مبارک" : "Happy New Year 2027"}</p>
       <p className="ny-brand" dir="ltr">SYNAPTIC <b>WEB</b></p>
-      <ul>{services[locale].map((s, i) => <li key={s} style={{ animationDelay: `${0.25 + i * 0.08}s` }}>{s}</li>)}</ul>
+      <div className="ny-orbit">
+        <img className="ny-core" src="/icons/icon-192.png" alt="" width={84} height={84} />
+        <ul>{services[locale].map((s, i) => { const Icon = icons[i]; return <li key={s} style={{ ["--a" as string]: `${i * 60}deg` }}><span style={{ animationDelay: `0s, ${i * 0.1}s` }}><Icon size={20} aria-hidden="true" />{s}</span></li>; })}</ul>
+      </div>
       <button type="button" autoFocus onClick={() => setWelcome(false)}>{fa ? "ورود به سایت" : "Enter site"}</button>
     </div>
   </div>;
