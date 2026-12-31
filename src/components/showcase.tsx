@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type PointerEvent } from "react";
-import { X, MessageCircle, BadgeDollarSign } from "lucide-react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { X, MessageCircle, BadgeDollarSign, SlidersHorizontal } from "lucide-react";
+import { ProjectArcs } from "./project-arcs";
 import { sites, catLabels } from "@/lib/sites";
 import { VisitSiteButton } from "./visit-site-button";
 import { ProjectCases } from "./project-cases";
@@ -33,15 +34,31 @@ export function Showcase({ locale, compact = false, initialCategory = "all", ini
   };
   const reset = (e: PointerEvent<HTMLDivElement>) => { e.currentTarget.style.setProperty("--ry", "0deg"); e.currentTarget.style.setProperty("--rx", "0deg"); };
   const d = cur[locale];
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
+  const total = (k: keyof typeof labels) => sites.filter(s => !excluded.includes(s.id) && matchesProject(s.id, "website", k)).length
+    + projects.filter(e => matchesProject(e.slug, e.category, k)).length
+    + caseStudies.filter(c => !excluded.includes(c.id) && (k === "all" || c.category === k)).length;
   return <>
     {!compact && <figure className="showcase-hero"><Image src="/work/hero.webp" alt={fa ? "نمونه‌ای از وب‌سایت‌های طراحی‌شده توسط فاطمه رستمی" : "Websites designed and built by Fatemeh Rostami"} width={1400} height={788} sizes="(max-width:900px) 100vw, 1100px" /></figure>}
-    <div className={compact ? "showcase-layout showcase-compact" : "showcase-layout"}>
-      {<aside className={compact ? "showcase-side compact-project-filters" : "showcase-side"} aria-label={fa ? "فیلتر پروژه‌ها" : "Filter projects"}>
-        <div className="side-chips">{(Object.keys(labels) as (keyof typeof labels)[]).filter(k => !compact || ["all","website","automation","seo","telegram","video","logo"].includes(k)).map(k => <button type="button" key={k} aria-pressed={cat === k} onClick={() => setCat(k)}>{labels[k]}</button>)}</div>
-        <p className="search-count" aria-live="polite">{count} {fa ? "پروژه" : "projects"}</p>
-        {!compact && <a className="side-link" href={`https://wa.me/${PHONE.slice(1)}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> {fa ? "مشاوره در واتساپ" : "Consult on WhatsApp"}</a>}
-        {!compact && <Link className="side-link" href={`${base}/pricing`}><BadgeDollarSign size={16} /> {fa ? "تعرفه‌ها" : "Pricing"}</Link>}
-      </aside>}
+    <ProjectArcs locale={locale} onSelect={site => { setCur(site); ref.current?.showModal(); }} />
+    <div className="pj-layout">
+      <button type="button" className="pj-toggle" aria-expanded={open} aria-controls="pj-side" onClick={() => setOpen(true)}><SlidersHorizontal size={18} /> {fa ? "فیلتر و اطلاعات" : "Filters & info"} · {labels[cat]} ({count})</button>
+      {open && <button type="button" className="pj-backdrop" aria-label={fa ? "بستن" : "Close"} onClick={() => setOpen(false)} />}
+      <aside id="pj-side" className={open ? "pj-side open" : "pj-side"} data-lenis-prevent aria-label={fa ? "فیلتر پروژه‌ها" : "Filter projects"}>
+        <button type="button" className="pj-close" onClick={() => setOpen(false)} aria-label={fa ? "بستن" : "Close"}><X size={18} /></button>
+        <p className="pj-title">{fa ? "دسته‌بندی" : "Categories"}</p>
+        <div className="pj-filters">{(Object.keys(labels) as (keyof typeof labels)[]).filter(k => !compact || ["all","website","automation","seo","telegram","video","logo"].includes(k)).map(k => <button type="button" key={k} aria-pressed={cat === k} onClick={() => { setCat(k); setOpen(false); }}><span>{labels[k]}</span><b>{total(k)}</b></button>)}</div>
+        <p className="pj-count" aria-live="polite">{count} {fa ? "پروژه" : "projects"}</p>
+        <a className="pj-link" href={`https://wa.me/${PHONE.slice(1)}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> {fa ? "مشاوره در واتساپ" : "Consult on WhatsApp"}</a>
+        <Link className="pj-link" href={`${base}/pricing`}><BadgeDollarSign size={16} /> {fa ? "تعرفه‌ها" : "Pricing"}</Link>
+      </aside>
+      <div className="pj-main">
       <ul className="showcase-grid">{list.map(s => <li key={s.id}>
         <div className="site-card" onPointerMove={tilt} onPointerLeave={reset}>
           <div className="card-info"><small>{s[locale].kind}</small><p className="card-description">{s[locale].desc}</p></div>
@@ -49,10 +66,11 @@ export function Showcase({ locale, compact = false, initialCategory = "all", ini
           <div className="card-name"><h3>{s[locale].name}</h3></div>
           <button type="button" className="project-card-hit" aria-label={(fa ? "مشاهده پروژه " : "Explore project ") + s[locale].name} onClick={() => { setCur(s); ref.current?.showModal(); }} />
         </div></li>)}</ul>
-    </div>
     {count === 0 && <p className="filter-empty">{fa ? "نمونه‌کار این بخش به‌زودی اضافه می‌شود." : "Samples for this service are coming soon."} <a href={`https://wa.me/${PHONE.slice(1)}`} target="_blank" rel="noopener noreferrer">{fa ? "سفارش در واتساپ" : "Order on WhatsApp"}</a></p>}
     <ProjectCases locale={locale} category={cat} excluded={excluded}/>
     <CmsProjectCards entries={projects} locale={locale} category={cat}/>
+      </div>
+    </div>
     <dialog ref={ref} className="search-dialog site-modal" dir={fa ? "rtl" : "ltr"} aria-label={d.name} onClick={e => e.target === ref.current && ref.current?.close()}>
       <div className="search-head"><p className="dlg-title">{d.name}</p><button type="button" onClick={() => ref.current?.close()} aria-label={fa ? "بستن" : "Close"}><X size={16} /></button></div>
       {cur.url ? <a className="modal-shot-link" href={cur.url} target="_blank" rel="noopener noreferrer" aria-label={fa ? `مشاهده سایت ${d.name} در زبانه جدید` : `Visit ${d.name} in a new tab`}><Image src={`/work/${cur.id}.webp`} alt="" width={760} height={400} className="modal-shot" /></a> : <Image src={`/work/${cur.id}.webp`} alt={d.name} width={760} height={400} className="modal-shot" />}

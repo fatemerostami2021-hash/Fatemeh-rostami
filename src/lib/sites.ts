@@ -73,7 +73,7 @@ export const sites = [
  },
  {
   "id": "motors",
-  "url": null,
+  "url": "https://motors-usa.vercel.app/",
   "fa": {
    "name": "Motors USA",
    "kind": "خودرو لوکس",

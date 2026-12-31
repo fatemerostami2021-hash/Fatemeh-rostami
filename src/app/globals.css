@@ -2141,3 +2141,42 @@ html body .case-grid{grid-auto-rows:auto;grid-template-columns:repeat(4,minmax(0
 /* Article reading spotlight */
 .read-dim{-webkit-mask-image:linear-gradient(#000 var(--read),rgb(0 0 0/.25) calc(var(--read) + 60px));mask-image:linear-gradient(#000 var(--read),rgb(0 0 0/.25) calc(var(--read) + 60px))}
 @media print{.read-dim{-webkit-mask-image:none;mask-image:none}}
+
+/* Rotating project arcs */
+.arcs{container-type:inline-size;direction:ltr;margin-bottom:34px}
+.arcs-stage{--r1:43cqw;--r2:31cqw;--r3:19cqw;--w1:11cqw;--w2:10cqw;--w3:9cqw;position:relative;height:calc(var(--r1) + var(--w1) * .75);overflow:hidden}
+.arc{position:absolute;left:50%;bottom:0;width:0;height:0;animation:arc-spin 80s linear infinite}
+.arc-2{animation-duration:62s;animation-direction:reverse}
+.arc-3{animation-duration:44s}
+.arc-1{--r:var(--r1);--w:var(--w1)}.arc-2{--r:var(--r2);--w:var(--w2)}.arc-3{--r:var(--r3);--w:var(--w3)}
+html body .arc-card{position:absolute;left:calc(var(--w) / -2);top:calc(var(--w) * -.33);width:var(--w);height:calc(var(--w) * .66);min-height:0;padding:0;border:1px solid #b8913f;border-radius:10px;overflow:hidden;background:#0b0906;cursor:pointer;box-shadow:0 8px 20px #0006;transform:rotate(var(--a)) translateY(calc(var(--r) * -1))}
+.arc-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.arc-card:hover{border-color:#f8e088;scale:1.12}
+.arcs:hover .arc,.arcs.is-scrolling .arc,.arcs.is-offscreen .arc{animation-play-state:paused}
+@keyframes arc-spin{to{transform:rotate(360deg)}}
+@container (max-width:700px){.arcs-stage{--r1:61cqw;--r2:42cqw;--r3:23cqw;--w1:19cqw;--w2:16cqw;--w3:13cqw}}
+@media (prefers-reduced-motion:reduce){.arc{animation:none}}
+@media (hover:none){.arcs:hover:not(.is-scrolling):not(.is-offscreen) .arc{animation-play-state:running}.arcs:active .arc{animation-play-state:paused!important}}
+
+/* Project sidebar */
+.pj-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
+.pj-main{min-width:0}.pj-main .showcase-grid{margin-top:0}
+.pj-side{position:sticky;top:140px;display:grid;gap:12px;padding:16px;border:1px solid #b8913f;border-radius:16px;background:#0b0906;color:#f8e088;max-height:calc(100dvh - 220px);overflow-y:auto}
+.pj-title,.pj-count{margin:0;font-weight:800}
+.pj-filters{display:grid;gap:8px}
+html body .pj-filters button{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border:1px solid #b8913f66;border-radius:10px;background:transparent;color:#f8e088;font:inherit;font-size:14px;cursor:pointer}
+html body .pj-filters button[aria-pressed=true]{background:#e0b06d;color:#14100a}
+html body .pj-link{display:flex;align-items:center;gap:8px;color:#f8e088;text-decoration:none;font-size:14px}
+html body .pj-toggle,html body .pj-close,html body .pj-backdrop{display:none}
+html body .pj-main .case-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){html body .pj-main .case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .pj-layout{display:block}
+  html body .pj-toggle{display:flex;align-items:center;justify-content:center;gap:8px;position:sticky;top:115px;z-index:30;width:100%;margin-bottom:16px;padding:12px;border:1px solid #b8913f;border-radius:12px;background:#0b0906;color:#f8e088;font:inherit;font-weight:800}
+  html body .pj-side{position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:2001;width:min(300px,84vw);max-height:none;align-content:start;border-radius:0;visibility:hidden;translate:-105% 0;transition:translate .3s,visibility .3s}
+  html body [dir=rtl] .pj-side{translate:105% 0}
+  html body .pj-side.open{visibility:visible;translate:0 0}
+  html body .pj-close{display:grid;place-items:center;justify-self:end;width:40px;height:40px;border:1px solid #b8913f;border-radius:50%;background:transparent;color:#f8e088}
+  html body .pj-backdrop{display:block;position:fixed;inset:0;z-index:2000;border:0;background:#000a}
+}
+@media (max-width:600px){html body .pj-main .case-grid{grid-template-columns:minmax(0,1fr)}}
