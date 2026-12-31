@@ -1,3 +1,4 @@
+import { ReadingSpotlight } from "./reading-spotlight";
 import { RichText } from "@/components/rich-text";
 import { When } from "@/components/when";
 import { withSeo } from "@/lib/seo";
@@ -36,7 +37,7 @@ export async function Article({ params, locale }: { params: Props["params"]; loc
   const detail = guideDetails[slug], service = detail && services.find(s => s.slug === detail.service);
   const rel = allPosts.filter(x => x.slug !== slug && x.cat === p.cat).concat(allPosts.filter(x => x.slug !== slug && x.cat !== p.cat)).slice(0, 3);
   return <main className="pf" dir={fa ? "rtl" : "ltr"}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} /><SiteHeader locale={locale} path={`/articles/${slug}`} />
-    <article className="wrap service-page article"><p className="art-meta"><span>{cats[p.cat]}</span> · {p.min} {fa ? "دقیقه مطالعه" : "min read"}</p><When iso={p.date} locale={locale} /><h1>{d.title}</h1><p className="art-lead">{d.body[0]}</p><div className="article-cover"><Image src={p.image || articleCover(slug)} alt="" fill sizes="(max-width: 760px) 100vw, 900px" preload /></div>
+    <article className="wrap service-page article"><ReadingSpotlight /><p className="art-meta"><span>{cats[p.cat]}</span> · {p.min} {fa ? "دقیقه مطالعه" : "min read"}</p><When iso={p.date} locale={locale} /><h1>{d.title}</h1><p className="art-lead">{d.body[0]}</p><div className="article-cover"><Image src={p.image || articleCover(slug)} alt="" fill sizes="(max-width: 760px) 100vw, 900px" preload /></div>
       {d.sections.map(([h, t]) => <section key={h}>{h && <h2>{h}</h2>}<RichText text={t} /></section>)}
       {p.keys?.[locale] && <ul className="art-keys">{p.keys[locale]!.split(/[,،]/).map(k => k.trim()).filter(Boolean).map(k => <li key={k}>{k}</li>)}</ul>}
       {detail && <section><h2>{fa ? "منابع و مطالعه بیشتر" : "Sources and further reading"}</h2><ul className="art-rel">{detail.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a></li>)}</ul></section>}

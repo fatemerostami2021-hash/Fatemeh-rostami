@@ -43,15 +43,18 @@ export function PortfolioMotion() {
         }
         elements.forEach(element => {
           if (scenes.has(element) || !element.getClientRects().length ||
-              element.closest("header, nav, dialog, .admin-shell")) return;
+              element.closest("header, nav, dialog, .admin-shell, article.article")) return;
           const card = element.matches(".showcase-grid > li, .seo-evidence-deck");
           const scene = gsap.context(() => {
             const direction = getComputedStyle(element).direction === "rtl" ? 1 : -1;
             const reveal = gsap.fromTo(element,
-              { y: mobile ? 10 : card ? 22 : 14, x: card ? direction * (mobile ? 4 : 12) : 0,
-                opacity: card ? 0.82 : 0.72, ...(card ? { rotationX: mobile ? 2 : 5 } : {}) },
-              { y: 0, x: 0, opacity: 1, ...(card ? { rotationX: 0 } : {}),
-                duration: mobile ? 0.42 : 0.6, ease: "power2.out", paused: true }
+              { y: card ? (mobile ? 32 : 56) : mobile ? 10 : 14, x: card ? direction * (mobile ? 4 : 12) : 0,
+                opacity: card ? 0.25 : 0.72, ...(card ? { rotationX: mobile ? 6 : 12, scale: 0.92 } : {}) },
+              { y: 0, x: 0, opacity: 1, ...(card ? { rotationX: 0, scale: 1 } : {}),
+                duration: card ? (mobile ? 0.55 : 0.75) : mobile ? 0.42 : 0.6, ease: card ? "back.out(1.3)" : "power2.out",
+                // Cards in one row arrive one after another.
+                delay: card && !mobile ? (Array.prototype.indexOf.call(element.parentElement?.children ?? [], element) % 4) * 0.09 : 0,
+                paused: true }
             );
             ScrollTrigger.create({
               trigger: element,

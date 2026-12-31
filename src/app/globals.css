@@ -2125,3 +2125,19 @@ dialog.search-dialog:not([open]) { display: none !important; }
 }
 @media (max-width:760px){html body .site-card{min-height:0!important;height:auto!important}}
 @media (max-width:760px){html body .site-card.case-card .card-info{flex:0 0 auto!important;height:auto!important;min-height:0!important}html body .site-card.case-card{align-self:start}}
+
+/* Project cards: equal height inside a row, no stretched gaps between groups. */
+html body .case-grid{grid-auto-rows:auto;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){html body .case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){html body .case-grid{grid-template-columns:minmax(0,1fr)}}
+.showcase-grid>li{display:flex;min-width:0}
+.showcase-grid>li>.site-card{display:flex;flex-direction:column;height:100%}
+.showcase-grid .card-info{flex:1 0 auto}
+.site-card .card-name{padding:12px 14px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  html body .showcase-grid>li>.site-card{transition:translate .35s ease,transform .2s,box-shadow .2s}
+  html body .showcase-grid>li>.site-card:hover{translate:0 -8px}
+}
+/* Article reading spotlight */
+.read-dim{-webkit-mask-image:linear-gradient(#000 var(--read),rgb(0 0 0/.25) calc(var(--read) + 60px));mask-image:linear-gradient(#000 var(--read),rgb(0 0 0/.25) calc(var(--read) + 60px))}
+@media print{.read-dim{-webkit-mask-image:none;mask-image:none}}

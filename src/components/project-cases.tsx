@@ -7,7 +7,9 @@ import { caseStudies } from "@/lib/case-studies";
 export function ProjectCases({ locale, category, excluded = [] }: { locale: "fa" | "en"; category: string; excluded?: string[] }) {
   const fa = locale === "fa", base = fa ? "" : "/en";
   const items = caseStudies.filter(c => !excluded.includes(c.id) && (category === "all" || category === c.category));
-  return <ul className="showcase-grid case-grid">{items.map(c => {
+  // SEO cases first, then automation, each in its own grid so rows size independently.
+  const groups = [items.filter(c => c.category === "seo"), items.filter(c => c.category !== "seo")].filter(g => g.length);
+  return <>{groups.map(group => <ul key={group[0].category} className="showcase-grid case-grid">{group.map(c => {
     const slug = c.id === "kabab-seo" ? "kabab-dagh" : c.id === "portfolio-seo" ? "portfolio-site" : c.id === "luxora-seo" ? "luxora-store" : "apple-store";
     const site = c.category === "seo" ? seoSites[slug] : null;
     const href = c.category === "seo"
@@ -24,5 +26,5 @@ export function ProjectCases({ locale, category, excluded = [] }: { locale: "fa"
       <div className="card-name"><h3>{c[locale].name}</h3>
         <span className="case-open-hint">{fa ? "مشاهده مراحل و تصاویر ←" : "Explore stages and reports →"}</span></div>
     </Link></li>;
-  })}</ul>;
+  })}</ul>)}</>;
 }
