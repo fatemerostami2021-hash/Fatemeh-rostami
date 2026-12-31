@@ -8,6 +8,7 @@ export function WebConnection() {
   useEffect(() => {
     const element = host.current, surface = canvas.current;
     if (!element || !surface) return;
+    if (matchMedia("(max-width: 760px)").matches) return;
     let cancelled = false, started = false;
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     let cleanup = () => {};

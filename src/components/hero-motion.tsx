@@ -11,6 +11,7 @@ export function HeroMotion() {
   useEffect(() => {
     const host = root.current, surface = canvas.current;
     if (!host || !surface) return;
+    if (matchMedia("(max-width: 760px)").matches) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let disposed = false, started = false, visible = false;
     let cleanup = () => {};

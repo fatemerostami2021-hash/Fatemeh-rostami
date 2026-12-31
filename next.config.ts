@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   experimental: { inlineCss: true },
   images: { qualities: [65, 75] },
-  productionBrowserSourceMaps: true,
+  productionBrowserSourceMaps: false,
   async redirects() {
     return [
       // The old Vercel address permanently points to the new domain (query strings are kept).

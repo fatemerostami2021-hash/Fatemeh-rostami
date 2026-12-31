@@ -11,6 +11,7 @@ export function ScrollFX() {
   useEffect(() => {
     const el = canvas.current;
     if (!el) return;
+    if (matchMedia("(max-width: 760px)").matches) return;
     let cancelled = false, started = false;
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     let dispose = () => {};
