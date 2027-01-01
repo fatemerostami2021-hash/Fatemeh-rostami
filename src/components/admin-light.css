@@ -21,3 +21,8 @@ html body .admin-shell button[type=submit]{position:static;width:100%;min-height
 html body:has(main.admin-shell){background:#fbf8f0!important}
 html body main.admin-shell::before,html body main.admin-shell::after{display:none!important}
 html body .admin-shell .admin-container{background:transparent!important}
+
+html body .admin-shell .admin-editor button[type=submit]{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;width:100%;min-height:48px}
+html body .admin-shell .admin-editor audio{width:100%}
+html body .admin-shell .admin-editor video{max-width:100%;height:auto}
+@media (max-width:700px){html body .admin-shell .admin-editor .admin-fields{grid-template-columns:1fr}html body .admin-shell .admin-editor input[type=file]{width:100%}}

@@ -17,6 +17,15 @@ const fresh = (type: Draft["type"] = "project"): Draft => ({
 });
 const categoryNames: Record<string, string> = { website: "وب‌سایت", automation: "اتوماسیون", seo: "سئو", guide: "راهنما", shop: "فروشگاه", food: "رستوران", medical: "پزشکی", auto: "اتوماسیون", "personal-notes": "یادداشت شخصی", "personal-books": "کتاب‌های من", "personal-voice": "صدای من", "personal-music": "آهنگ‌های من", "personal-life": "ورزش و سبک زندگی", "personal-youtube": "خلاصه یوتیوب" };
 const views = [["home", "نمای کلی"], ["project", "پروژه‌ها"], ["article", "مقاله‌ها"], ["personal-notes", "دل‌نوشته‌ها"], ["personal-music", "موسیقی"], ["personal-books", "کتاب‌ها"], ["personal-voice", "وویس‌ها"], ["personal-youtube", "یوتیوب"], ["personal-life", "سبک زندگی"], ["services", "خدمات"], ["inbox", "پیام‌ها"]] as const;
+// Each personal section gets its own wording instead of the article labels.
+const kinds: Record<string, { name: string; body: string; url: string }> = {
+  "personal-notes": { name: "دل‌نوشته", body: "متن دل‌نوشته", url: "لینک (اختیاری)" },
+  "personal-music": { name: "آهنگ", body: "متن ترانه یا توضیح", url: "نشانی آهنگ (بعد از آپلود خودکار پر می‌شود)" },
+  "personal-books": { name: "کتاب", body: "درباره‌ی کتاب", url: "لینک کتاب (اختیاری)" },
+  "personal-voice": { name: "وویس", body: "توضیح وویس", url: "نشانی وویس (بعد از آپلود خودکار پر می‌شود)" },
+  "personal-youtube": { name: "ویدیو", body: "توضیح ویدیو", url: "لینک یوتیوب" },
+  "personal-life": { name: "مطلب سبک زندگی", body: "متن مطلب", url: "لینک (اختیاری)" },
+};
 const inView = (e: CmsEntry, view: string) => view === "home" || (view === "project" ? e.type === "project" : view === "article" ? e.type === "article" && !e.category.startsWith("personal-") : e.category === view);
 
 type Message = { id: string; name: string; email: string; message: string; date: string };
@@ -67,7 +76,7 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
   async function uploadRecording(file: File) {
     await action(async () => {
       const ext = file.name.split(".").pop()?.toLowerCase() || "";
-      const type = file.type || ({ mp3: "audio/mpeg", m4a: "audio/mp4", aac: "audio/aac", ogg: "audio/ogg", wav: "audio/wav", mp4: "video/mp4" } as Record<string, string>)[ext] || "";
+      const type = mediaTypes.includes(file.type) ? file.type : ({ mp3: "audio/mpeg", m4a: "audio/mp4", aac: "audio/aac", ogg: "audio/ogg", wav: "audio/wav", mp4: "video/mp4", opus: "audio/ogg", webm: "video/webm", mov: "video/quicktime", "3gp": "audio/3gpp" } as Record<string, string>)[ext] || file.type;
       if (!mediaTypes.includes(type)) throw new Error("این فرمت پشتیبانی نمی‌شود.");
       if (file.size > MAX_MEDIA) throw new Error("حداکثر حجم ۶۰ مگابایت است.");
       const total = Math.ceil(file.size / CHUNK), ids: string[] = new Array(total);
@@ -77,10 +86,10 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
           try {
             const form = new FormData(); form.set("part", file.slice(i * CHUNK, (i + 1) * CHUNK), "part");
             const response = await fetch("/api/admin/recordings", { method: "POST", body: form });
-            if (!response.ok) throw new Error("part");
+            if (!response.ok) throw new Error((await response.json().catch(() => null))?.error || "خطای سرور " + response.status);
             ids[i] = (await response.json()).id; return;
-          } catch {
-            if (attempt >= 4) throw new Error("اینترنت قطع شد. دوباره تلاش کنید.");
+          } catch (error) {
+            if (attempt >= 4) throw new Error("بارگذاری متوقف شد: " + (error instanceof Error ? error.message : "خطای ارتباط"));
             await new Promise(r => setTimeout(r, attempt * 1500));
           }
         }
@@ -121,6 +130,7 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
       <button disabled={busy}>ورود</button></form><p role="status">{status}</p>
   </div>;
   const translation = draft?.data[lang];
+  const kind = draft ? kinds[draft.category] : undefined;
   function updateTranslation(field: "title" | "summary" | "keywords", value: string) {
     changeData(d => ({ ...d, [lang]: { ...d[lang], [field]: value } }));
   }
@@ -140,24 +150,27 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
       <Link href="/personal">صفحه شخصی من ↗</Link></nav><section className="admin-main">
     {!draft && view === "home" && <AdminStats entries={entries} services={services.length} messages={messages.length}/>}
     {!draft && view === "services" ? <><p>خدمات فعلاً داخل کد هستند؛ اینجا می‌توانید آن‌ها را ببینید.</p><ul className="admin-list">{services.map(s => <li key={s.slug}><div><b>{s.fa.name}</b><small>{s.fa.text}</small></div><Link href={"/services/" + s.slug}>مشاهده</Link></li>)}</ul></> : !draft && view === "inbox" ? <ul className="admin-list">{messages.length === 0 && <li>هنوز پیامی نرسیده است.</li>}{messages.map(m => <li key={m.id}><div><b>{m.name}</b><small dir="ltr">{m.email} · {m.date}</small><p dir="auto">{m.message}</p></div><a href={"mailto:" + m.email}>پاسخ</a></li>)}</ul> : draft && translation ? <form className="admin-editor" onSubmit={save}>
-      <div className="admin-toolbar"><h2>{draft.id ? "ویرایش محتوا" : "محتوای جدید"}</h2><button type="button" onClick={() => setDraft(null)}>بازگشت به فهرست</button></div>
+      <div className="admin-toolbar"><h2>{(draft.id ? "ویرایش " : "افزودن ") + (kind?.name ?? (draft.type === "project" ? "پروژه" : "مقاله"))}</h2><button type="button" onClick={() => setDraft(null)}>بازگشت به فهرست</button></div>
       <div className="admin-fields">
-        <label>نوع محتوا<select value={draft.type} disabled={!!draft.id} onChange={e => setDraft(fresh(e.target.value as Draft["type"]))}><option value="project">پروژه</option><option value="article">مقاله</option></select></label>
+        {!kind && <><label>نوع محتوا<select value={draft.type} disabled={!!draft.id} onChange={e => setDraft(fresh(e.target.value as Draft["type"]))}><option value="project">پروژه</option><option value="article">مقاله</option></select></label>
         <label>دسته<select value={draft.category} onChange={e => setDraft({ ...draft, category: e.target.value })}>
           {(draft.type === "project" ? projectCategories : articleCategories).map(c => <option key={c} value={c}>{categoryNames[c]}</option>)}</select></label>
-        <label>نشانی انگلیسی<input dir="ltr" placeholder="خالی = خودکار" readOnly={!!draft.id} pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={150} value={draft.slug} onChange={e => setDraft({ ...draft, slug: e.target.value })}/></label>
-        <label>نشانی وب‌سایت (اختیاری)<input dir="ltr" type="text" value={draft.data.url} onChange={e => changeData(d => ({ ...d, url: e.target.value }))}/></label>
+        <label>نشانی انگلیسی<input dir="ltr" placeholder="خالی = خودکار" readOnly={!!draft.id} pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={150} value={draft.slug} onChange={e => setDraft({ ...draft, slug: e.target.value })}/></label></>}
+        <label>{kind?.url ?? "نشانی وب‌سایت (اختیاری)"}<input dir="ltr" type="text" value={draft.data.url} onChange={e => changeData(d => ({ ...d, url: e.target.value }))}/></label>
       </div>
-      {draft.type === "article" && draft.category.startsWith("personal-") && <label className="admin-upload"><Upload size={16}/> بارگذاری ویس، آهنگ یا ویدیو (تا ۶۰ مگابایت)
+      {draft.type === "article" && draft.category.startsWith("personal-") && <label className="admin-upload"><Upload size={16}/> بارگذاری {kind?.name ?? "رسانه"}: صدا یا ویدیو (تا ۶۰ مگابایت)
         <input type="file" accept="audio/*,video/mp4,video/webm,video/quicktime" disabled={busy} onChange={e => { const f = e.target.files?.[0]; if (f) void uploadRecording(f); e.target.value = ""; }}/></label>}
+      {kind && status && <p role="status">{status}</p>}
+      {draft.data.url.includes("kind=audio") && <audio controls preload="metadata" src={draft.data.url}/>}
+      {draft.data.url.includes("kind=video") && <video controls preload="metadata" width={320} src={draft.data.url}/>}
       <div className="admin-toolbar"><h3>تصویر اصلی</h3>{uploader("cover")}</div>
       {draft.data.image && <Image className="admin-preview" src={draft.data.image} alt="پیش‌نمایش" width={240} height={140} unoptimized/>}
       <div className="admin-tabs" role="group" aria-label="زبان محتوا">{(["fa","en"] as const).map(l => <button type="button" key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{l === "fa" ? "فارسی" : "English"}</button>)}</div>
       <div dir={lang === "fa" ? "rtl" : "ltr"} className="admin-fields">
         <label>{lang === "fa" ? "عنوان" : "Title"}<input required={lang === "fa"} value={translation.title} onChange={e => updateTranslation("title", e.target.value)}/></label>
         <label>{lang === "fa" ? "خلاصه" : "Summary"}<textarea rows={3} maxLength={260} placeholder={lang === "fa" ? "دو خط کوتاه؛ متن کامل را پایین‌تر بنویسید. خالی هم بماند، خودکار پر می‌شود." : "Two short lines"} value={translation.summary} onChange={e => updateTranslation("summary", e.target.value)}/></label>
-        <label>{lang === "fa" ? "کلمات کلیدی (با ویرگول جدا کنید)" : "Keywords (comma separated)"}<input maxLength={400} value={translation.keywords || ""} onChange={e => updateTranslation("keywords", e.target.value)}/></label>
-        <h3>{lang === "fa" ? "متن کامل مقاله" : "Full article"}</h3>
+        {!kind && <label>{lang === "fa" ? "کلمات کلیدی (با ویرگول جدا کنید)" : "Keywords (comma separated)"}<input maxLength={400} value={translation.keywords || ""} onChange={e => updateTranslation("keywords", e.target.value)}/></label>}
+        <h3>{lang === "fa" ? kind?.body ?? "متن کامل" : "Full text"}</h3>
         {translation.sections.map((section, i) => <div className="admin-box" key={i}>
           <label>{lang === "fa" ? "تیتر" : "Heading"}<input value={section.heading} onChange={e => updateSection(i, "heading", e.target.value)}/></label>
           <EditorTools lang={lang} value={section.body} onChange={v => updateSection(i, "body", v)}/>
@@ -183,7 +196,7 @@ export function AdminPanel({ authenticated, initial, unavailable, messages }: { 
       <button disabled={busy} type="submit"><Save size={17}/> ذخیره</button>
     </form> : <>
       <div className="admin-toolbar"><h2>{views.find(v => v[0] === view)?.[1]}</h2>
-        {view !== "home" && <button type="button" onClick={create}><Plus size={16}/> افزودن</button>}
+        {view !== "home" && <button type="button" onClick={create}><Plus size={16}/> {kinds[view] ? kinds[view].name + " جدید" : view === "project" ? "پروژه جدید" : "مقاله جدید"}</button>}
         {view === "home" && <><button type="button" onClick={create}><Plus size={16}/> مقاله جدید</button></>}</div>
       <input type="search" aria-label="جستجو در محتوا" placeholder="جستجوی عنوان یا نشانی…" value={query} onChange={e => setQuery(e.target.value)}/>
       <ul className="admin-list">{entries.filter(e => inView(e, view) && (e.data.fa.title + e.data.en.title + e.slug).toLowerCase().includes(query.trim().toLowerCase())).map(e => <li key={e.id || e.type + e.slug}>
